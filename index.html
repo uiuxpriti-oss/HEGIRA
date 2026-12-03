@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hegira IMPACT — Members flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#FEFCF6;color:#14181E;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:40px 24px 72px}
+  h1{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
+  p.lead{margin:0 0 32px;font-size:15px;line-height:1.55;color:#4F5865;max-width:760px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A7380;margin:32px 0 12px}
+  ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+  a.card{display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:#fff;border:1px solid #DCE1E7;border-left:4px solid #0E4569;text-decoration:none;color:#14181E}
+  a.card:hover{background:#E8F0F7}
+  a.card .n{font-size:12px;font-weight:700;color:#6A7380;letter-spacing:.04em}
+  a.card .t{font-size:15px;font-weight:700}
+  a.card .d{font-size:13px;color:#6A7380;line-height:1.45}
+  .start{border-left-color:#B42318}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hegira IMPACT — Members flow</h1>
+  <p class="lead">Clickable screens for the Clinical Care Management module, built for the clinical supervisor. Start with the Members page, then follow the states below. Every screen is a static page: click the cards, the filter, a row or Assign to move through the flow.</p>
+
+  <h2>Start here</h2>
+  <ol>
+    <li><a class="card start" href="Main.html"><span class="n">01</span><span class="t">Members</span><span class="d">The list, four assessment cards, filter, export and bulk select.</span></a></li>
+  </ol>
+
+  <h2>Members page: list states</h2>
+  <ol>
+    <li><a class="card" href="Flow-Filter.html"><span class="n">02</span><span class="t">Filtered by a card</span><span class="d">Awaiting pathway approval.</span></a></li>
+    <li><a class="card" href="Flow-ColumnMenu.html"><span class="n">03</span><span class="t">Column filter open</span><span class="d">Filtering from a column header.</span></a></li>
+    <li><a class="card" href="Flow-SafetyAssign.html"><span class="n">04</span><span class="t">Safety case: assign</span><span class="d">Safety plan review ticked in the panel.</span></a></li>
+    <li><a class="card" href="Flow-SafetyAssigned.html"><span class="n">05</span><span class="t">Safety case: assigned</span><span class="d">Owned, on time.</span></a></li>
+    <li><a class="card" href="Flow-SafetyOverdue.html"><span class="n">06</span><span class="t">Safety case: overdue</span><span class="d">Past the 24 hour window.</span></a></li>
+    <li><a class="card" href="Flow-RiskModule.html"><span class="n">07</span><span class="t">Risk management module</span><span class="d">Not designed yet.</span></a></li>
+  </ol>
+
+  <h2>Member record</h2>
+  <ol>
+    <li><a class="card" href="Flow-Member-Overview.html"><span class="n">08</span><span class="t">Overview</span><span class="d">What needs attention now, and the care plan.</span></a></li>
+    <li><a class="card" href="Flow-Member-Timeline.html"><span class="n">09</span><span class="t">Timeline</span><span class="d">What happened, in order.</span></a></li>
+    <li><a class="card" href="Flow-Member-Pathway.html"><span class="n">10</span><span class="t">Care pathway</span><span class="d">Level of care, services and visits.</span></a></li>
+    <li><a class="card" href="Flow-Member-Why.html"><span class="n">11</span><span class="t">Why flagged</span><span class="d">The scores behind the recommendation.</span></a></li>
+    <li><a class="card" href="Flow-Member-Interventions.html"><span class="n">12</span><span class="t">Interventions</span><span class="d">Every open item for this member.</span></a></li>
+  </ol>
+
+  <h2>Assign an intervention</h2>
+  <ol>
+    <li><a class="card" href="Flow-Assign-1-Recommended.html"><span class="n">13</span><span class="t">Recommended</span><span class="d">Opens with each recommended item ticked.</span></a></li>
+    <li><a class="card" href="Flow-Assign-2-AddMore.html"><span class="n">14</span><span class="t">Add another</span><span class="d">Add an item and change its owner.</span></a></li>
+    <li><a class="card" href="Flow-Assign-3-Done.html"><span class="n">15</span><span class="t">Assigned</span><span class="d">Toast, and the items on the row.</span></a></li>
+    <li><a class="card" href="Flow-Assign-4-ChangeOpen.html"><span class="n">16</span><span class="t">Change an open item</span><span class="d">Reassign, and add a new one.</span></a></li>
+    <li><a class="card" href="Flow-Assign-5-MemberTab.html"><span class="n">17</span><span class="t">On the member record</span><span class="d">All open items listed.</span></a></li>
+  </ol>
+
+  <h2>Reference</h2>
+  <ol>
+    <li><a class="card" href="PathwayLibrary.html"><span class="n">18</span><span class="t">Pathway library</span><span class="d">What a pathway is, and the seven Year 1 pathways.</span></a></li>
+  </ol>
+
+  <h2>Open ideas: the metric cards</h2>
+  <ol>
+    <li><a class="card" href="Idea-Cards-A-Action.html"><span class="n">A</span><span class="t">Action cards</span><span class="d">Cards point at work, not assessment status.</span></a></li>
+    <li><a class="card" href="Idea-Cards-B-Chips.html"><span class="n">B</span><span class="t">One number, then chips</span><span class="d">56 members need you today.</span></a></li>
+    <li><a class="card" href="Idea-Cards-C-Headline.html"><span class="n">C</span><span class="t">Headline and list</span><span class="d">One big number, reasons beside it.</span></a></li>
+    <li><a class="card" href="Idea-Cards-D-FolderTabs.html"><span class="n">D</span><span class="t">Folder tabs</span><span class="d">The chosen tab joins the table.</span></a></li>
+  </ol>
+</div>
+</body>
+</html>

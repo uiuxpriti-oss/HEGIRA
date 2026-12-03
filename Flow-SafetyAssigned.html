@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Safety case</title>
+<script src="./vendor/react.js"></script><script src="./vendor/react-dom.js"></script><script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one white card holds the seven metrics as a quiet stat strip. The metrics also act as the main filter for the member list below. */
+body{margin:0;color-scheme:light; background-color: #AA7B3E; }
+button,input{font-family:inherit}
+.ib:hover{background:#ECEFF3!important;box-shadow:0 0 0 4px #ECEFF3}
+.ib[aria-expanded="true"]{box-shadow:0 0 0 4px #E8F0F7}
+button{cursor:pointer}
+.cta{transition:background .15s ease}
+.cta:hover{background:#0A3653}
+.tab:hover{background:#E8F0F7}
+.stat:hover{background:#FCF5DF}
+.drow:hover{background:#FCF5DF}
+.opt:hover{background:#E8F0F7!important}
+.nav:hover{background:#E8F0F7}
+.side{position:sticky;top:0;height:100vh;align-self:flex-start;overflow-y:auto}
+@media (max-width: 820px){.side{position:static;height:auto;align-self:stretch}}
+.red:hover{background:#912018}
+button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.cta,.stat{transition:none}}
+.drawer{animation:slidein .22s ease}
+.scrim{animation:fade .2s ease}
+.screen{animation:fade .2s ease}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.drawer,.scrim,.screen{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; overflow: clip; box-sizing: border-box; min-height: 1500px; font-family: 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif; color: #14181E; display: flex; flex-wrap: wrap; align-items: stretch; background-color: #FEFCF6">
+
+  <!-- Sidebar: modules (collapsible) -->
+  
+
+  <main style="position: relative; flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+  <!-- Top bar: Lumenore IMPACT icon and modules. Section tabs sit below. -->
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+    <div style="display: flex; align-items: center; gap: 10px; flex: none" aria-label="Lumenore IMPACT">
+      <div aria-hidden="true" style="flex: none; width: 40px; height: 40px; background: #0E4569; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 4v16M7 20h11M13 4h5v6h-5z"></path></svg></div>
+      <div style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 16px; font-weight: 700">Lumenore IMPACT</span><span style="font-size: 12px; color: #6A7380">Westland</span></div>
+    </div>
+    <div style="width: 1px; align-self: stretch; background: #DCE1E7"></div>
+    <nav aria-label="Modules" style="display: flex; align-items: center; gap: 8px">
+      <sc-for list="{{ mods }}" as="md" hint-placeholder-count="2">
+        <button onClick="{{ md.pick }}" style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 14px; border: 1px solid {{ md.bd }}; background: {{ md.hbg }}; color: {{ md.hfg }}; font-size: 14px; font-weight: 600; font-family: inherit; text-decoration: none; box-sizing: border-box" aria-current="{{ md.cur }}" aria-label="{{ md.aria }}">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ md.hic }}" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex: none"><path d="{{ md.icon }}"></path></svg>
+          <span>{{ md.label }}</span>
+          <sc-if value="{{ md.badgeOn }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; background: #B42318; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ md.badge }}</span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+    <div style="margin-left: auto; font-size: 14px; font-weight: 600; color: #6A7380; white-space: nowrap">Tue, Dec 1, 2026</div>
+  </header>
+
+  <sc-if value="{{ isCcm }}" hint-placeholder-val="{{ true }}">
+  <div style="display: flex; flex-direction: column; gap: 24px">
+
+  <div role="tablist" aria-label="Clinical care management sections" style="display: flex; flex-wrap: wrap; gap: 28px">
+    <button role="tab" aria-selected="true" style="border:0;border-bottom:2px solid #0E4569;margin-bottom:-1px;background:none;color:#14181E;font-weight:700;font-size:14px;padding:14px 2px 16px;font-family:inherit">Members</button>
+    <button role="tab" aria-selected="false" style="border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px;font-family:inherit">Interventions</button>
+    <button role="tab" aria-selected="false" style="border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px;font-family:inherit">Ongoing care mapping</button>
+    <a href="PathwayLibrary.html" style="display:inline-flex;align-items:center;gap:8px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;margin-left:auto;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>Pathway library</a>
+  </div>
+
+  <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Members</h1>
+
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isRisk }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-size: 24px; line-height: 1.33; font-weight: 700; letter-spacing: -.01em">Risk management</h1>
+      <p style="margin: 8px 0 0; font-size: 14px; color: #6A7380">Not designed yet. Safety cases are flagged on the member row and in the Filter menu.</p>
+    </div>
+  </sc-if>
+
+
+  <sc-if value="{{ isCcm }}" hint-placeholder-val="{{ true }}">
+  <div style="display: flex; flex-direction: column; gap: 24px">
+
+  <!-- Assessment funnel: four cards. Click one to narrow the table. -->
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+    <sc-for list="{{ strip }}" as="s" hint-placeholder-count="4">
+      <button class="stat" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" aria-label="{{ s.aria }}" style="text-align:left;border:1px solid #DCE1E7;border-left:{{ s.bl }};background:#fff;color:#14181E;padding:{{ s.pad }};display:flex;flex-direction:column;gap:10px;min-width:0;font-family:inherit">
+        <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:50%;background:{{ s.dot }}"></span>{{ s.label }}</span>
+        <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">{{ s.n }}</span>
+        <span style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.45;color:#6A7380"><span>{{ s.sub }}</span><span>{{ s.sub2 }}</span></span>
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- Table card, with search -->
+  <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0;display:flex;flex-direction:column">
+
+    <sc-if value="{{ bulk.any }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px;background:#E8F0F7;border-bottom:1px solid #DCE1E7">
+        <span style="font-size:14px;font-weight:700">{{ bulk.text }}</span>
+        <button class="cta" onClick="{{ bulk.assign }}" style="border:0;background:#0E4569;color:#fff;min-height:32px;padding:0 14px;font-size:13px;font-weight:600;font-family:inherit">Assign recommended interventions</button>
+        <button onClick="{{ bulk.clear }}" style="border:0;background:none;color:#14181E;font-size:13px;font-weight:700;text-decoration:underline;padding:6px 4px;font-family:inherit">Clear selection</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ anyFilter }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid #ECEFF3">
+        <span style="font-size:13px;color:#6A7380">Filtered by</span>
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="1">
+          <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:#E8F0F7;color:#14181E;padding:5px 6px 5px 10px">{{ c.label }}<button onClick="{{ c.clear }}" aria-label="Remove filter: {{ c.label }}" style="display:flex;align-items:center;justify-content:center;width:20px;height:20px;border:0;background:none;padding:0;color:#0E4569;font-family:inherit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></span>
+        </sc-for>
+        <button onClick="{{ clearAll }}" style="border:0;background:none;color:#14181E;font-weight:700;font-size:13px;text-decoration:underline;padding:5px 4px;font-family:inherit">Clear all</button>
+      </div>
+    </sc-if>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-width:0;flex:1 1 auto">
+      <label style="display:flex;align-items:center;gap:10px;border:1px solid #DCE1E7;border-radius:0;padding:0 14px;height:40px;background:#fff;width:380px;max-width:100%">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input value="{{ q }}" onInput="{{ onSearch }}" placeholder="Search by name or member ID" aria-label="Search members" style="border:0;outline:0;background:none;font-size:14px;flex:1;min-width:0;color:#14181E">
+      </label></div>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:4px">
+          <div style="position:relative">
+            <button onClick="{{ att.toggle }}" aria-haspopup="true" aria-expanded="{{ att.open }}" aria-label="{{ att.aria }}" title="{{ att.aria }}" style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;background:{{ att.bg }};color:#0E4569;font-family:inherit;padding:0" class="ib">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ att.sw }}" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2v-9z"></path></svg>
+            </button>
+            <sc-if value="{{ att.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" aria-label="Filter members" style="position:absolute;top:calc(100% + 4px);right:0;z-index:12;width:330px;max-width:calc(100vw - 48px);box-sizing:border-box;background:#fff;border:1px solid #DCE1E7;box-shadow:0 6px 16px rgba(14,69,105,.10);padding:6px;display:flex;flex-direction:column;gap:2px">
+                <sc-for list="{{ att.opts }}" as="o" hint-placeholder-count="7">
+                  <sc-if value="{{ o.isHead }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:12px;font-weight:700;color:#6A7380;letter-spacing:.04em;text-transform:uppercase;padding:10px 10px 4px">{{ o.label }}</div>
+                  </sc-if>
+                  <sc-if value="{{ o.isOpt }}" hint-placeholder-val="{{ true }}">
+                    <button role="menuitemradio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:9px 10px;border:0;background:{{ o.bg }};color:#14181E;font-size:14px;font-weight:{{ o.fw }};text-align:left;font-family:inherit">
+                      <span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:50%;background:{{ o.dot }}"></span>
+                      <span style="flex:1;min-width:0">{{ o.label }}</span>
+                      <span style="flex:none;color:#6A7380">{{ o.n }}</span>
+                    </button>
+                  </sc-if>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <div style="position:relative">
+            <button onClick="{{ exp.toggle }}" aria-haspopup="true" aria-expanded="{{ exp.open }}" aria-label="Export this list" title="Export this list" style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;background:{{ exp.bg }};color:#0E4569;font-family:inherit;padding:0" class="ib">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 19h16"></path></svg>
+            </button>
+            <sc-if value="{{ exp.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" aria-label="Export" style="position:absolute;top:calc(100% + 4px);right:0;z-index:12;width:300px;max-width:calc(100vw - 48px);box-sizing:border-box;background:#fff;border:1px solid #DCE1E7;box-shadow:0 6px 16px rgba(14,69,105,.10);padding:6px;display:flex;flex-direction:column;gap:2px">
+                <sc-for list="{{ exp.opts }}" as="o" hint-placeholder-count="2">
+                  <button role="menuitem" onClick="{{ o.pick }}" style="display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:9px 10px;border:0;background:#fff;color:#14181E;font-size:14px;font-weight:500;text-align:left;font-family:inherit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+                    <span style="flex:1;min-width:0">{{ o.label }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column">
+        <div style="display: grid; grid-template-columns: 40px minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,2.2fr) 120px; gap: 14px; padding: 6px 20px; border-top: 1px solid #ECEFF3; border-bottom: 1px solid #ECEFF3; align-items: center; font-size: 13px; font-weight: 500; color: #6A7380; background-color: transparent; background-image: none">
+          <div style="display:flex;align-items:center;padding:6px 0"><button role="checkbox" aria-checked="{{ selAll.on }}" onClick="{{ selAll.toggle }}" aria-label="{{ selAll.aria }}" style="width:20px;height:20px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1.5px solid {{ selAll.bd }};background:{{ selAll.bg }};padding:0;font-family:inherit">
+              <sc-if value="{{ selAll.tick }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+              <sc-if value="{{ selAll.dash }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"></path></svg></sc-if>
+            </button></div>
+          <div style="padding:6px 0">Member</div>
+          <div style="position:relative;min-width:0">
+            <button onClick="{{ h.asm.toggle }}" aria-haspopup="true" aria-expanded="{{ h.asm.open }}" style="display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font:inherit;font-size:13px;font-weight:500;color:#6A7380;text-align:left">
+              Assessments
+              <sc-if value="{{ h.asm.active }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius:0;background:#0E4569"></span></sc-if>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{ h.asm.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" style="position:absolute;top:100%;left:-8px;z-index:10;min-width:190px;background:#fff;border:1px solid #DCE1E7;box-shadow:0 6px 16px rgba(14,69,105,.10);border-radius:0;padding:6px;display:flex;flex-direction:column;gap:2px;text-transform:none;letter-spacing:0">
+                <sc-for list="{{ h.asm.opts }}" as="o" hint-placeholder-count="4">
+                  <button role="menuitem" onClick="{{ o.pick }}" class="opt" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:{{ o.bg }};color:#14181E;font-size:14px;font-weight:{{ o.fw }};padding:9px 10px;border-radius:0;text-align:left;width:100%">
+                    {{ o.label }}
+                    <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <div style="position:relative;min-width:0">
+            <button onClick="{{ h.path.toggle }}" aria-haspopup="true" aria-expanded="{{ h.path.open }}" style="display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font:inherit;font-size:13px;font-weight:500;color:#6A7380;text-align:left">
+              Recommended pathway
+              <sc-if value="{{ h.path.active }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius:0;background:#0E4569"></span></sc-if>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{ h.path.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" style="position:absolute;top:100%;left:-8px;z-index:10;min-width:190px;background:#fff;border:1px solid #DCE1E7;box-shadow:0 6px 16px rgba(14,69,105,.10);border-radius:0;padding:6px;display:flex;flex-direction:column;gap:2px;text-transform:none;letter-spacing:0">
+                <sc-for list="{{ h.path.opts }}" as="o" hint-placeholder-count="4">
+                  <button role="menuitem" onClick="{{ o.pick }}" class="opt" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:{{ o.bg }};color:#14181E;font-size:14px;font-weight:{{ o.fw }};padding:9px 10px;border-radius:0;text-align:left;width:100%">
+                    {{ o.label }}
+                    <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <div style="position:relative;min-width:0">
+            <button onClick="{{ h.appr.toggle }}" aria-haspopup="true" aria-expanded="{{ h.appr.open }}" style="display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font:inherit;font-size:13px;font-weight:500;color:#6A7380;text-align:left">
+              <span>Pathway approval</span>
+              <sc-if value="{{ h.appr.active }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius:0;background:#0E4569"></span></sc-if>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{ h.appr.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" style="position:absolute;top:100%;left:-8px;z-index:10;min-width:190px;background:#fff;border:1px solid #DCE1E7;box-shadow:0 6px 16px rgba(14,69,105,.10);border-radius:0;padding:6px;display:flex;flex-direction:column;gap:2px;text-transform:none;letter-spacing:0">
+                <sc-for list="{{ h.appr.opts }}" as="o" hint-placeholder-count="4">
+                  <button role="menuitem" onClick="{{ o.pick }}" class="opt" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:{{ o.bg }};color:#14181E;font-size:14px;font-weight:{{ o.fw }};padding:9px 10px;border-radius:0;text-align:left;width:100%">
+                    {{ o.label }}
+                    <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <div style="padding:6px 0">Note</div>
+          
+          <div style="padding:6px 0;text-align:right">Action</div>
+        </div>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+          <div class="drow" role="button" tabindex="0" aria-label="{{ r.openLabel }}" onClick="{{ r.view }}" style="cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,2.2fr) 120px;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid #E8F0F7">
+            <div onClick="{{ r.stop }}" style="display:flex;align-items:center"><button role="checkbox" aria-checked="{{ r.selOn }}" onClick="{{ r.toggleSel }}" aria-label="{{ r.selAria }}" style="width:20px;height:20px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1.5px solid {{ r.bd }};background:{{ r.bg }};padding:0;font-family:inherit">
+              <sc-if value="{{ r.tick }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+              <sc-if value="{{ r.dash }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"></path></svg></sc-if>
+            </button></div>
+            <div style="display:flex;align-items:center;gap:12px;min-width:0"><div style="flex:none;width:38px;height:38px;border-radius:0;background:#ECEFF3;color:#14181E;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ r.initials }}</div><div style="min-width:0">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0"><span title="{{ r.name }}" style="flex:0 1 auto;min-width:0;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span title="{{ r.kindTitle }}" style="flex:none;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 6px;background:{{ r.kindBg }};color:{{ r.kindFg }}">{{ r.kind }}</span></div>
+              <div style="font-size:12px;color:#6A7380;margin-top:2px">{{ r.mrn }}</div>
+            </div></div>
+            <div>
+              <span style="display:inline-block;font-size:13px;font-weight:700;border-radius:0;padding:4px 10px;background:{{ r.aBg }};color:{{ r.aFg }}">{{ r.asmLabel }}</span>
+              <div style="font-size:12px;color:#6A7380;margin-top:4px">{{ r.asmSub }}</div>
+            </div>
+            <div>
+              <sc-if value="{{ r.hasPath }}" hint-placeholder-val="{{ true }}"><span style="display:inline-block;font-size:13px;font-weight:600;border-radius:0;padding:4px 10px;background:#ECEFF3;color:#4F5865">{{ r.path }}</span><div style="font-size:13px;color:#6A7380;margin-top:4px">{{ r.mod }}</div></sc-if><sc-if value="{{ r.noPath }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#6A7380">—</span><div style="font-size:12px;color:#6A7380;margin-top:4px">{{ r.needText }}</div></sc-if>
+            </div>
+            <div>
+              <span style="display:inline-block;font-size:13px;font-weight:700;border-radius:0;padding:4px 10px;background:{{ r.pBg }};color:{{ r.pFg }};line-height:1.35">{{ r.apprLabel }}</span>
+              <div style="font-size:12px;color:#6A7380;margin-top:4px">{{ r.by }}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0">
+              <sc-if value="{{ r.safe }}" hint-placeholder-val="{{ false }}">
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:0;padding:4px 8px;background:{{ r.safeBg }};color:{{ r.safeFg }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>{{ r.safeText }}</span>
+              </sc-if>
+              <div style="font-size:14px;line-height:1.45">{{ r.why }}</div>
+              <sc-if value="{{ r.hasIv }}" hint-placeholder-val="{{ true }}">
+                <sc-for list="{{ r.ivChips }}" as="c" hint-placeholder-count="1">
+                  <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:0;padding:4px 8px;background:{{ c.bg }};color:{{ c.fg }};line-height:1.35"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none;margin-top:2px"><rect width="8" height="4" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg><span>{{ c.t }}</span></span>
+                </sc-for>
+              </sc-if>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px">
+              <button class="cta" onClick="{{ r.assign }}" style="display:inline-flex;align-items:center;gap:8px;border:0;background:#0E4569;color:#fff;border-radius:0;min-height:32px;padding:0 12px;font-size:13px;font-weight:600;font-family:inherit;white-space:nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none"><rect width="8" height="4" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11v6M9 14h6"></path></svg>Assign</button>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:48px 20px;text-align:center;color:#6A7380;font-size:14px">No member matches these filters.</div>
+        </sc-if>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-top:1px solid #ECEFF3">
+      <div style="font-size:13px;color:#6A7380">{{ pgRange }} members</div>
+      <nav aria-label="Pages" style="display:flex;align-items:center;gap:6px">
+        <button onClick="{{ pg.prev }}" aria-disabled="{{ pg.firstPage }}" style="display:flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid #DCE1E7;background:#fff;color:{{ pg.prevFg }};font-size:13px;font-weight:600;font-family:inherit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Previous
+        </button>
+        <sc-for list="{{ pg.items }}" as="p" hint-placeholder-count="5">
+          <button onClick="{{ p.pick }}" aria-current="{{ p.cur }}" aria-label="{{ p.aria }}" style="min-width:32px;min-height:32px;padding:0 8px;border:1px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};font-size:13px;font-weight:{{ p.fw }};font-family:inherit">{{ p.label }}</button>
+        </sc-for>
+        <button onClick="{{ pg.next }}" aria-disabled="{{ pg.lastPage }}" style="display:flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid #DCE1E7;background:#fff;color:{{ pg.nextFg }};font-size:13px;font-weight:600;font-family:inherit">
+          Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  </div>
+
+  </sc-if>
+
+  <sc-if value="{{ anyOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeMenu }}" style="position:absolute;inset:0;z-index:5"></div>
+  </sc-if>
+
+  <!-- Member screen: full page, patient card on the left -->
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" role="region" aria-label="Member record" style="position:absolute;inset:0;z-index:20;background:#FEFCF6;overflow:auto;box-sizing:border-box;padding:32px 32px 56px;display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+        <button onClick="{{ closeDrawer }}" style="border:1px solid #DCE1E7;background:#fff;color:#14181E;font-weight:600;font-size:14px;padding:9px 14px;border-radius:0;display:flex;align-items:center;gap:8px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Back to members
+        </button>
+        <span style="font-size:14px;font-weight:600;color:#6A7380">Data as of Dec 1, 2026</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start">
+
+        <!-- Left: patient card -->
+        <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0;display:flex;flex-direction:column">
+
+          <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6A7380">Patient</div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="flex:none;width:56px;height:56px;border-radius:0;background:#ECEFF3;color:#14181E;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center">{{ dm.initials }}</div>
+              <div style="min-width:0">
+                <div style="font-size:20px;line-height:1.25;font-weight:700">{{ dm.name }}</div>
+                <span style="display:inline-block;margin-top:6px;font-size:12px;font-weight:600;border-radius:0;padding:4px 8px;background:{{ dm.kindBg }};color:{{ dm.kindFg }}">{{ dm.journeyKind }}</span>
+              </div>
+            </div>
+            <div style="border: 1px solid #ECEFF3; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                <span style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6A7380">Weighted score</span>
+                <sc-if value="{{ dm.sc.has }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700; border-radius: 0; padding: 3px 8px; background: {{ dm.sc.bg }}; color: {{ dm.sc.fg }}">{{ dm.sc.cat }}</span></sc-if>
+              </div>
+              <sc-if value="{{ dm.sc.has }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-direction: column; gap: 8px">
+                  <div style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 28px; line-height: 1; font-weight: 700">{{ dm.sc.n }}</span><span style="font-size: 13px; color: #6A7380">of 100</span><span style="font-size: 12px; font-weight: 700; color: #8A5A00">{{ dm.sc.note }}</span></div>
+                  <div style="position: relative; display: grid; grid-template-columns: 30fr 20fr 50fr; gap: 2px; height: 8px" role="img" aria-label="{{ dm.sc.aria }}">
+                    <span style="background: #E6F6EC"></span><span style="background: #FFE7A8"></span><span style="background: #F9C9C4"></span>
+                    <span style="position: absolute; top: -4px; left: {{ dm.sc.pos }}; width: 4px; height: 16px; margin-left: -2px; background: #0E4569"></span>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 30fr 20fr 50fr; gap: 2px; font-size: 11px; color: #6A7380"><span>Low · under 30</span><span>Medium</span><span style="text-align: right">High · 50+</span></div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ dm.sc.none }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; color: #4F5865">No score yet · 0 of 11 assessments done</div></sc-if>
+            </div>
+            <div>
+            <sc-for list="{{ dm.patientKv }}" as="k" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:6px 0;font-size:14px;line-height:1.4"><span style="color:#6A7380">{{ k.k }}</span><span style="font-weight:500;overflow-wrap:anywhere">{{ k.v }}</span></div>
+            </sc-for>
+            </div>
+          </div>
+
+          <div style="padding:20px;border-top:1px solid #ECEFF3;display:flex;flex-direction:column;gap:12px">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6A7380">Pathway</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span style="font-size:12px;font-weight:600;border-radius:0;padding:4px 8px;background:#E3F3F7;color:#0B6A82">{{ dm.pathTag }}</span>
+              <span style="font-size:12px;font-weight:600;border-radius:0;padding:4px 8px;background:{{ dm.apprBg }};color:{{ dm.apprFg }}">{{ dm.apprText }}</span>
+            </div>
+            <div>
+            <sc-for list="{{ dm.pathKv }}" as="k" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:6px 0;font-size:14px;line-height:1.4"><span style="color:#6A7380">{{ k.k }}</span><span style="font-weight:500;overflow-wrap:anywhere">{{ k.v }}</span></div>
+            </sc-for>
+            </div>
+          </div>
+
+          <div style="padding:20px;border-top:1px solid #ECEFF3;display:flex;flex-direction:column;gap:12px">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6A7380">Clinician and care team</div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="flex:none;width:40px;height:40px;border-radius:0;background:#ECEFF3;color:#14181E;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center">{{ dm.clinInit }}</div>
+              <div style="min-width:0">
+                <div style="font-size:14px;font-weight:700">{{ dm.clinName }}</div>
+                <div style="font-size:13px;color:#6A7380">Licensed clinician</div>
+              </div>
+            </div>
+            <div>
+            <sc-for list="{{ dm.clinKv }}" as="k" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:6px 0;font-size:14px;line-height:1.4"><span style="color:#6A7380">{{ k.k }}</span><span style="font-weight:500;overflow-wrap:anywhere">{{ k.v }}</span></div>
+            </sc-for>
+            </div>
+          </div>
+
+          <div style="padding:16px 20px 20px;border-top:1px solid #ECEFF3">
+            <button class="cta" onClick="{{ dm.assign }}" style="width:100%;min-height:38px;border:0;background:#0E4569;color:#fff;font-weight:600;font-size:14px;padding:12px 18px;border-radius:0">Assign intervention</button>
+          </div>
+        </div>
+
+        <!-- Right: journey and tabs -->
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+
+        <!-- Member journey -->
+        <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 14px">
+            <div style="font-size:14px;color:#6A7380">Journey: <b style="color:#14181E">{{ dm.journeyKind }}</b><span style="margin:0 10px">·</span>Step: <b style="color:#14181E">{{ dm.stepLabel }}</b></div>
+            <div style="font-size:13px;color:#6A7380">{{ dm.nextText }}</div>
+          </div>
+          <div style="display:flex;padding:0 20px 12px">
+            <sc-for list="{{ dm.steps }}" as="s" hint-placeholder-count="7">
+              <button onClick="{{ s.pick }}" aria-pressed="{{ s.sel }}" style="flex:1 1 0;min-width:0;margin-left:{{ s.ml }};border:0;padding:0;background:none;display:block;font-family:inherit;cursor:pointer">
+                <div style="height:36px;background:{{ s.cbg }};color:{{ s.cfg }};clip-path:{{ s.clip }};display:flex;align-items:center;justify-content:center;padding:0 18px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden">{{ s.short }}</div>
+                <sc-if value="{{ s.sel }}" hint-placeholder-val="{{ false }}"><div style="height:3px;background:#0E4569;margin:5px 14px 0"></div></sc-if>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:12px 20px 14px;border-top:1px solid #ECEFF3;font-size:14px">
+            <b>{{ dm.selStep.title }}</b><span>{{ dm.selStep.sub }}</span><span style="color:#6A7380">{{ dm.selStep.note }}</span>
+          </div>
+          <sc-for list="{{ dm.alerts }}" as="a" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid #ECEFF3;background:{{ a.bg }}">
+              <span style="flex:none;width:8px;height:8px;border-radius:0;background:{{ a.fg }}"></span>
+              <div style="flex:1;font-size:13px;line-height:1.5;color:#14181E"><b style="color:{{ a.fg }}">{{ a.title }}</b>  {{ a.text }}</div>
+              <sc-if value="{{ a.hasCta }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ a.go }}" style="border:1px solid #DCE1E7;background:#fff;color:#14181E;font-weight:600;font-size:13px;padding:7px 12px;border-radius:0;white-space:nowrap">{{ a.cta }}</button>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- Tabs -->
+        <div role="tablist" aria-label="Member record sections" style="display:flex;flex-wrap:wrap;gap:28px;border-bottom:1px solid #DCE1E7">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+            <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="border:0;border-bottom:2px solid {{ t.bb }};margin-bottom:-1px;background:none;color:{{ t.fg }};font-weight:{{ t.fw }};font-size:14px;padding:12px 2px 14px">{{ t.label }}</button>
+          </sc-for>
+        </div>
+
+        <!-- Overview -->
+        <sc-if value="{{ tOv }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #ECEFF3">
+                <div style="font-size:15px;font-weight:700">What needs attention now</div>
+                <div style="font-size:13px;color:#6A7380">{{ dm.attnCount }}</div>
+              </div>
+              <sc-for list="{{ dm.attn }}" as="x" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #E8F0F7">
+                  <span style="flex:none;width:8px;height:8px;border-radius:0;background:{{ x.dot }}"></span>
+                  <div style="flex:1;font-size:14px">{{ x.t }}</div>
+                  <div style="font-size:13px;color:#6A7380">{{ x.s }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px">
+              <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #ECEFF3"><span style="font-size:15px;font-weight:700">Current care plan</span><span style="font-size:13px;color:#6A7380">Pathway</span></div>
+                <div style="padding:8px 20px 12px">
+                  <sc-for list="{{ dm.plan }}" as="k" hint-placeholder-count="6">
+                    <div style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:7px 0;font-size:14px"><span style="color:#6A7380">{{ k.k }}</span><span>{{ k.v }}</span></div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- Timeline -->
+        <sc-if value="{{ tTl }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="background:#E3F3F7;color:#14181E;border-radius:0;padding:14px 20px;font-size:14px;line-height:1.5"><b style="color:#0B6A82">History from PCE</b>  {{ dm.histNote }}</div>
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+              <sc-for list="{{ dm.tiles }}" as="x" hint-placeholder-count="4">
+                <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0;padding:16px">
+                  <div style="font-size:20px;font-weight:700">{{ x.n }}</div>
+                  <div style="font-size:13px;color:#6A7380;margin-top:4px;line-height:1.4">{{ x.l }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #ECEFF3"><span style="font-size:15px;font-weight:700">Recent events</span><span style="font-size:13px;color:#6A7380">PCE, ADT feed, claims, IMPACT</span></div>
+              <div style="display:grid;grid-template-columns:90px 150px minmax(0,1fr) 90px;gap:14px;padding:10px 20px;background:#E8F0F7;font-size:12px;font-weight:700;color:#6A7380;letter-spacing:.04em;text-transform:uppercase"><div>Date</div><div>Type</div><div>Event</div><div>Source</div></div>
+              <sc-for list="{{ dm.events }}" as="e" hint-placeholder-count="6">
+                <div style="display:grid;grid-template-columns:90px 150px minmax(0,1fr) 90px;gap:14px;align-items:center;padding:12px 20px;border-top:1px solid #E8F0F7">
+                  <div style="font-size:14px">{{ e.d }}</div>
+                  <div><span style="display:inline-block;font-size:12px;font-weight:700;border-radius:0;padding:4px 8px;background:{{ e.bg }};color:{{ e.fg }}">{{ e.kind }}</span></div>
+                  <div><div style="font-size:14px;font-weight:600">{{ e.t }}</div><div style="font-size:13px;color:#6A7380;margin-top:2px">{{ e.x }}</div></div>
+                  <div style="font-size:13px;color:#6A7380">{{ e.src }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- Care pathway -->
+        <sc-if value="{{ tPath }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="background:{{ dm.pc.bg }};border:1px solid {{ dm.pc.fg }};border-radius:0;padding:20px">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:{{ dm.pc.fg }}">{{ dm.pc.eyebrow }}</div>
+              <div style="font-size:20px;font-weight:700;margin-top:6px">{{ dm.pc.title }}</div>
+              <div style="font-size:14px;margin-top:6px;line-height:1.5">{{ dm.pc.text }}</div>
+              <div style="font-size:13px;color:#6A7380;margin-top:10px;line-height:1.5">{{ dm.pc.note }}</div>
+            </div>
+            <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0">
+              <div style="padding:16px 20px;border-bottom:1px solid #ECEFF3;font-size:15px;font-weight:700">{{ dm.planTitle }}</div>
+              <div style="padding:8px 20px 14px">
+                <sc-for list="{{ dm.planFull }}" as="k" hint-placeholder-count="8">
+                  <div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;padding:8px 0;font-size:14px;line-height:1.5"><span style="color:#6A7380">{{ k.k }}</span><span>{{ k.v }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px">
+              <button class="cta" style="border:0;background:#0E4569;color:#fff;font-weight:600;font-size:14px;padding:11px 18px;border-radius:0">{{ dm.pc.cta }}</button>
+              <button class="tab" style="background:#fff;color:#14181E;font-weight:600;font-size:14px;padding:11px 18px;border-radius:0;border:1px solid #DCE1E7">Keep current pathway</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- Why flagged -->
+        <sc-if value="{{ tWhy }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start">
+            <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #ECEFF3">
+                <span style="font-size:15px;font-weight:700">Hospitalization risk</span>
+                <span style="font-size:12px;font-weight:700;border-radius:0;padding:4px 8px;background:{{ dm.hr.bg }};color:{{ dm.hr.fg }}">{{ dm.hr.t }}</span>
+              </div>
+              <div style="padding:14px 20px 16px">
+                <div style="font-size:13px;color:#6A7380;margin-bottom:10px">Contributing factors and how much each adds to the score</div>
+                <sc-for list="{{ dm.factors }}" as="f" hint-placeholder-count="3">
+                  <div style="padding:8px 0">
+                    <div style="display:flex;justify-content:space-between;font-size:14px"><span>{{ f.t }}</span><b>{{ f.p }}</b></div>
+                    <div style="height:6px;background:#ECEFF3;margin-top:6px"><div style="height:6px;width:{{ f.w }};background:#14181E"></div></div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #ECEFF3">
+                <span style="font-size:15px;font-weight:700">Suicide risk</span>
+                <span style="font-size:12px;font-weight:700;border-radius:0;padding:4px 8px;background:{{ dm.sr.bg }};color:{{ dm.sr.fg }}">{{ dm.sr.t }}</span>
+              </div>
+              <div style="padding:8px 20px 14px">
+                <sc-for list="{{ dm.srSteps }}" as="k" hint-placeholder-count="6">
+                  <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;padding:7px 0;font-size:14px;line-height:1.45"><span style="color:#6A7380">{{ k.k }}</span><span>{{ k.v }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- Interventions -->
+        <sc-if value="{{ tIv }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0">
+            <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr) 90px 110px;gap:14px;padding:10px 20px;background:#E8F0F7;font-size:12px;font-weight:700;color:#6A7380;letter-spacing:.04em;text-transform:uppercase"><div>Intervention</div><div>Module</div><div>Assigned to</div><div>Due</div><div>Status</div></div>
+            <sc-for list="{{ dm.ivs }}" as="i" hint-placeholder-count="2">
+              <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr) 90px 110px;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid #E8F0F7;font-size:14px">
+                <div style="font-weight:600">{{ i.t }}</div><div style="color:#6A7380">{{ i.m }}</div><div>{{ i.o }}</div><div>{{ i.d }}</div>
+                <div><span style="display:inline-block;font-size:12px;font-weight:700;border-radius:0;padding:4px 8px;background:{{ i.bg }};color:{{ i.fg }}">{{ i.s }}</span></div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ dm.noIv }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:36px 20px;text-align:center;color:#6A7380;font-size:14px">No interventions yet. Assign one to a care team member.</div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+
+  <!-- Assign intervention panel -->
+  <sc-if value="{{ apOpen }}" hint-placeholder-val="{{ false }}">
+    <button aria-label="Close panel" onClick="{{ closeAp }}" class="scrim" style="position: fixed; inset: 0; z-index: 40; border: 0; padding: 0; background: rgba(14,69,105,.24); cursor: default"></button>
+    <aside class="drawer" role="dialog" aria-label="Assign interventions" style="position: fixed; top: 0; right: 0; bottom: 0; z-index: 41; width: 520px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-left: 1px solid #DCE1E7; box-shadow: 0 12px 32px rgba(14,69,105,.14); display: flex; flex-direction: column">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid #ECEFF3">
+        <div style="flex: none; width: 44px; height: 44px; border-radius: 0; background: #ECEFF3; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center" aria-hidden="true">{{ ap.ini }}</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 18px; font-weight: 700">{{ ap.name }}</span>
+          <span style="font-size: 12px; color: #6A7380">{{ ap.meta }}</span>
+        </div>
+        <button onClick="{{ ap.seeMember }}" style="flex: none; min-height: 38px; border: 1px solid #DCE1E7; background: #FFFFFF; border-radius: 0; padding: 0 12px; font-size: 13px; font-weight: 700; color: #14181E">See member</button>
+        <button aria-label="Close" onClick="{{ closeAp }}" style="flex: none; width: 38px; height: 38px; border: 1px solid #DCE1E7; background: #FFFFFF; border-radius: 0; display: flex; align-items: center; justify-content: center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div style="flex: 1; overflow: auto; padding: 18px 24px; display: flex; flex-direction: column; gap: 22px">
+        <div style="background: #E8F0F7; border-radius: 0; padding: 12px 16px; font-size: 14px; line-height: 1.5"><b>Why now</b>  {{ ap.why }}</div>
+
+        <sc-if value="{{ ap.hasOpen }}" hint-placeholder-val="{{ false }}">
+          <section style="display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6A7380">{{ ap.openCount }}</div>
+            <sc-for list="{{ ap.opens }}" as="x" hint-placeholder-count="1">
+              <div style="border: 1px solid #DCE1E7; border-radius: 0; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 14px; font-weight: 700">{{ x.t }}</span><span style="font-size: 11px; font-weight: 700; border-radius: 0; padding: 2px 6px; background: {{ x.sBg }}; color: {{ x.sFg }}">{{ x.s }}</span><span style="font-size: 12px; color: #6A7380">{{ x.d }}</span></div>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                  <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6A7380">Assigned to
+                    <div style="position: relative"><button type="button" onClick="{{ x.ownerDD.toggle }}" aria-haspopup="listbox" aria-expanded="{{ x.ownerDD.open }}" aria-label="{{ x.label }}" style="width: 100%; min-height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid {{ x.ownerDD.bd }}; border-radius: 0; background: #FFFFFF; color: #14181E; font-family: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ x.ownerDD.label }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181E" stroke-width="2" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ x.ownerDD.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: #FFFFFF; border: 1px solid #DCE1E7; box-shadow: 0 6px 16px rgba(14,69,105,.10); padding: 4px 0; max-height: 240px; overflow: auto"><sc-for list="{{ x.ownerDD.items }}" as="it" hint-placeholder-count="3"><button type="button" role="option" class="opt" aria-selected="{{ it.sel }}" onClick="{{ it.pick }}" style="width: 100%; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 0; background: {{ it.bg }}; color: #14181E; font-family: inherit; font-size: 14px; font-weight: {{ it.fw }}; text-align: left; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" style="flex: none; visibility: {{ it.tick }}"><path d="M20 6 9 17l-5-5"></path></svg>{{ it.label }}</button></sc-for></div></sc-if></div>
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6A7380">Due date
+                    <div style="position: relative"><button type="button" onClick="{{ x.dueDD.toggle }}" aria-haspopup="listbox" aria-expanded="{{ x.dueDD.open }}" aria-label="{{ x.dueLabel }}" style="width: 100%; min-height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid {{ x.dueDD.bd }}; border-radius: 0; background: #FFFFFF; color: #14181E; font-family: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ x.dueDD.label }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181E" stroke-width="2" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ x.dueDD.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: #FFFFFF; border: 1px solid #DCE1E7; box-shadow: 0 6px 16px rgba(14,69,105,.10); padding: 4px 0; max-height: 240px; overflow: auto"><sc-for list="{{ x.dueDD.items }}" as="it" hint-placeholder-count="3"><button type="button" role="option" class="opt" aria-selected="{{ it.sel }}" onClick="{{ it.pick }}" style="width: 100%; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 0; background: {{ it.bg }}; color: #14181E; font-family: inherit; font-size: 14px; font-weight: {{ it.fw }}; text-align: left; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" style="flex: none; visibility: {{ it.tick }}"><path d="M20 6 9 17l-5-5"></path></svg>{{ it.label }}</button></sc-for></div></sc-if></div>
+                  </label>
+                </div>
+              </div>
+            </sc-for>
+          </section>
+        </sc-if>
+
+        <section style="display: flex; flex-direction: column; gap: 8px">
+          <sc-if value="{{ ap.hasRecs }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6A7380">{{ ap.recCount }}</div>
+              <sc-for list="{{ ap.recs }}" as="c" hint-placeholder-count="2">
+                <div style="border: {{ c.bd }}; background: {{ c.bg }}; border-radius: 0; display: flex; flex-direction: column">
+                  <button role="checkbox" aria-checked="{{ c.on }}" onClick="{{ c.toggle }}" style="display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 52px; border: 0; background: none; padding: 14px 16px; text-align: left; color: #14181E">
+                    <span style="flex: none; width: 20px; height: 20px; margin-top: 1px; box-sizing: border-box; border: 2px solid #0E4569; border-radius: 0; background: {{ c.box }}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                      <span style="font-size: 15px; font-weight: 700">{{ c.t }}</span>
+                      <span style="font-size: 13px; line-height: 1.4; color: #6A7380">{{ c.sub }}</span>
+                    </span>
+                  </button>
+                  <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}">
+                    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 16px 14px 48px">
+                      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6A7380">Assign to · {{ c.roleL }}
+                      <div style="position: relative"><button type="button" onClick="{{ c.ownerDD.toggle }}" aria-haspopup="listbox" aria-expanded="{{ c.ownerDD.open }}" aria-label="{{ c.ownerLabel }}" style="width: 100%; min-height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid {{ c.ownerDD.bd }}; border-radius: 0; background: #FFFFFF; color: #14181E; font-family: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.ownerDD.label }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181E" stroke-width="2" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ c.ownerDD.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: #FFFFFF; border: 1px solid #DCE1E7; box-shadow: 0 6px 16px rgba(14,69,105,.10); padding: 4px 0; max-height: 240px; overflow: auto"><sc-for list="{{ c.ownerDD.items }}" as="it" hint-placeholder-count="3"><button type="button" role="option" class="opt" aria-selected="{{ it.sel }}" onClick="{{ it.pick }}" style="width: 100%; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 0; background: {{ it.bg }}; color: #14181E; font-family: inherit; font-size: 14px; font-weight: {{ it.fw }}; text-align: left; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" style="flex: none; visibility: {{ it.tick }}"><path d="M20 6 9 17l-5-5"></path></svg>{{ it.label }}</button></sc-for></div></sc-if></div>
+                      </label>
+                      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6A7380">Due date
+                      <div style="position: relative"><button type="button" onClick="{{ c.dueDD.toggle }}" aria-haspopup="listbox" aria-expanded="{{ c.dueDD.open }}" aria-label="{{ c.dueLabel }}" style="width: 100%; min-height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid {{ c.dueDD.bd }}; border-radius: 0; background: #FFFFFF; color: #14181E; font-family: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.dueDD.label }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181E" stroke-width="2" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ c.dueDD.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: #FFFFFF; border: 1px solid #DCE1E7; box-shadow: 0 6px 16px rgba(14,69,105,.10); padding: 4px 0; max-height: 240px; overflow: auto"><sc-for list="{{ c.dueDD.items }}" as="it" hint-placeholder-count="3"><button type="button" role="option" class="opt" aria-selected="{{ it.sel }}" onClick="{{ it.pick }}" style="width: 100%; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 0; background: {{ it.bg }}; color: #14181E; font-family: inherit; font-size: 14px; font-weight: {{ it.fw }}; text-align: left; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" style="flex: none; visibility: {{ it.tick }}"><path d="M20 6 9 17l-5-5"></path></svg>{{ it.label }}</button></sc-for></div></sc-if></div>
+                      </label>
+                      <sc-if value="{{ c.hasEsc }}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1; font-size: 12px; color: #6A7380">{{ c.esc }}</div></sc-if>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ ap.noRecs }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 14px; color: #4F5865">Nothing new is recommended for this member.</div>
+          </sc-if>
+          <sc-if value="{{ ap.hasOthers }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ ap.toggleMore }}" aria-expanded="{{ ap.more }}" style="align-self: flex-start; display: flex; align-items: center; gap: 6px; min-height: 38px; border: 0; background: none; color: #14181E; font-weight: 700; font-size: 14px; padding: 0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>{{ ap.moreLabel }}
+            </button>
+          </sc-if>
+          <sc-if value="{{ ap.more }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{ ap.others }}" as="c" hint-placeholder-count="2">
+                <div style="border: {{ c.bd }}; background: {{ c.bg }}; border-radius: 0; display: flex; flex-direction: column">
+                  <button role="checkbox" aria-checked="{{ c.on }}" onClick="{{ c.toggle }}" style="display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 52px; border: 0; background: none; padding: 14px 16px; text-align: left; color: #14181E">
+                    <span style="flex: none; width: 20px; height: 20px; margin-top: 1px; box-sizing: border-box; border: 2px solid #0E4569; border-radius: 0; background: {{ c.box }}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                      <span style="font-size: 15px; font-weight: 700">{{ c.t }}</span>
+                      <span style="font-size: 13px; line-height: 1.4; color: #6A7380">{{ c.sub }}</span>
+                    </span>
+                  </button>
+                  <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}">
+                    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 16px 14px 48px">
+                      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6A7380">Assign to · {{ c.roleL }}
+                      <div style="position: relative"><button type="button" onClick="{{ c.ownerDD.toggle }}" aria-haspopup="listbox" aria-expanded="{{ c.ownerDD.open }}" aria-label="{{ c.ownerLabel }}" style="width: 100%; min-height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid {{ c.ownerDD.bd }}; border-radius: 0; background: #FFFFFF; color: #14181E; font-family: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.ownerDD.label }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181E" stroke-width="2" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ c.ownerDD.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: #FFFFFF; border: 1px solid #DCE1E7; box-shadow: 0 6px 16px rgba(14,69,105,.10); padding: 4px 0; max-height: 240px; overflow: auto"><sc-for list="{{ c.ownerDD.items }}" as="it" hint-placeholder-count="3"><button type="button" role="option" class="opt" aria-selected="{{ it.sel }}" onClick="{{ it.pick }}" style="width: 100%; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 0; background: {{ it.bg }}; color: #14181E; font-family: inherit; font-size: 14px; font-weight: {{ it.fw }}; text-align: left; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" style="flex: none; visibility: {{ it.tick }}"><path d="M20 6 9 17l-5-5"></path></svg>{{ it.label }}</button></sc-for></div></sc-if></div>
+                      </label>
+                      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #6A7380">Due date
+                      <div style="position: relative"><button type="button" onClick="{{ c.dueDD.toggle }}" aria-haspopup="listbox" aria-expanded="{{ c.dueDD.open }}" aria-label="{{ c.dueLabel }}" style="width: 100%; min-height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid {{ c.dueDD.bd }}; border-radius: 0; background: #FFFFFF; color: #14181E; font-family: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.dueDD.label }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181E" stroke-width="2" stroke-linecap="square" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ c.dueDD.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: #FFFFFF; border: 1px solid #DCE1E7; box-shadow: 0 6px 16px rgba(14,69,105,.10); padding: 4px 0; max-height: 240px; overflow: auto"><sc-for list="{{ c.dueDD.items }}" as="it" hint-placeholder-count="3"><button type="button" role="option" class="opt" aria-selected="{{ it.sel }}" onClick="{{ it.pick }}" style="width: 100%; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 0; background: {{ it.bg }}; color: #14181E; font-family: inherit; font-size: 14px; font-weight: {{ it.fw }}; text-align: left; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" style="flex: none; visibility: {{ it.tick }}"><path d="M20 6 9 17l-5-5"></path></svg>{{ it.label }}</button></sc-for></div></sc-if></div>
+                      </label>
+                      <sc-if value="{{ c.hasEsc }}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1; font-size: 12px; color: #6A7380">{{ c.esc }}</div></sc-if>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid #ECEFF3; background: #FEFCF6">
+        <button onClick="{{ closeAp }}" style="min-height: 38px; border: 1px solid #DCE1E7; background: #FFFFFF; color: #14181E; border-radius: 0; font-weight: 600; font-size: 14px; padding: 10px 18px">Cancel</button>
+        <button onClick="{{ ap.save }}" aria-disabled="{{ ap.disabled }}" style="min-height: 38px; border: 0; background: {{ ap.btnBg }}; color: #FFFFFF; border-radius: 0; font-weight: 700; font-size: 14px; padding: 10px 20px">{{ ap.btn }}</button>
+      </div>
+    </aside>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="screen" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; background: #0E4569; color: #FFFFFF; border-radius: 0; padding: 14px 20px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px; max-width: 90%">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{ toast }}
+    </div>
+  </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"safetyCase":{"editor":"enum","options":["New, no owner","Assigned","Overdue","None"],"default":"New, no owner"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const INIT = {"sAsg": "Maya Chen", "ivs": {"HH177762": [{"id": "a1", "k": "safety", "t": "Safety plan review", "o": "Maya Chen", "d": "Dec 2, 9:10 AM"}]}}; // FLOW-INIT
+    const st = Object.assign({}, INIT, this.state || {});
+    const sc = INIT.sc || (this.props.safetyCase ?? 'New, no owner');
+    const sEff = sc === 'None' ? '' : st.sAsg ? 'asg' : sc === 'Assigned' ? 'asg' : sc === 'Overdue' ? 'late' : 'new';
+    const sOwner = st.sAsg || 'Maya Chen';
+    const SAFE_MRN = 'HH177762';
+    const IVS = st.ivs || {};
+    const DUE = [['24h', '24 hours', 'Dec 2, 9:10 AM'], ['1d', '1 day', 'Dec 2'], ['2d', '2 days', 'Dec 3'], ['3d', '3 days', 'Dec 4'], ['7d', '7 days', 'Dec 8'], ['14d', '14 days', 'Dec 15']];
+    const DUEL = {}, DUED = {};
+    DUE.forEach((d) => { DUEL[d[0]] = d[1]; DUED[d[0]] = d[2]; });
+    const CAT = {
+      safety: { t: 'Safety plan review', role: 'clinician', dueK: '24h', esc: 'Comes back to you if no safety plan is in PCE by then.' },
+      decision: { t: 'Pathway decision', role: 'clinician', dueK: '1d', esc: 'Comes back to you if not decided within 3 days.' },
+      assess: { t: 'Complete missing assessments', role: 'clinician', dueK: '2d', esc: '' },
+      visit: { t: 'Schedule assessment visit', role: 'coordinator', dueK: '2d', esc: '' },
+      outreach: { t: 'Peer outreach to re-engage', role: 'peer', dueK: '3d', esc: '' },
+      reassess: { t: 'Scheduled reassessment', role: 'clinician', dueK: '3d', esc: '' },
+      mapping: { t: 'Pathway mapping review', role: 'clinician', dueK: '14d', esc: '' }
+    };
+    const CK = ['safety', 'decision', 'assess', 'visit', 'outreach', 'reassess', 'mapping'];
+    const ROLE = { clinician: 'Licensed clinician', coordinator: 'Care coordinator', peer: 'Peer support' };
+    const PPL = { clinician: [['Maya Chen', 6], ['Priya Nair', 9], ['Elena Jackson', 4], ['Marcus Webb', 7]], coordinator: [['Jordan Ellis', 5], ['Sam Rivera', 3], ['Ava Johnson', 4]], peer: [['Dee Harris', 2], ['Tom Nguyen', 3]] };
+    const RULE = {
+      safety: 'Suicide risk screen is High. A safety plan is needed within 24 hours.',
+      decision: 'All assigned assessments are done, or a hospital stay or new score points to a different pathway. A licensed clinician decides.',
+      assess: 'Fewer than 11 assessments are recorded, so the pathway is only provisional.',
+      visit: 'No assessments are recorded yet. A care coordinator books the visit.',
+      outreach: 'Under 75% of planned visits attended in the last 4 weeks.',
+      reassess: 'Day 30, 60 or 90 reassessment is due within 7 days.',
+      mapping: 'Ongoing care member: check the pathway still fits.'
+    };
+    const numOf = (r) => parseInt(r.mrn.replace(/\D/g, ''), 10);
+    const teamOf = (r, role) => {
+      const n = numOf(r);
+      if (role === 'clinician') return r.mrn === SAFE_MRN ? 'Maya Chen' : ['Maya Chen', 'Priya Nair', 'Elena Jackson', 'Marcus Webb'][n % 4];
+      if (role === 'coordinator') return ['Jordan Ellis', 'Sam Rivera', 'Ava Johnson'][(n + 1) % 3];
+      return PPL.peer[n % 2][0];
+    };
+    const REOWN = st.reown || {};
+    const openList = (r) => {
+      const base = [];
+      const mine = IVS[r.mrn] || [];
+      if (r.ik === 'active') { const k = /Reassess/.test(r.iv) ? 'reassess' : 'outreach'; base.push({ id: 'L', k, t: CAT[k].t, o: teamOf(r, CAT[k].role), d: DUED[CAT[k].dueK], s: /accepted/.test(r.iv) ? 'Accepted' : 'Assigned' }); }
+      if (r.mrn === SAFE_MRN && !mine.some((x) => x.k === 'safety') && (sEff === 'late' || (sEff === 'asg' && !st.sAsg))) base.push({ id: 'S', k: 'safety', t: CAT.safety.t, o: sOwner, d: sEff === 'late' ? 'Dec 1, 9:10 AM' : DUED['24h'], s: sEff === 'late' ? 'Overdue' : 'Assigned' });
+      mine.forEach((x) => base.push(Object.assign({ s: 'Assigned' }, x)));
+      const REDUE = st.redue || {};
+      return base.map((x) => Object.assign({}, x, { o: REOWN[r.mrn + '|' + x.id] || x.o, d: REDUE[r.mrn + '|' + x.id] || x.d }));
+    };
+    const ST = { Assigned: ['#FFF4DB', '#8A5A00'], Accepted: ['#E6F6EC', '#18723A'], Overdue: ['#FDECEC', '#B42318'] };
+    const m = st.m || null, q = (st.q || '').trim().toLowerCase(), fa = st.fa || 'all', fp = st.fp || 'all', fap = st.fap || 'all', fi = st.fi || 'all', op = st.op || null;
+    const OUT = ['ASAM 1.0', 'Outpatient', 'out'], MAT = ['ASAM 1.0 with MOUD', 'MAT', 'mat'], SHH = ['ASAM 1.0 with MOUD', 'SUD Health Home', 'shh'], IOP = ['ASAM 2.1', 'IOP', 'iop'];
+    // R(name, mrn, age, sex, assessments, done, pathway, score, approval, approver, why, intervention, flags)
+    const R = (name, mrn, age, sex, asm, done, p, score, appr, by, why, iv, flags) => ({ name, mrn, age, sex, asm, done, path: p[0], mod: p[1], pk: p[2], score, appr, by, why, iv, flags: flags || '', ik: iv === 'None yet' ? 'none' : iv === 'None needed' ? 'na' : 'active' });
+    const all = [
+      R('Kelly, G.', 'HH506158', 19, 'Female', 'Ready', 11, MAT, 'Score 37 of 100', 'Approved', 'Elena Jackson', 'Admitted to Henry Ford Health on Nov 4 while on this pathway. Consider ASAM 2.1 IOP.', 'None yet', 'result'),
+      R('Moore, L.', 'HH888864', 68, 'Male', 'Ready', 11, OUT, 'Score 51 of 100', 'Approved', 'Marcus Webb', 'Day 30 score rose from 24 to 51. Consider ASAM 2.1 IOP.', 'None yet', 'result'),
+      R('Long, J.', 'HH177762', 66, 'Female', 'Ready', 11, IOP, 'Score 58 of 100', 'Waiting', '', 'All assessments done. Last contact 13 days ago.', 'None yet', 'await'),
+      R('Myers, D.', 'HH191923', 18, 'Male', 'Ready', 11, OUT, 'Score 27 of 100', 'Waiting', '', 'All assessments done. Last contact 2 days ago.', 'None yet', 'await'),
+      R('Long, E.', 'HH211860', 47, 'Female', 'Ready', 11, SHH, 'Score 36 of 100', 'Waiting', '', 'All assessments done. 1 missed visit this month.', 'None yet', 'await'),
+      R('Cox, S.', 'HH967815', 58, 'Female', 'Ready', 11, MAT, 'Score 46 of 100', 'Waiting', '', 'All assessments done. Last contact 14 days ago.', 'None yet', 'await'),
+      R('Thomas, B.', 'HH637874', 72, 'Male', 'Incomplete', 3, MAT, 'Score 41 of 100 · provisional', 'Not yet', '', 'Missing 8 assessments. Waiting 11 days.', 'Outreach, accepted', 'inc'),
+      R('Oyelaran-Vandenberghe, Christopher', 'HH402883', 54, 'Male', 'Incomplete', 2, OUT, 'Score 41 of 100, provisional', 'Not yet', '', 'Waiting 6 days.', 'None yet', 'inc'),
+      R('Fisher, F.', 'HH187225', 21, 'Male', 'Not started', 0, OUT, 'No score yet', 'Not yet', '', 'No assessments recorded yet. Waiting 8 days.', 'None yet', 'inc'),
+      R('Alvarez, R.', 'HH317438', 59, 'Male', 'Incomplete', 7, OUT, 'Score 29 of 100 · provisional', 'Not yet', '', 'Missing C-SSRS, BARC-10, AUDIT and NODS-SA. Waiting 4 days.', 'None yet', 'inc'),
+      R('Morgan, U.', 'HH455971', 59, 'Female', 'Ready', 11, MAT, 'Score 43 of 100', 'Approved', 'Elena Jackson', 'Day 60 reassessment on Dec 3.', 'None yet', 'due'),
+      R('Watson, Z.', 'HH289931', 31, 'Female', 'Ready', 11, SHH, 'Score 38 of 100', 'Approved', 'Priya Nair', 'Day 30 reassessment on Dec 4.', 'None yet', 'due'),
+      R('Ross, Z.', 'HH300205', 33, 'Male', 'Ready', 11, IOP, 'Score 56 of 100', 'Approved', 'Priya Nair', 'Day 90 reassessment on Dec 5.', 'Reassessment, assigned', 'due'),
+      R('Brown, T.', 'HH964451', 63, 'Female', 'Ready', 11, OUT, 'Score 22 of 100', 'Approved', 'Marcus Webb', 'Day 60 reassessment on Dec 6.', 'None yet', 'due'),
+      R('Taylor, G.', 'HH172025', 27, 'Female', 'Ready', 11, MAT, 'Score 44 of 100', 'Approved', 'Elena Jackson', 'Attended 2 of 6 planned visits in the last 4 weeks.', 'None yet', 'miss'),
+      R('Diaz, A.', 'HH180858', 44, 'Female', 'Ready', 11, OUT, 'Score 19 of 100', 'Approved', 'Marcus Webb', 'Attended 1 of 4 planned visits in the last 4 weeks.', 'Outreach, assigned', 'miss'),
+      R('Peterson, W.', 'HH520495', 71, 'Male', 'Ready', 11, SHH, 'Score 33 of 100', 'Approved', 'Priya Nair', 'Attended 3 of 8 planned visits in the last 4 weeks.', 'None yet', 'miss'),
+      R('Hayes, C.', 'HH463027', 45, 'Female', 'Ready', 11, IOP, 'Score 74 of 100', 'Approved', 'Priya Nair', 'Day 60 score rose from 58 to 74. Consider residential care.', 'None yet', 'result'),
+      R('Webb, S.', 'HH118694', 62, 'Male', 'Ready', 11, MAT, 'Score 28 of 100', 'Approved', 'Elena Jackson', 'Day 90 score fell from 46 to 28. Consider ASAM 1.0 Outpatient.', 'None yet', 'result'),
+      R('Gomez, T.', 'HH705319', 23, 'Male', 'Ready', 11, OUT, 'Score 26 of 100', 'Approved', 'Priya Nair', 'On track. Next checkpoint is day 30 on Dec 28.', 'None needed', '')
+    ];
+    const aT = { 'Ready': ['#E6F6EC', '#18723A'], 'Incomplete': ['#FFF4DB', '#8A5A00'], 'Not started': ['#FDECEC', '#B42318'] };
+    const pT = { 'Approved': ['#E6F6EC', '#18723A'], 'Waiting': ['#EFEDFB', '#5B4BB7'], 'Not yet': ['#ECEFF3', '#4F5865'] };
+    const pLab = { 'Approved': 'Approved', 'Waiting': 'Waiting', 'Not yet': 'Blocked' };
+    const M = { all: { t: 'All members', label: 'All members' }, ns: { t: 'Assessments not started', label: 'Not started' }, inc: { t: 'Assessments incomplete', label: 'Incomplete' }, ready: { t: 'Assessments ready', label: 'Ready' }, await: { t: 'Awaiting pathway approval', label: 'Awaiting pathway approval' }, due: { t: 'Reassessment due in the next 7 days', label: 'Reassessment due' }, miss: { t: 'Missing planned visits', label: 'Missing planned visits' }, result: { t: 'Change recommended', label: 'Change recommended' }, unassigned: { t: 'No intervention assigned', label: 'No intervention assigned' }, new: { t: 'New members', label: 'New member' }, ongoing: { t: 'Ongoing care members', label: 'Ongoing care member' }, safety: { t: 'Suicide risk High', label: 'Suicide risk High' } };
+    const pickM = (k) => () => this.setState({ m: k === 'all' || st.m === k ? null : k });
+
+    const mk = (id, key, label, list, cur) => ({
+      open: op === id,
+      active: cur !== 'all',
+      toggle: () => this.setState({ op: op === id ? null : id }),
+      opts: [['all', 'All']].concat(list).map((o) => ({ label: o[1], on: cur === o[0], bg: cur === o[0] ? '#E8F0F7' : '#fff', fw: cur === o[0] ? 700 : 500, pick: () => this.setState({ [key]: o[0], op: null }) }))
+    });
+    const h = {
+      asm: mk('asm', 'fa', 'Assessments', [['Ready', 'Ready'], ['Reassessment', 'Reassessment'], ['Incomplete', 'Incomplete'], ['Not started', 'Not started']], fa),
+      path: mk('path', 'fp', 'Recommended pathway', [['out', 'ASAM 1.0'], ['mat', 'ASAM 1.0 with MOUD (MAT)'], ['shh', 'SUD Health Home'], ['iop', 'ASAM 2.1 IOP']], fp),
+      appr: mk('appr', 'fap', 'Pathway approval', [['Approved', 'Approved'], ['Waiting', 'Waiting'], ['Not yet', 'Blocked']], fap),
+      iv: mk('iv', 'fi', 'Intervention', [['none', 'None yet'], ['active', 'Assigned or accepted'], ['na', 'Not needed']], fi)
+    };
+    const ASM = { ns: 'Not started', inc: 'Incomplete', ready: 'Ready' };
+    const flagOk = (r) => !m || m === 'all' ? true : m === 'safety' ? (!!sEff && r.mrn === SAFE_MRN) : m === 'new' || m === 'ongoing' ? ((parseInt(r.mrn.replace(/\D/g, ''), 10) % 2 === 1) === (m === 'new')) : m === 'unassigned' ? r.ik === 'none' : ASM[m] ? r.asm === ASM[m] : r.flags.split(',').indexOf(m) >= 0;
+    const rowsAll = all.filter((r) => flagOk(r) && (fa === 'all' || (fa === 'Reassessment' ? r.flags.split(',').indexOf('due') >= 0 : r.asm === fa)) && (fp === 'all' || r.pk === fp) && (fap === 'all' || r.appr === fap) && (fi === 'all' || r.ik === fi) && (!q || r.name.toLowerCase().indexOf(q) >= 0 || r.mrn.toLowerCase().indexOf(q) >= 0));
+    const rows = rowsAll.map((r) => ({ ...r, safe: !!sEff && r.mrn === SAFE_MRN, safeText: sEff === 'late' ? 'Suicide risk High · overdue' : 'Suicide risk High', safeBg: sEff === 'asg' ? '#FFF4DB' : '#FDECEC', safeFg: sEff === 'asg' ? '#8A5A00' : '#B42318', aBg: aT[r.asm][0], aFg: aT[r.asm][1], pBg: pT[r.appr][0], pFg: pT[r.appr][1], apprLabel: pLab[r.appr], initials: r.name.split(', ')[0][0] + (r.name.split(', ')[1] || ' ')[0], openLabel: 'Open ' + r.name, view: () => this.setState({ sel: r.mrn, tab: 'ov', js: null }) }));
+    const picked = st.sel2 || {};
+    const pickedN = rowsAll.filter((r) => picked[r.mrn]).length;
+    const allOn = rowsAll.length > 0 && pickedN === rowsAll.length;
+    const selAll = {
+      on: allOn ? 'true' : pickedN > 0 ? 'mixed' : 'false',
+      aria: allOn ? 'Clear the whole list' : 'Select the whole list',
+      bd: pickedN > 0 ? '#0E4569' : '#8A94A1',
+      bg: pickedN > 0 ? '#0E4569' : '#FFFFFF',
+      tick: allOn, dash: pickedN > 0 && !allOn,
+      toggle: () => { const next = {}; if (!allOn) rowsAll.forEach((r) => { next[r.mrn] = true; }); this.setState({ sel2: next }); }
+    };
+    const bulk = {
+      any: pickedN > 0, text: pickedN + (pickedN === 1 ? ' member selected' : ' members selected'),
+      clear: () => this.setState({ sel2: {} }),
+      assign: () => { this.setState({ sel2: {}, toast: 'Assigned the top recommended intervention to ' + pickedN + ' members. Members who already had one open were skipped.' }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 4000); }
+    };
+    rows.sort((a, b) => (b.safe ? 1 : 0) - (a.safe ? 1 : 0));
+    const recKeys = (r) => {
+      const out = [];
+      const add = (k) => { if (out.indexOf(k) < 0) out.push(k); };
+      if (r.mrn === SAFE_MRN && sEff === 'new') add('safety');
+      const fl = r.flags.split(',');
+      if (fl.indexOf('result') >= 0 || fl.indexOf('await') >= 0) add('decision');
+      if (fl.indexOf('inc') >= 0) add(r.done === 0 ? 'visit' : 'assess');
+      if (fl.indexOf('due') >= 0) add('reassess');
+      if (fl.indexOf('miss') >= 0) add('outreach');
+      return out;
+    };
+    const openAp = (mrn, only) => () => {
+      const r = all.find((x) => x.mrn === mrn);
+      const openK = openList(r).map((x) => x.k);
+      const pre = only === 'none' ? [] : only ? [only] : recKeys(r).filter((k) => openK.indexOf(k) < 0);
+      const sel = {};
+      pre.forEach((k) => { sel[k] = {}; });
+      this.setState({ ap: mrn, apSel: sel, apRe: {}, apReD: {}, apMore: false });
+    };
+    rows.forEach((r) => {
+      const on = !!picked[r.mrn];
+      r.selOn = on ? 'true' : 'false';
+      r.selAria = (on ? 'Clear ' : 'Select ') + r.name;
+      r.bd = on ? '#0E4569' : '#8A94A1';
+      r.bg = on ? '#0E4569' : '#FFFFFF';
+      r.tick = on; r.dash = false;
+      r.stop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+      r.toggleSel = (e) => { if (e && e.stopPropagation) e.stopPropagation(); const next = Object.assign({}, picked); if (on) { delete next[r.mrn]; } else { next[r.mrn] = true; } this.setState({ sel2: next }); };
+      const num = parseInt(r.mrn.replace(/\D/g, ''), 10);
+      const REQ = { HH967815: 5, HH187225: 5, HH211860: 7, HH402883: 6 };
+      r.req = REQ[r.mrn] || 11;
+      r.doneN = r.asm === 'Ready' ? r.req : Math.min(r.done, r.req);
+      const isNew = num % 2 === 1;
+      r.kind = isNew ? 'New' : 'Ongoing';
+      r.kindBg = isNew ? '#FCF5DF' : '#ECEFF3';
+      r.kindFg = isNew ? '#8A5A00' : '#4F5865';
+      r.kindTitle = isNew ? 'New member' : 'Ongoing care member';
+      const reass = r.flags.split(',').indexOf('due') >= 0;
+      r.asmLabel = reass ? 'Reassessment' : r.asm;
+      r.aBg = reass ? '#E3F3F7' : aT[r.asm][0];
+      r.aFg = reass ? '#0B6A82' : aT[r.asm][1];
+      r.asmSub = reass ? 'Due in the next 7 days' : r.doneN + ' of ' + r.req + ' done';
+      const ready = r.asm === 'Ready';
+      r.hasPath = ready;
+      r.noPath = !ready;
+      r.needText = 'Needs all ' + r.req + ' assessments';
+      const ol = openList(r);
+      r.hasIv = ol.length > 0;
+      r.noIv = ol.length === 0;
+      r.ivChips = ol.map((x) => ({ t: x.t, bg: ST[x.s][0], fg: ST[x.s][1] }));
+      const _ap = openAp(r.mrn);
+      r.assign = (e) => { if (e && e.stopPropagation) e.stopPropagation(); _ap(); };
+    });
+    let ap = {};
+    const apR = all.find((x) => x.mrn === st.ap) || null;
+    if (apR) {
+      const opens = openList(apR);
+      const openK = opens.map((x) => x.k);
+      const recs = recKeys(apR).filter((k) => openK.indexOf(k) < 0);
+      const others = CK.filter((k) => k !== 'safety' && recs.indexOf(k) < 0 && openK.indexOf(k) < 0);
+      const SEL = st.apSel || {};
+      const dd = (id, value, options, onPick) => {
+        const cur = options.find((o) => o.v === value) || options[0];
+        const open = st.apDD === id;
+        return {
+          open, label: cur ? cur.label : '', bd: open ? '#0E4569' : '#8A94A1',
+          toggle: () => this.setState({ apDD: open ? null : id }),
+          items: options.map((o) => ({ label: o.label, sel: o.v === value, bg: o.v === value ? '#E8F0F7' : '#FFFFFF', fw: o.v === value ? 600 : 400, tick: o.v === value ? 'visible' : 'hidden', pick: () => onPick(o.v) }))
+        };
+      };
+      const RE = st.apRe || {};
+      const card = (k, isRec) => {
+        const c = CAT[k], on = !!SEL[k], def = teamOf(apR, c.role);
+        const o = (SEL[k] && SEL[k].o) || def, dk = (SEL[k] && SEL[k].dk) || c.dueK;
+        const upd = (patch) => { const n = Object.assign({}, SEL); n[k] = Object.assign({}, n[k], patch); this.setState({ apSel: n, apDD: null }); };
+        return {
+          t: c.t, sub: isRec ? RULE[k] : ROLE[c.role] + ' · usually ' + DUEL[c.dueK], on, rec: isRec,
+          bd: on ? '1px solid #0E4569' : '1px solid #DCE1E7', bg: on ? '#FEFCF6' : '#FFFFFF', box: on ? '#0E4569' : '#FFFFFF',
+          toggle: () => { const n = Object.assign({}, SEL); if (on) delete n[k]; else n[k] = {}; this.setState({ apSel: n }); },
+          roleL: ROLE[c.role], o, dk, ownerLabel: 'Assign ' + c.t + ' to', dueLabel: c.t + ' due',
+          owners: PPL[c.role].map((x) => ({ v: x[0], label: x[0] + (x[0] === def ? ' (care team)' : '') + ' · ' + x[1] + ' open' })),
+          dues: DUE.map((d) => ({ v: d[0], label: 'Due in ' + d[1] + ' · ' + d[2] })),
+          setO: (e) => upd({ o: e.target.value }), setD: (e) => upd({ dk: e.target.value }),
+          ownerDD: dd('o:' + k, o, PPL[c.role].map((x) => ({ v: x[0], label: x[0] + (x[0] === def ? ' (care team)' : '') + ' · ' + x[1] + ' open' })), (v) => upd({ o: v })),
+          dueDD: dd('d:' + k, dk, DUE.map((d) => ({ v: d[0], label: 'Due in ' + d[1] + ' · ' + d[2] })), (v) => upd({ dk: v })),
+          hasEsc: on && !!c.esc, esc: c.esc
+        };
+      };
+      const RD = st.apReD || {};
+      const openV = opens.map((x) => {
+        const cur = RE[x.id] || x.o;
+        const dcur = RD[x.id] || 'keep';
+        const names = PPL[CAT[x.k].role].map((p) => p[0]);
+        if (names.indexOf(x.o) < 0) names.unshift(x.o);
+        return {
+          t: x.t, s: x.s, sBg: ST[x.s][0], sFg: ST[x.s][1], d: 'Due ' + x.d, o: cur, changed: cur !== x.o || dcur !== 'keep', label: 'Owner of ' + x.t,
+          dk: dcur, dueLabel: 'Due date of ' + x.t,
+          dues: [{ v: 'keep', label: 'Keep due ' + x.d }].concat(DUE.map((d) => ({ v: d[0], label: 'Due in ' + d[1] + ' · ' + d[2] }))),
+          setD: (e) => this.setState({ apReD: Object.assign({}, RD, { [x.id]: e.target.value }) }),
+          owners: names.map((n) => ({ v: n, label: n + (n === x.o ? ' (current)' : '') })),
+          setO: (e) => this.setState({ apRe: Object.assign({}, RE, { [x.id]: e.target.value }) }),
+          ownerDD: dd('ro:' + x.id, cur, names.map((n) => ({ v: n, label: n + (n === x.o ? ' (current)' : '') })), (v) => this.setState({ apRe: Object.assign({}, RE, { [x.id]: v }), apDD: null })),
+          dueDD: dd('rd:' + x.id, dcur, [{ v: 'keep', label: 'Keep due ' + x.d }].concat(DUE.map((d) => ({ v: d[0], label: 'Due in ' + d[1] + ' · ' + d[2] }))), (v) => this.setState({ apReD: Object.assign({}, RD, { [x.id]: v }), apDD: null }))
+        };
+      });
+      const newK = Object.keys(SEL).filter((k) => CAT[k] && openK.indexOf(k) < 0);
+      const nChg = openV.filter((x) => x.changed).length;
+      const nm = apR.name.split(', ');
+      const nmD = apR.name.replace(/\.$/, '');
+      const canSave = newK.length > 0 || nChg > 0;
+      ap = {
+        name: apR.name, meta: apR.mrn + ' · ' + apR.age + ' · ' + apR.sex, ini: nm[0][0] + (nm[1] || ' ')[0], why: apR.why,
+        hasOpen: opens.length > 0, openCount: 'Open now · ' + opens.length, opens: openV,
+        hasRecs: recs.length > 0, recCount: 'Recommended · ' + recs.length, recs: recs.map((k) => card(k, true)),
+        noRecs: recs.length === 0,
+        hasOthers: others.length > 0, more: !!st.apMore, moreLabel: st.apMore ? 'Hide other interventions' : 'Add another intervention (' + others.length + ')',
+        toggleMore: () => this.setState({ apMore: !st.apMore }), others: others.map((k) => card(k, false)),
+        seeMember: () => this.setState({ sel: apR.mrn, tab: 'ov', ap: null }),
+        btn: newK.length > 0 ? 'Assign ' + newK.length + (nChg ? ' and save' : '') : nChg ? 'Save changes' : 'Assign',
+        btnBg: canSave ? '#0E4569' : '#8A94A1', disabled: !canSave,
+        summary: newK.length + ' new · ' + nChg + ' changed',
+        save: () => {
+          if (!canSave) return;
+          const add = newK.map((k, i) => { const c = CAT[k]; const v = SEL[k] || {}; const dk = v.dk || c.dueK; return { id: 'n' + Date.now() + i, k, t: c.t, o: v.o || teamOf(apR, c.role), d: DUED[dk] }; });
+          let list = (IVS[apR.mrn] || []).concat(add);
+          const reown = Object.assign({}, REOWN);
+          const patch = {};
+          const redue = Object.assign({}, st.redue || {});
+          opens.forEach((x) => {
+            const dk = RD[x.id];
+            if (dk && dk !== 'keep') redue[apR.mrn + '|' + x.id] = DUED[dk];
+            const nw = RE[x.id];
+            if (!nw || nw === x.o) return;
+            if (x.id === 'S') { list = list.concat([{ id: 'S2', k: 'safety', t: x.t, o: nw, d: DUED['24h'] }]); patch.sAsg = nw; }
+            else { reown[apR.mrn + '|' + x.id] = nw; if (x.k === 'safety') patch.sAsg = nw; }
+          });
+          const sa = add.find((x) => x.k === 'safety');
+          if (sa) patch.sAsg = sa.o;
+          const msg = add.length === 1 ? add[0].t + ' for ' + nmD + ' assigned to ' + add[0].o + '. Due ' + add[0].d + '.' : add.length > 1 ? add.length + ' interventions assigned for ' + nmD + '.' : 'Changes saved for ' + nmD + '.';
+          this.setState(Object.assign(patch, { ivs: Object.assign({}, IVS, { [apR.mrn]: list }), reown, ap: null, apSel: null, apRe: null, apMore: false, redue, apReD: null, toast: msg + (add.length && nChg ? ' Changes saved.' : '') }));
+          clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 4000);
+        }
+      };
+    }
+    const CL = [['Maya Chen', '6 open'], ['Elena Jackson', '4 open'], ['Priya Nair', '9 open'], ['Marcus Webb', '7 open']];
+    const sPick = st.sPick || (sEff === 'late' ? 'Elena Jackson' : 'Maya Chen');
+    const sb = {
+      isNew: sEff === 'new', isAsg: sEff === 'asg', isLate: sEff === 'late',
+      owner: sOwner, picking: !!st.sOpen, closed: !st.sOpen, pickName: sPick,
+      openPick: openAp(SAFE_MRN, 'safety'), cancel: () => {},
+      reassign: openAp(SAFE_MRN, 'none'),
+      people: CL.map((p) => ({ name: p[0], load: p[1], on: p[0] === sPick, bd: p[0] === sPick ? '2px solid #0E4569' : '1px solid #DCE1E7', pick: () => this.setState({ sPick: p[0] }) })),
+      assign: () => this.setState({ sAsg: sPick, sOpen: false })
+    };
+    const mod = st.mod || 'ccm';
+    const badgeOn = sEff === 'new' || sEff === 'late';
+    const sideOpen = !st.sideMin;
+    const side = {
+      open: sideOpen, flex: sideOpen ? '1 1 232px' : '0 0 72px', pad: sideOpen ? '24px 16px 20px' : '24px 12px 20px', dir: sideOpen ? 'row' : 'column', jc: sideOpen ? 'flex-start' : 'center',
+      chev: sideOpen ? 'm16 15-3-3 3-3' : 'm14 9 3 3-3 3', toggleLabel: sideOpen ? 'Collapse sidebar' : 'Expand sidebar',
+      toggle: () => this.setState({ sideMin: sideOpen })
+    };
+    const ICON = {
+      ccm: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27',
+      risk: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z M12 8v4 M12 16h.01'
+    };
+    const mods = [['ccm', 'Clinical care management'], ['risk', 'Risk management']].map((x) => {
+      const on = mod === x[0], badge = x[0] === 'risk' && badgeOn;
+      return {
+        label: x[1], aria: x[1] + (badge ? ', 1 urgent safety case' : ''), cur: on ? 'page' : 'false', bg: on ? '#E8F0F7' : 'transparent', fw: on ? 700 : 500,
+        icon: ICON[x[0]], ic: on ? '#0E4569' : '#6A7380', badge: '1', badgeFull: badge && sideOpen, badgeMini: badge && !sideOpen,
+        pick: () => this.setState({ mod: x[0], sel: null }), bd: on ? '#0E4569' : '#DCE1E7', hbg: on ? '#0E4569' : '#FFFFFF', hfg: on ? '#FFFFFF' : '#14181E', hic: on ? '#FFFFFF' : '#0E4569', badgeOn: badge
+      };
+    });
+    const other = fa !== 'all' || fp !== 'all' || fap !== 'all' || fi !== 'all' || !!q;
+    const anyFilter = !!m || other;
+    const total = 300;
+    // ---- Member page data (sample, built from the row) ----
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dAgo = (n) => { const d = new Date(2026, 11, 1 - n); return MON[d.getMonth()] + ' ' + d.getDate(); };
+    const dFull = (n) => { const d = new Date(2026, 11, 1 - n); return MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); };
+    const TN = { crit: ['#FDECEC', '#B42318'], warn: ['#FFF4DB', '#8A5A00'], info: ['#E3F3F7', '#0B6A82'], good: ['#E6F6EC', '#18723A'], grey: ['#ECEFF3', '#4F5865'], pend: ['#EFEDFB', '#5B4BB7'] };
+    const DOT = { crit: '#B42318', warn: '#8A5A00', info: '#0B6A82', good: '#18723A' };
+    const PLAN = {
+      out: { lvl: 'ASAM 1.0 · Outpatient', who: 'Weighted score 0 to 29', len: 'Ongoing, reviewed every 90 days', goals: 'Maintain stability; Stable housing and supports', svc: 'Individual therapy · 2 sessions a month; Care coordination', up: 'Hospital admission, 2 or more ED visits, or worse at day 30', down: 'Not applicable', exit: 'Discharge when goals are met' },
+      mat: { lvl: 'ASAM 1.0 with MOUD · MAT', who: 'Weighted score 30 to 49 with DAST-10 of 6 or more', len: 'Ongoing, with medication', goals: 'Reduce use; Medication adherence', svc: 'Medication for opioid use disorder · monthly; Individual therapy · 2 sessions a month', up: 'Hospital admission, 2 or more ED visits, or worse at day 30', down: 'Improved by 6 points or more at day 60 or 90: step down to Outpatient', exit: 'Step down when day 60 or 90 results improve' },
+      shh: { lvl: 'ASAM 1.0 with MOUD · SUD Health Home', who: 'Weighted score 30 to 49 with DAST-10 under 6', len: 'Ongoing', goals: 'Reduce use; Coordinate physical and behavioral health', svc: 'Health home care management · monthly; Individual therapy · 2 sessions a month', up: 'Hospital admission, 2 or more ED visits, or worse at day 30', down: 'Improved by 6 points or more at day 60 or 90: step down to Outpatient', exit: 'Step down when day 60 or 90 results improve' },
+      iop: { lvl: 'ASAM 2.1 · IOP', who: 'Weighted score 50 to 69', len: '8 to 12 weeks', goals: 'Reduce use; Build coping skills', svc: 'IOP program day · 12 days a month; Individual therapy · 4 sessions a month; Case management · 4 units of 15 min a month', up: 'Hospital admission, 2 or more ED visits, or worse at day 30', down: 'Improved by 6 points or more at day 60 or 90: step down to Outpatient', exit: 'Step down when day 60 or 90 results improve' }
+    };
+    const scOf = (r) => {
+      const m = /Score (\d+)/.exec(r.score);
+      if (!m) return { has: false, none: true };
+      const n = parseInt(m[1], 10), cat = n >= 50 ? 'High' : n >= 30 ? 'Medium' : 'Low';
+      const tone = { High: ['#FDECEC', '#B42318'], Medium: ['#FFF4DB', '#8A5A00'], Low: ['#E6F6EC', '#18723A'] }[cat];
+      const prov = /provisional/.test(r.score);
+      return { has: true, none: false, n, cat, bg: tone[0], fg: tone[1], pos: n + '%', note: prov ? 'Provisional · ' + r.done + ' of ' + (({ HH967815: 5, HH187225: 5, HH211860: 7, HH402883: 6 })[r.mrn] || 11) : '', aria: 'Score ' + n + ' of 100, ' + cat + (prov ? ', provisional' : '') };
+    };
+    const detail = (r) => {
+      const num = parseInt(r.mrn.replace(/\D/g, ''), 10), pk = (a, k) => a[(num + k) % a.length];
+      const fl = r.flags.split(','), has = (k) => fl.indexOf(k) >= 0;
+      const nm = r.name.split(', '), initials = nm[0][0] + (nm[1] || ' ')[0];
+      const clin = r.mrn === SAFE_MRN ? 'Maya Chen' : pk(['Maya Chen', 'Priya Nair', 'Elena Jackson', 'Marcus Webb'], 0), coord = pk(['Jordan Ellis', 'Sam Rivera', 'Ava Johnson'], 1);
+      const cov = pk(['Medicaid', 'Medicare', 'Commercial'], 2), ongoing = num % 2 === 0, lastC = 1 + (num % 12);
+      const sHigh = !!sEff && r.mrn === SAFE_MRN; const res = has('result'), appr = r.appr === 'Approved', ready = r.asm === 'Ready', cStat = sHigh || num % 3 === 0; const cLvl = sHigh ? 'High' : 'Moderate';
+      const fac = /Henry Ford/.test(r.why) ? 'Henry Ford Health' : pk(['Corewell Health Wayne', 'Detroit Medical Center', 'Henry Ford Health'], 0);
+      const pd = appr ? (has('due') ? 55 + (num % 4) : res ? 40 + (num % 25) : 31 + (num % 50)) : 0;
+      const pathName = r.path + ' ' + (r.mod || '');
+      const cur = r.mod ? r.path + ' · ' + r.mod : r.path;
+      // steps
+      const S = [];
+      S.push({ title: 'In care', sub: ongoing ? 'Since ' + dFull(900 + (num % 700)) : 'Enrolled ' + dFull(40 + (num % 60)), note: ongoing ? 'Before tracking started' : 'New to the program', st: 'ok' });
+      S.push({ title: 'C-SSRS current', sub: cStat ? (sHigh ? 'High · today' : 'Moderate · ' + dAgo(20)) : 'Low · ' + dAgo(15 + (num % 30)), note: cStat ? 'Safety plan missing' : 'No action needed', st: cStat ? 'warn' : 'ok' });
+      S.push({ title: 'Assessments current', sub: ready ? '11 of 11 · ' + dAgo(30 + (num % 40)) : r.done + ' of 11 done', note: ready ? '' : 'Waiting ' + (2 + (num % 10)) + ' days', st: ready ? 'ok' : 'warn' });
+      S.push({ title: 'Pathway decision', sub: appr ? 'Approved by ' + r.by : r.appr === 'Waiting' ? 'Waiting for a clinician' : 'Not yet', note: appr ? dAgo(pd + 2) + ' · ' + cur : '', st: appr ? 'ok' : r.appr === 'Waiting' ? 'warn' : 'todo' });
+      [30, 60, 90].forEach((d) => {
+        if (appr && pd >= d) S.push({ title: 'Day ' + d + ' reassessment', sub: 'Stable · ' + dAgo(pd - d), note: '', st: 'ok' });
+        else S.push({ title: 'Day ' + d + ' reassessment', sub: appr ? 'Due ' + dAgo(-(d - pd)) : 'After the pathway starts', note: appr ? 'In ' + (d - pd) + ' days' : '', st: 'todo' });
+      });
+      const firstOpen = S.findIndex((x) => x.st !== 'ok');
+      const curIdx = firstOpen >= 0 && S[firstOpen].st === 'todo' ? firstOpen : -1;
+      const sIdx = st.js != null && st.js >= 0 && st.js < 7 ? st.js : firstOpen < 0 ? 6 : firstOpen;
+      const SHORT = ['In care', 'C-SSRS', 'Assessments', 'Pathway', 'Day 30', 'Day 60', 'Day 90'];
+      const CH = { ok: ['#E6F6EC', '#18723A'], warn: ['#FFF4DB', '#8A5A00'], cur: ['#0E4569', '#FFFFFF'], todo: ['#ECEFF3', '#6A7380'] };
+      const steps = S.map((x, i) => {
+        const isCur = i === curIdx;
+        const v = x.st === 'ok' ? { bg: '#E6F6EC', fg: '#18723A', bd: '#E6F6EC', mark: '✓' } : x.st === 'warn' ? { bg: '#FFF4DB', fg: '#8A5A00', bd: '#FFF4DB', mark: '!' } : isCur ? { bg: '#0E4569', fg: '#fff', bd: '#0E4569', mark: String(i + 1) } : { bg: '#fff', fg: '#6A7380', bd: '#DCE1E7', mark: String(i + 1) };
+        const ck = x.st === 'ok' ? 'ok' : x.st === 'warn' ? 'warn' : isCur ? 'cur' : 'todo';
+        const first = i === 0, last = i === S.length - 1;
+        const clip = first ? 'polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)' : last ? 'polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%)' : 'polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%)';
+        return { ...x, ...v, short: SHORT[i], cbg: CH[ck][0], cfg: CH[ck][1], clip, ml: first ? '0' : '-10px', sel: i === sIdx, pick: () => this.setState({ js: i }) };
+      });
+      const stepLabel = firstOpen < 0 ? 'All steps done' : 'Step ' + (firstOpen + 1) + ' of 7 · ' + S[firstOpen].title;
+      const nextText = firstOpen < 0 ? '' : 'Next: ' + (S[firstOpen].note || S[firstOpen].sub) + ' · ' + clin;
+      // alerts
+      const A = [];
+      const goTab = (t) => () => this.setState({ tab: t });
+      if (res) {
+        A.push({ tone: 'crit', title: 'Hospital event', text: 'Inpatient, mental health at ' + fac + ' on ' + dAgo(6) + ', discharged ' + dAgo(1) + ' · pathway review triggered', cta: 'See on timeline', hasCta: true, go: goTab('tl') });
+        A.push({ tone: 'warn', title: 'Pathway change recommended', text: 'Hospital admission while on the pathway: ' + cur + ' → ASAM 2.1 IOP', cta: 'Review', hasCta: true, go: goTab('path') });
+      } else {
+        if (has('miss')) A.push({ tone: 'warn', title: 'Missing planned visits', text: r.why, cta: '', hasCta: false, go: goTab('tl') });
+        if (has('await')) A.push({ tone: 'warn', title: 'Awaiting pathway approval', text: 'A licensed clinician approves the recommended pathway', cta: 'Review', hasCta: true, go: goTab('path') });
+        if (has('inc')) A.push({ tone: 'warn', title: 'Assessments incomplete', text: r.why, cta: '', hasCta: false, go: goTab('ov') });
+        if (has('due')) A.push({ tone: 'info', title: 'Reassessment due', text: r.why, cta: '', hasCta: false, go: goTab('ov') });
+      }
+      const alerts = A.map((a) => ({ ...a, bg: TN[a.tone][0], fg: TN[a.tone][1] }));
+      // attention list
+      const AT = [];
+      if (sHigh) AT.push(['crit', sEff === 'asg' ? 'Suicide risk High: safety plan with ' + sOwner + ', due Dec 2, 9:10 AM' : 'Suicide risk High: safety plan due Dec 2, 9:10 AM, no one assigned']); else if (cStat) AT.push(['crit', 'No safety plan for C-SSRS Moderate']);
+      if (res) { AT.push(['crit', 'Discharged ' + dAgo(1) + ': follow up by ' + dAgo(-6)]); AT.push(['warn', 'Recommended pathway change: admitted to ' + fac + ' on ' + dAgo(6) + ' while on this pathway']); }
+      if (has('await')) AT.push(['warn', 'Pathway approval is waiting for a licensed clinician']);
+      if (has('inc')) AT.push(['warn', 'Missing ' + (11 - r.done) + ' assessments']);
+      if (has('due')) AT.push(['info', 'Reassessment due within 7 days']);
+      if (has('miss')) AT.push(['warn', r.why]);
+      if (!AT.length) AT.push(['good', 'Nothing needs attention now']);
+      const attn = AT.map((x) => ({ dot: DOT[x[0]], t: x[1], s: x[0] === 'good' ? '' : 'Open' }));
+      const P = PLAN[r.pk];
+      const status = appr ? 'Active on a pathway' : r.appr === 'Waiting' ? 'Waiting for pathway approval' : 'Assessments in progress';
+      const overview = [['Program', 'CCBHC Adult Services'], ['Site', 'Westland'], ['Team', 'Adult outpatient team'], ['Clinician', clin], ['Care coordinator', coord], ['Coverage', cov], ['Status', status]].map((x) => ({ k: x[0], v: x[1] }));
+      const plan = [['Level of care', P.lvl], ['Started', appr ? dFull(pd) : 'Not started'], ['Approved by', appr ? r.by : 'Pending'], ['Goals', P.goals], ['Services', P.svc.split(';')[0]], ['Planned visits', '1 individual session every 2 weeks']].map((x) => ({ k: x[0], v: x[1] }));
+      // timeline
+      const E = [];
+      if (res) E.push({ n: 6, kind: 'Acute or crisis', tone: 'crit', t: 'Hospital stay', x: 'Inpatient, mental health · ' + fac, src: 'ADT feed' });
+      E.push({ n: 3 + (num % 5), kind: 'Planned care', tone: 'good', t: 'Individual therapy', x: '45 minute session', src: 'PCE' });
+      if (appr) E.push({ n: pd + 2, kind: 'IMPACT', tone: 'info', t: 'Pathway approved', x: cur + ' · ' + r.by, src: 'IMPACT' });
+      if (ready) E.push({ n: 30 + (num % 40), kind: 'Screening', tone: 'warn', t: 'Assessments completed', x: '11 of 11 instruments', src: 'PCE' });
+      E.push({ n: 55 + (num % 20), kind: 'Planned care', tone: 'good', t: 'Case management', x: '15 minute unit', src: 'PCE' });
+      if (r.ik === 'active') E.push({ n: 4, kind: 'IMPACT', tone: 'info', t: 'Intervention assigned', x: r.iv, src: 'IMPACT' });
+      E.push({ n: 90 + (num % 60), kind: 'Physical health', tone: 'grey', t: 'Primary care visit', x: 'Routine visit', src: 'Claims' });
+      E.sort((a, b) => a.n - b.n);
+      const events = E.map((e) => ({ d: dAgo(e.n), kind: e.kind, bg: TN[e.tone][0], fg: TN[e.tone][1], t: e.t, x: e.x, src: e.src }));
+      const tiles = [{ n: ongoing ? '5.5 years' : '2 months', l: 'With Hegira since ' + (ongoing ? dFull(900 + (num % 700)) : dFull(40 + (num % 60))) }, { n: res ? '2 stays, 11 days' : 'No stays', l: 'Time in hospital' }, { n: res ? '75%' : '100%', l: 'Acute events followed by planned care within 7 days' }, { n: has('miss') ? '1, longest 3 months' : 'None', l: 'Gaps of 90+ days without planned care' }];
+      const histNote = ongoing ? 'This member was in care before tracking started in IMPACT on Aug 3, 2026. Everything before that date comes from PCE and the ADT feed.' : 'This member started in IMPACT after Aug 3, 2026. Events come from PCE, the ADT feed and IMPACT.';
+      // care pathway
+      const target = res ? PLAN.iop : P;
+      const pc = res
+        ? { bg: '#FFF4DB', fg: '#8A5A00', eyebrow: 'Pathway change recommended · hospital admission while on the pathway', title: cur + ' → ASAM 2.1 IOP', text: 'Admitted to ' + fac + ' on ' + dAgo(6) + ' while on this pathway', note: 'IMPACT only recommends. The clinician approves the change, changes it, or keeps the current pathway with a reason. A new pathway restarts the day 30, 60 and 90 reassessments.', cta: 'Approve change to IOP' }
+        : appr
+          ? { bg: '#E6F6EC', fg: '#18723A', eyebrow: 'Current pathway', title: cur, text: 'Approved by ' + r.by + ' on ' + dAgo(pd + 2), note: 'Day 30, 60 and 90 reassessments count from the approval date.', cta: 'Review pathway' }
+          : { bg: '#ECEFF3', fg: '#4F5865', eyebrow: 'Recommended pathway', title: cur, text: r.appr === 'Waiting' ? 'All assessments done. Waiting for a licensed clinician to approve.' : 'Provisional until all 11 assessments are done.', note: 'The recommendation comes from the weighted assessment score. A licensed clinician approves it.', cta: r.appr === 'Waiting' ? 'Assign approval' : 'Assign assessments' };
+      const planFull = [['Level of care', target.lvl], ['Who it is for', target.who], ['Expected length', target.len], ['Goals', target.goals], ['Services', target.svc.replace(/; /g, ' · ')], ['Reassessments', 'Day 30, 60 and 90: PHQ-9, GAD-7, DAST-10, AUDIT, BARC-10, C-SSRS'], ['Step up when', target.up], ['Step down when', target.down], ['Exit', target.exit]].map((x) => ({ k: x[0], v: x[1] }));
+      // why flagged
+      const hrTone = res ? 'crit' : has('miss') ? 'warn' : 'good', hrScore = res ? 64 : has('miss') ? 41 : 22;
+      const F = res ? [['Depression score rising over 90 days', 27], ['Co-occurring disorder', 21], ['ED visit in the last 120 days', 16]] : has('miss') ? [['Missed visits in the last 4 weeks', 19], ['Co-occurring disorder', 14], ['No contact in 10 days', 8]] : [['Co-occurring disorder', 12], ['Stable attendance', 6]];
+      const factors = F.map((f) => ({ t: f[0], p: '+' + f[1], w: Math.round(f[1] * 3) + '%' }));
+      const srT = sHigh ? 'crit' : cStat ? 'warn' : 'good';
+      const srSteps = [['Responses', sHigh ? 'From PCE today at 9:10 AM' : 'From PCE on ' + dAgo(20)], ['Rule applied', 'C-SSRS screener triage 1.2'], ['Risk indicators', cStat ? 'Yes to Q1, Q2, Q6 · behavior more than 3 months ago' : 'No indicators'], ['Rule outcome', cStat ? cLvl : 'Low'], ['Clinician decision', cStat ? 'Waiting for a licensed clinician' : 'Not required'], ['Safety plan', cStat ? 'Missing' : 'Not required']].map((x) => ({ k: x[0], v: x[1] }));
+      // interventions
+      const ivs = openList(r).map((x) => ({ t: x.t, m: 'Clinical Care Management', o: x.o, d: x.d, s: x.s, bg: ST[x.s][0], fg: ST[x.s][1] }));
+      const chips = [['MRN: ' + r.mrn, 'grey'], ['Age: ' + r.age, 'grey'], ['Gender: ' + r.sex, 'grey'], ['Coverage: ' + cov, 'grey'], [ongoing ? 'Ongoing care member' : 'New member', 'good'], [cur, 'info']].map((c) => ({ t: c[0], bg: TN[c[1]][0], fg: TN[c[1]][1] }));
+      const nextCk = S.slice(4).find((x) => x.st === 'todo');
+      const race = pk(['Black or African American', 'White', 'Hispanic or Latino', 'Two or more races'], 3);
+      const apprText = appr ? 'Approved' : r.appr === 'Waiting' ? 'Waiting for approval' : 'Not ready';
+      const apprTone = appr ? 'good' : r.appr === 'Waiting' ? 'pend' : 'grey';
+      const patientKv = [['MRN', r.mrn], ['Age', String(r.age)], ['Gender', r.sex], ['Race', race], ['Coverage', cov]].map((x) => ({ k: x[0], v: x[1] }));
+      const pathKv = [['Started', appr ? dFull(pd) : 'Not started'], ['Approved by', appr ? r.by : 'Pending'], ['Next checkpoint', nextCk ? nextCk.title + (appr ? ' · ' + nextCk.sub.replace('Due ', '') : '') : 'None'], ['Review', res ? 'Change recommended' : 'No change recommended']].map((x) => ({ k: x[0], v: x[1] }));
+      const clinKv = [['Care coordinator', coord], ['Team', 'Adult outpatient team'], ['Site', 'Westland'], ['Last contact', lastC + (lastC === 1 ? ' day ago' : ' days ago')]].map((x) => ({ k: x[0], v: x[1] }));
+      const clinInit = clin.split(' ').map((w) => w[0]).join('');
+      return {
+        kindBg: ongoing ? TN.good[0] : TN.info[0], kindFg: ongoing ? TN.good[1] : TN.info[1], apprBg: TN[apprTone][0], apprFg: TN[apprTone][1], apprText, pathTag: cur, patientKv, pathKv, clinKv, clinInit, clinName: clin,
+        sc: scOf(r), initials, name: r.name, chips, team: 'Clinician ' + clin + ' · Care coordinator ' + coord + ' · Last contact ' + lastC + ' days ago',
+        steps, stepLabel, nextText, journeyKind: ongoing ? 'Ongoing care member' : 'New member', selStep: S[sIdx], alerts, attn, attnCount: attn.length + (attn.length === 1 ? ' item' : ' items'), overview, plan,
+        histNote, tiles, events, pc, planTitle: res ? 'Standard plan for the recommended pathway' : 'Standard plan for this pathway', planFull,
+        hr: { t: (res ? 'High' : has('miss') ? 'Medium' : 'Low') + ' · ' + hrScore, bg: TN[hrTone][0], fg: TN[hrTone][1] }, factors,
+        sr: { t: 'C-SSRS ' + (cStat ? cLvl : 'Low'), bg: TN[srT][0], fg: TN[srT][1] }, srSteps,
+        ivs, noIv: ivs.length === 0
+      };
+    };
+    const selM = all.find((x) => x.mrn === st.sel) || null;
+    const dtab = st.tab || 'ov';
+    const dm = detail(selM || all[0]);
+    dm.assign = openAp((selM || all[0]).mrn);
+    const TABS = [['ov', 'Overview'], ['tl', 'Timeline'], ['path', 'Care pathway'], ['why', 'Why flagged'], ['iv', 'Interventions']];
+    const tabs = TABS.map((t) => { const on = dtab === t[0]; return { label: t[1], on, fg: on ? '#14181E' : '#6A7380', fw: on ? 700 : 500, bb: on ? '#0E4569' : 'transparent', pick: () => this.setState({ tab: t[0] }) }; });
+    const FUN = [
+      ['all', 'All members', '300', '#0E4569', 'on the program', '33 without an intervention'],
+      ['ns', 'Not started', '4', '#B42318', 'No assessments yet', '4 without an intervention'],
+      ['inc', 'Incomplete', '11', '#D9A400', 'Some assessments missing', '9 without an intervention'],
+      ['ready', 'Ready', '285', '#18723A', 'All assessments done', '10 waiting for pathway approval']
+    ];
+    const strip = FUN.map((x) => { const on = x[0] === 'all' ? !m : m === x[0]; return { label: x[1], n: x[2], dot: x[3], sub: x[4], sub2: x[5], on: on ? 'true' : 'false', bl: on ? '4px solid #0E4569' : '1px solid #DCE1E7', pad: on ? '18px 20px 18px 17px' : '18px 20px', aria: x[1] + ', ' + x[2] + ' members', pick: pickM(x[0]) }; });
+    const ATT = [
+      ['h', 'Safety'],
+      ['safety', 'Suicide risk High', 1, '#B42318'],
+      ['h', 'Member'],
+      ['new', 'New member', 36, '#8A5A00'],
+      ['ongoing', 'Ongoing care member', 264, '#4F5865'],
+      ['h', 'Ownership'],
+      ['unassigned', 'No intervention assigned', 33, '#B42318'],
+      ['h', 'Pathway'],
+      ['await', 'Awaiting approval', 10, '#5B4BB7'],
+      ['result', 'Change recommended', 14, '#B42318'],
+      ['h', 'Follow-up'],
+      ['miss', 'Missing planned visits', 19, '#B42318']
+    ];
+    const attOn = ATT.find((x) => x[0] === m) || null;
+    const attOpt = (x) => ({ isHead: false, isOpt: true, label: x[1], n: x[2], dot: x[3], on: m === x[0] ? 'true' : 'false', bg: m === x[0] ? '#E8F0F7' : '#fff', fw: m === x[0] ? 700 : 500, pick: () => this.setState({ m: x[0], op: null, pg: 1 }) });
+    const att = {
+      open: op === 'att', aria: attOn ? 'Filter: ' + attOn[1] + '. Change filter' : 'Filter members', bg: (attOn || op === 'att') ? '#E8F0F7' : 'transparent', sw: attOn ? 2.5 : 2,
+      toggle: () => this.setState({ op: op === 'att' ? null : 'att' }),
+      opts: [{ isHead: false, isOpt: true, label: 'Everyone', n: 300, dot: '#DCE1E7', on: attOn ? 'false' : 'true', bg: attOn ? '#fff' : '#E8F0F7', fw: attOn ? 500 : 700, pick: () => this.setState({ m: null, op: null, pg: 1 }) }]
+        .concat(ATT.map((x) => x[0] === 'h' ? { isHead: true, isOpt: false, label: x[1] } : attOpt(x)))
+    };
+    const PLAB = { out: 'ASAM 1.0', mat: 'ASAM 1.0 with MOUD (MAT)', shh: 'SUD Health Home', iop: 'ASAM 2.1 IOP' };
+    const ILAB = { none: 'None yet', active: 'Assigned or accepted', na: 'Not needed' };
+    const chips = [];
+    if (m) chips.push({ label: M[m] ? M[m].t : m, clear: () => this.setState({ m: null }) });
+    if (fa !== 'all') chips.push({ label: 'Assessments: ' + fa, clear: () => this.setState({ fa: 'all' }) });
+    if (fp !== 'all') chips.push({ label: 'Pathway: ' + (PLAB[fp] || fp), clear: () => this.setState({ fp: 'all' }) });
+    if (fap !== 'all') chips.push({ label: 'Pathway approval: ' + (pLab[fap] || fap), clear: () => this.setState({ fap: 'all' }) });
+    if (fi !== 'all') chips.push({ label: 'Intervention: ' + (ILAB[fi] || fi), clear: () => this.setState({ fi: 'all' }) });
+    if (q) chips.push({ label: 'Search: ' + q, clear: () => this.setState({ q: '' }) });
+    const MCOUNT = { all: 300, ns: 4, inc: 11, ready: 285, await: 10, due: 29, miss: 19, result: 14, unassigned: 33, safety: 1, new: 36, ongoing: 264 };
+    const scope = other ? rows.length : (m && MCOUNT[m] !== undefined ? MCOUNT[m] : total);
+    const PER = 20, pgN = Math.max(1, Math.ceil(scope / PER)), pgCur = Math.min(st.pg || 1, pgN);
+    const pgFrom = rows.length === 0 ? 0 : (pgCur - 1) * PER + 1, pgTo = rows.length === 0 ? 0 : (pgCur - 1) * PER + rows.length;
+    const pgText = rows.length + ' of ' + scope + ' members';
+    const pgRange = rows.length === 0 ? 'No members' : 'Showing ' + pgFrom + ' to ' + pgTo + ' of ' + scope;
+    const pgSet = (n) => () => this.setState({ pg: Math.min(Math.max(1, n), pgN) });
+    const pgList = pgN <= 5 ? Array.from({ length: pgN }, (_, i) => i + 1) : [1, 2, 3, '…', pgN];
+    const pg = {
+      items: pgList.map((v) => { const on = v === pgCur, dots = v === '…';
+        return { label: v, aria: dots ? 'More pages' : 'Page ' + v, cur: on ? 'page' : 'false', bg: on ? '#0E4569' : '#fff', fg: on ? '#fff' : dots ? '#6A7380' : '#14181E', bd: on ? '#0E4569' : dots ? 'transparent' : '#DCE1E7', fw: on ? 700 : 500, pick: dots ? () => {} : pgSet(v) }; }),
+      prev: pgSet(pgCur - 1), next: pgSet(pgCur + 1),
+      firstPage: pgCur === 1 ? 'true' : 'false', lastPage: pgCur === pgN ? 'true' : 'false',
+      prevFg: pgCur === 1 ? '#8A94A1' : '#14181E', nextFg: pgCur === pgN ? '#8A94A1' : '#14181E'
+    };
+    const expDo = (kind) => () => {
+      this.setState({ op: null, toast: 'Exporting ' + rows.length + ' members to ' + kind + '. The file includes only the columns and filters you see now.' });
+      clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 4000);
+    };
+    const exp = {
+      open: op === 'exp', bg: op === 'exp' ? '#E8F0F7' : 'transparent',
+      toggle: () => this.setState({ op: op === 'exp' ? null : 'exp' }),
+      scope: anyFilter ? rows.length + ' members in this filtered list' : rows.length + ' members in this list',
+      opts: [{ label: 'CSV (.csv)', pick: expDo('CSV') }, { label: 'Excel (.xlsx)', pick: expDo('Excel') }]
+    };
+    return {
+      ap, apOpen: !!apR, closeAp: () => this.setState({ ap: null, apSel: null, apRe: null, apReD: null, apMore: false, apDD: null }), hasToast: !!st.toast, toast: st.toast || '',
+      side, sb, mods, isCcm: mod === 'ccm', isRisk: mod === 'risk',
+      dm, tabs, drawerOpen: !!selM, closeDrawer: () => this.setState({ sel: null }),
+      tOv: dtab === 'ov', tTl: dtab === 'tl', tPath: dtab === 'path', tWhy: dtab === 'why', tIv: dtab === 'iv',
+      strip, selAll, bulk, att, exp, chips, h, rows, anyFilter, pg, pgRange,
+      anyOpen: !!op,
+      closeMenu: () => this.setState({ op: null }),
+      q: st.q || '',
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      clearAll: () => this.setState({ m: null, q: '', fa: 'all', fp: 'all', fap: 'all', fi: 'all', op: null }),
+      listTitle: m && m !== 'all' ? M[m].t : 'All members',
+      
+      empty: rows.length === 0,
+      countText: pgText,
+    };
+  }
+}
+</script>
+</body>
+</html>
