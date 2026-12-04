@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group: waiting for pathway decision</title>
+<script src="lib/react.js"></script><script src="lib/react-dom.js"></script><script src="lib/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;color-scheme:light}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{color:#14181E}a:hover{color:#4F5865}
+.nav:hover{background:#E8F0F7}
+.gcard:hover{background:#FCF5DF}
+.drow:hover{background:#FCF5DF}
+.dark:hover{background:#0A3653}
+.red:hover{background:#912018}
+.side{position:sticky;top:0;height:100vh;align-self:flex-start;overflow-y:auto}
+@media (max-width: 820px){.side{position:static;height:auto;align-self:stretch}}
+button:focus-visible,a:focus-visible{outline:2px solid #2F6AA3;outline-offset:2px}
+.fade{animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.fade{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; overflow: clip; box-sizing: border-box; min-height: 1000px; font-family: 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif; color: #14181E; display: flex; flex-wrap: wrap; align-items: stretch; background-color: #FEFCF6">
+
+  
+
+  <main style="position: relative; flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+    <div style="display: flex; align-items: center; gap: 10px; flex: none" aria-label="Lumenore IMPACT">
+      <div aria-hidden="true" style="flex: none; width: 40px; height: 40px; background: #0E4569; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 4v16M7 20h11M13 4h5v6h-5z"></path></svg></div>
+      <div style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 16px; font-weight: 700">Lumenore IMPACT</span><span style="font-size: 12px; color: #6A7380">Westland</span></div>
+    </div>
+    <div style="width: 1px; align-self: stretch; background: #DCE1E7"></div>
+    <nav aria-label="Modules" style="display: flex; align-items: center; gap: 8px"><a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 14px; border: 1px solid #0E4569; background: #0E4569; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none; box-sizing: border-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex: none"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg><span>Clinical care management</span></a><a href="Flow-RiskModule.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 14px; border: 1px solid #DCE1E7; background: #FFFFFF; color: #14181E; font-size: 14px; font-weight: 600; text-decoration: none; box-sizing: border-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex: none"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z M12 8v4 M12 16h.01"></path></svg><span>Risk management</span><span aria-hidden="true" style="flex: none; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; background: #B42318; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span></a></nav>
+  </header>
+
+
+    <nav aria-label="Breadcrumb" style="font-size: 14px; color: #6A7380; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+      <a href="Groups.dc.html" style="font-weight: 600">Members</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #14181E; font-weight: 600">Waiting for pathway decision</span>
+    </nav>
+    <sc-if value="{{ sNew }}" hint-placeholder-val="{{ true }}">
+    <section aria-label="Urgent safety case" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 16px 20px; background: #FDECEC; border: 1px solid #B42318; border-radius: 0; color: #B42318">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex: none"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+      <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 3px; color: #14181E">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #B42318">Urgent · suicide risk High</div>
+        <div style="font-size: 17px; font-weight: 700">Long, J. needs a safety plan</div>
+        <div style="font-size: 14px; color: #4F5865">Screened today at 9:10 AM in PCE · due Dec 3, 9:10 AM · <b style="color: #B42318">No one assigned</b></div>
+      </div>
+      <div style="flex: none; font-size: 22px; font-weight: 800">18h 40m left</div>
+      <a href="Member.dc.html" style="flex: none; min-height: 38px; box-sizing: border-box; display: flex; align-items: center; border-radius: 0; background: #B42318; color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 12px 20px; text-decoration: none">Open Long, J.</a>
+    </section>
+    </sc-if>
+    <sc-if value="{{ sAsg }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Safety case in progress" class="fade" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 20px; background: #FFF4DB; border: 1px solid #FFF4DB; border-radius: 0">
+      <div style="flex: 1 1 320px; min-width: 0; font-size: 14px"><b>Safety plan in progress</b> · Long, J. (suicide risk High) · with <b>Maya Chen</b></div>
+      <div style="flex: none; font-size: 14px; font-weight: 700; color: #8A5A00">18h 40m left · due Dec 3, 9:10 AM</div>
+    </section>
+    </sc-if>
+
+    <section style="background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 0; display: flex; flex-direction: column">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 20px">
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+            <h1 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em">Waiting for pathway decision</h1>
+            <span style="font-size: 12px; font-weight: 700; border-radius: 0; padding: 3px 8px; background: #FFF4DB; color: #8A5A00">Needs: Pathway decision</span>
+          </div>
+          <div style="font-size: 14px; color: #4F5865">All 11 assessments are done. A licensed clinician approves, changes or keeps the recommended pathway. You assign who decides.</div>
+        </div>
+        <div style="flex: none; display: flex; align-items: center; gap: 16px">
+          <div style="display: flex; flex-direction: column; align-items: flex-end">
+            <span style="font-size: 30px; line-height: 1.1; font-weight: 700">10</span>
+            <span style="font-size: 13px; font-weight: 700; color: {{ noneFg }}">{{ noneText }}</span>
+          </div>
+          <sc-if value="{{ anyNone }}" hint-placeholder-val="{{ true }}">
+            <button class="dark" onClick="{{ assignAll }}" style="min-height: 38px; border: 0; border-radius: 0; background: #0E4569; color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 10px 18px">Assign intervention to all</button>
+          </sc-if>
+        </div>
+      </div>
+      <div style="overflow-x: auto">
+        <div style="min-width: 860px">
+          <div style="display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.5fr) 170px; gap: 16px; padding: 8px 20px; border-top: 1px solid #ECEFF3; border-bottom: 1px solid #ECEFF3; font-size: 12px; font-weight: 700; color: #6A7380; letter-spacing: .04em; text-transform: uppercase">
+            <div>Member</div><div>Recommended pathway</div><div>Waiting</div><div>Who decides</div><div style="text-align: right">Action</div>
+          </div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+            <div class="drow" style="display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.5fr) 170px; gap: 16px; align-items: center; padding: 14px 20px; border-bottom: 1px solid #E8F0F7; background: {{ r.bg }}">
+              <div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+                <div style="flex: none; width: 36px; height: 36px; border-radius: 0; background: #ECEFF3; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center" aria-hidden="true">{{ r.ini }}</div>
+                <div style="min-width: 0; display: flex; flex-direction: column; gap: 3px; align-items: flex-start">
+                  <sc-if value="{{ r.link }}" hint-placeholder-val="{{ false }}"><a href="Member.dc.html" style="font-size: 15px; font-weight: 700">{{ r.name }}</a></sc-if>
+                  <sc-if value="{{ r.noLink }}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; font-weight: 700">{{ r.name }}</span></sc-if>
+                  <span style="font-size: 12px; color: #6A7380">{{ r.meta }}</span>
+                  <sc-if value="{{ r.safe }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; border-radius: 0; padding: 3px 8px; background: #FDECEC; color: #B42318"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex: none"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>Suicide risk High</span></sc-if>
+                </div>
+              </div>
+              <div><div style="font-size: 14px; font-weight: 600">{{ r.path }}</div><div style="font-size: 12px; color: #6A7380; margin-top: 2px">{{ r.code }}</div></div>
+              <div style="font-size: 14px; font-weight: 600; color: {{ r.waitFg }}">{{ r.wait }}</div>
+              <div style="font-size: 14px; font-weight: 600; color: {{ r.ownFg }}">{{ r.own }}</div>
+              <div style="display: flex; justify-content: flex-end">
+                <button class="{{ r.cls }}" onClick="{{ r.act }}" style="min-height: 38px; border: {{ r.bd }}; border-radius: 0; background: {{ r.btnBg }}; color: {{ r.btnFg }}; font-weight: 700; font-size: 14px; padding: 10px 16px; white-space: nowrap">{{ r.btn }}</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+      <div role="status" class="fade" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 30; background: #0E4569; color: #FFFFFF; border-radius: 0; padding: 14px 20px; font-size: 14px; font-weight: 600">{{ toast }}</div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const asg = st.asg || {};
+    const PW = { iop: ['Intensive Outpatient', 'ASAM 2.1 · IOP'], out: ['Outpatient', 'ASAM 1.0'], mat: ['Medication treatment (MAT)', 'ASAM 1.0 with MOUD'], shh: ['SUD Health Home', 'ASAM 1.0'] };
+    const R = (name, mrn, age, sex, pw, wait, team, owner, late, safe) => ({ name, mrn, age, sex, pw, wait, team, owner, late, safe: !!safe });
+    const all = [
+      R('Long, J.', 'HH177762', 66, 'Female', 'iop', 13, 'Maya Chen', '', '', true),
+      R('Cox, S.', 'HH967815', 58, 'Female', 'mat', 14, 'Priya Nair', 'Priya Nair', '2 days past due'),
+      R('Reed, A.', 'HH402118', 39, 'Male', 'shh', 9, 'Elena Jackson', '', ''),
+      R('Long, E.', 'HH211860', 47, 'Female', 'shh', 6, 'Priya Nair', 'Priya Nair', ''),
+      R('Hall, P.', 'HH658290', 52, 'Female', 'mat', 5, 'Marcus Webb', '', ''),
+      R('Bennett, K.', 'HH733041', 29, 'Male', 'out', 4, 'Elena Jackson', 'Elena Jackson', ''),
+      R('Ortiz, M.', 'HH590732', 44, 'Female', 'iop', 3, 'Maya Chen', 'Maya Chen', ''),
+      R('Myers, D.', 'HH191923', 18, 'Male', 'out', 2, 'Marcus Webb', '', ''),
+      R('Price, N.', 'HH816457', 61, 'Male', 'out', 2, 'Marcus Webb', 'Marcus Webb', ''),
+      R('Ward, C.', 'HH349905', 35, 'Female', 'mat', 1, 'Elena Jackson', 'Elena Jackson', '')
+    ];
+    const toastNow = (t) => { this.setState({ toast: t }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 3500); };
+    let none = 0;
+    const rows = all.map((r) => {
+      const owner = asg[r.mrn] || r.owner;
+      const isNone = !owner, isLate = !asg[r.mrn] && !!r.late;
+      if (isNone) none++;
+      return {
+        name: r.name, meta: r.mrn + ' · ' + r.age + ' · ' + r.sex, ini: r.name.split(', ')[0][0] + r.name.split(', ')[1][0],
+        link: r.mrn === 'HH177762', noLink: r.mrn !== 'HH177762', safe: r.safe, bg: r.safe ? '#FDECEC' : 'transparent',
+        path: PW[r.pw][0], code: PW[r.pw][1], wait: r.wait + (r.wait === 1 ? ' day' : ' days'), waitFg: r.wait > 7 ? '#B42318' : '#14181E',
+        own: isNone ? 'No one assigned' : isLate ? owner + ' · ' + r.late : owner + ' · due Dec 3', ownFg: isNone || isLate ? '#B42318' : '#14181E',
+        btn: isNone ? 'Assign intervention' : 'Reassign', cls: isNone ? 'dark' : '',
+        btnBg: isNone ? '#0E4569' : '#FFFFFF', btnFg: isNone ? '#FFFFFF' : '#14181E', bd: isNone ? '0' : '1px solid #DCE1E7',
+        act: isNone ? () => { this.setState({ asg: Object.assign({}, asg, { [r.mrn]: r.team }) }); toastNow('Pathway decision for ' + r.name + ' assigned to ' + r.team + '. Due Dec 3.'); } : () => toastNow('Reassign opens the assign panel (not in this ideation).')
+      };
+    });
+    const assignAll = () => { const n = Object.assign({}, asg); all.forEach((r) => { if (!n[r.mrn] && !r.owner) n[r.mrn] = r.team; }); this.setState({ asg: n }); toastNow(none + ' pathway decisions assigned to each member\'s care team clinician. Due Dec 3.'); };
+    return {
+      rows, anyNone: none > 0, assignAll, noneText: none > 0 ? none + ' no one assigned' : 'Everyone has an owner', noneFg: none > 0 ? '#B42318' : '#18723A',
+      hasToast: !!st.toast, toast: st.toast || '', sNew: true, sAsg: false
+    };
+  }
+}
+</script>
+</body>
+</html>

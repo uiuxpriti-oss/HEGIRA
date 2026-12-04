@@ -1,0 +1,511 @@
+{
+  "attachments": {},
+  "boards": {
+    "Flow-Assign-1-Recommended.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Assign intervention 1 · Opens with every recommended intervention ticked, each with owner and due date",
+      "w": 1440,
+      "x": 0,
+      "y": 4872
+    },
+    "Flow-Assign-2-AddMore.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Assign intervention 2 · Add another intervention and change its owner",
+      "w": 1440,
+      "x": 1520,
+      "y": 4872
+    },
+    "Flow-Assign-3-Done.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Assign intervention 3 · Assigned: toast, banner in progress, all interventions on the row",
+      "w": 1440,
+      "x": 3040,
+      "y": 4872
+    },
+    "Flow-Assign-4-ChangeOpen.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Assign intervention 4 · Member with an open intervention: change its owner and add a new one",
+      "w": 1440,
+      "x": 4560,
+      "y": 4872
+    },
+    "Flow-Assign-5-MemberTab.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Assign intervention 5 · Member record lists every open intervention",
+      "w": 1440,
+      "x": 6080,
+      "y": 4872
+    },
+    "Flow-Bulk-1-Selected.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Bulk assign 1 · Rows selected, bulk bar on",
+      "w": 1440,
+      "x": 7600,
+      "y": 4872
+    },
+    "Flow-Bulk-2-Review.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Bulk assign 2 · Review panel: grouped by intervention, skipped shown",
+      "w": 1440,
+      "x": 9120,
+      "y": 4872
+    },
+    "Flow-CareMapping.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "Ongoing care mapping · map members already in care to a standard pathway",
+      "w": 1440,
+      "x": 3240,
+      "y": -1264
+    },
+    "Flow-ColumnMenu.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Column filter menu open",
+      "w": 1440,
+      "x": 3040,
+      "y": -1264
+    },
+    "Flow-Filter.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Metric card filter: awaiting pathway approval",
+      "w": 1440,
+      "x": 1520,
+      "y": -1264
+    },
+    "Flow-Interventions.dc.html": {
+      "expand": "fill",
+      "h": 2050,
+      "is_interactive": true,
+      "title": "Interventions (module) · work first, analytics folded away",
+      "w": 1440,
+      "x": 1620,
+      "y": -1264
+    },
+    "Flow-Member-Interventions.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Member record: Interventions",
+      "w": 1440,
+      "x": 6080,
+      "y": 1212
+    },
+    "Flow-Member-Overview.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Member record: Overview",
+      "w": 1440,
+      "x": 0,
+      "y": 1212
+    },
+    "Flow-Member-Pathway.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Member record: Care pathway",
+      "w": 1440,
+      "x": 3040,
+      "y": 1212
+    },
+    "Flow-Member-Timeline.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Member record: Timeline",
+      "w": 1440,
+      "x": 1520,
+      "y": 1212
+    },
+    "Flow-Member-Why.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Member record: Why flagged",
+      "w": 1440,
+      "x": 4560,
+      "y": 1212
+    },
+    "Flow-RiskModule.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Risk management module (not designed yet)",
+      "w": 1440,
+      "x": 9120,
+      "y": -1264
+    },
+    "Flow-SafetyAssign.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Safety case: assign panel with Safety plan review ticked",
+      "w": 1440,
+      "x": 4560,
+      "y": -1264
+    },
+    "Flow-SafetyAssigned.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Safety case: assigned",
+      "w": 1440,
+      "x": 6080,
+      "y": -1264
+    },
+    "Flow-SafetyOverdue.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Flow · Safety case: overdue",
+      "w": 1440,
+      "x": 7600,
+      "y": -1264
+    },
+    "Group.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "title": "Ideation 2 · Group: waiting for pathway decision",
+      "w": 1440,
+      "x": -11507,
+      "y": 31653
+    },
+    "Groups.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "title": "Ideation 1 · Members: groups that need action",
+      "w": 1440,
+      "x": -13027,
+      "y": 31653
+    },
+    "Idea-Cards-A-Action.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Option 1 · Action cards (recommended)",
+      "w": 1440,
+      "x": -11507,
+      "y": 39324
+    },
+    "Idea-Cards-B-Chips-p86c.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Option 2 · One number, then chips copy",
+      "w": 1440,
+      "x": -11427,
+      "y": 16945
+    },
+    "Idea-Cards-B-Chips.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Option 2 · One number, then chips",
+      "w": 1440,
+      "x": -12943,
+      "y": 16945
+    },
+    "Idea-Cards-C-Headline.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Option 3 · One headline, list beside it",
+      "w": 1440,
+      "x": -8467,
+      "y": 39324
+    },
+    "Idea-Cards-D-FolderTabs.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Option 4 · Folder tabs: the chosen tab joins the table",
+      "w": 1440,
+      "x": -5427,
+      "y": 39324
+    },
+    "Idea-Cards-Simpler.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "title": "Compare · the three options side by side",
+      "w": 1440,
+      "x": -13027,
+      "y": 39324
+    },
+    "Idea-Chips-Selected.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "title": "Option 2 · How a chosen chip should look: 6 treatments",
+      "w": 1440,
+      "x": -6947,
+      "y": 39324
+    },
+    "Idea-HostNav-A1.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Idea A1 · No switch on the page: the host sidebar opens each module (Clinical care management)",
+      "w": 1440,
+      "x": -13027,
+      "y": 33384
+    },
+    "Idea-HostNav-A2-Risk.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Idea A2 · Risk management, opened from the host sidebar",
+      "w": 1440,
+      "x": -11507,
+      "y": 33384
+    },
+    "Idea-HostNav-B1.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Idea B1 · Module switcher at the top of the page",
+      "w": 1440,
+      "x": -9987,
+      "y": 33384
+    },
+    "Idea-HostNav-B2-Open.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Idea B2 · Module switcher open, Risk shows 1 urgent",
+      "w": 1440,
+      "x": -8467,
+      "y": 33384
+    },
+    "Idea-Ref-Dashboard-Filter.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Idea C2 · \"Awaiting pathway approval\" picked: table narrows",
+      "w": 1440,
+      "x": -11507,
+      "y": 35384
+    },
+    "Idea-Ref-Dashboard.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Idea C1 · Square theme: top bar with tabs, 3 KPI cards, Needs attention panel, table",
+      "w": 1440,
+      "x": -13027,
+      "y": 35384
+    },
+    "Idea-Ref-Modules-Top-Risk.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Idea D2 · Risk management module selected",
+      "w": 1440,
+      "x": -11507,
+      "y": 37324
+    },
+    "Idea-Ref-Modules-Top.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Idea D1 · Lumenore IMPACT icon and modules at the top left, section tabs below",
+      "w": 1440,
+      "x": -13027,
+      "y": 37324
+    },
+    "Main-Rounded.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Members – rounded theme (buttons and inputs 8px, cards 12px)",
+      "w": 1440,
+      "x": -12943,
+      "y": 13149
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Members – metrics card above table",
+      "w": 1440,
+      "x": 0,
+      "y": -1264
+    },
+    "Member.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "title": "Ideation 3 · Member: Long, J.",
+      "w": 1440,
+      "x": -9987,
+      "y": 31653
+    },
+    "PathwayLibrary.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "Pathway library",
+      "w": 1440,
+      "x": 0,
+      "y": 3092
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-02T10:45:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "ideation",
+    "hostnav",
+    "refdash",
+    "modtop",
+    "cardopts",
+    "flows-list",
+    "flows-member",
+    "library",
+    "assign"
+  ],
+  "notes": {
+    "assign": {
+      "kind": "title1",
+      "maxW": 10560,
+      "text": "Assign intervention flow",
+      "w": 240,
+      "x": 0,
+      "y": 4632
+    },
+    "cardopts": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Ideation: simpler cards, three live options (click a card to filter)",
+      "w": 240,
+      "x": -13027,
+      "y": 39084
+    },
+    "flows-list": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Members page: list flows",
+      "w": 240,
+      "x": 0,
+      "y": -1504
+    },
+    "flows-member": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Members page: member record (Long, J.)",
+      "w": 240,
+      "x": 0,
+      "y": 972
+    },
+    "hostnav": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Ideation: no sidebar in our design (the host app builder owns navigation)",
+      "w": 240,
+      "x": -13027,
+      "y": 33144
+    },
+    "ideation": {
+      "kind": "title1",
+      "maxW": 4400,
+      "text": "Ideation: drill-down (groups → list → member)",
+      "w": 240,
+      "x": -13027,
+      "y": 31413
+    },
+    "library": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "Pathway library",
+      "w": 240,
+      "x": 0,
+      "y": 2852
+    },
+    "modtop": {
+      "kind": "title1",
+      "maxW": 3200,
+      "text": "Ideation: modules in the top bar, tabs below (square theme)",
+      "w": 240,
+      "x": -13027,
+      "y": 37084
+    },
+    "refdash": {
+      "kind": "title1",
+      "maxW": 3200,
+      "text": "Ideation: dashboard layout from reference, square theme (top bar, KPI cards, Needs attention panel)",
+      "w": 240,
+      "x": -13027,
+      "y": 35144
+    }
+  },
+  "order": [
+    "Main-Rounded.dc.html",
+    "Groups.dc.html",
+    "Group.dc.html",
+    "Member.dc.html",
+    "Idea-HostNav-A1.dc.html",
+    "Idea-HostNav-A2-Risk.dc.html",
+    "Idea-HostNav-B1.dc.html",
+    "Idea-HostNav-B2-Open.dc.html",
+    "Idea-Ref-Dashboard.dc.html",
+    "Idea-Ref-Dashboard-Filter.dc.html",
+    "Idea-Ref-Modules-Top.dc.html",
+    "Idea-Ref-Modules-Top-Risk.dc.html",
+    "Idea-Cards-Simpler.dc.html",
+    "Idea-Cards-A-Action.dc.html",
+    "Idea-Cards-B-Chips.dc.html",
+    "Idea-Cards-C-Headline.dc.html",
+    "Idea-Chips-Selected.dc.html",
+    "Idea-Cards-B-Chips-p86c.dc.html",
+    "Idea-Cards-D-FolderTabs.dc.html",
+    "Main.dc.html",
+    "Flow-Interventions.dc.html",
+    "Flow-CareMapping.dc.html",
+    "Flow-Filter.dc.html",
+    "Flow-ColumnMenu.dc.html",
+    "Flow-SafetyAssign.dc.html",
+    "Flow-SafetyAssigned.dc.html",
+    "Flow-SafetyOverdue.dc.html",
+    "Flow-Member-Overview.dc.html",
+    "Flow-Member-Timeline.dc.html",
+    "Flow-Member-Pathway.dc.html",
+    "Flow-Member-Why.dc.html",
+    "Flow-Member-Interventions.dc.html",
+    "Flow-RiskModule.dc.html",
+    "PathwayLibrary.dc.html",
+    "Flow-Assign-1-Recommended.dc.html",
+    "Flow-Assign-2-AddMore.dc.html",
+    "Flow-Assign-3-Done.dc.html",
+    "Flow-Assign-4-ChangeOpen.dc.html",
+    "Flow-Assign-5-MemberTab.dc.html",
+    "Flow-Bulk-1-Selected.dc.html",
+    "Flow-Bulk-2-Review.dc.html"
+  ],
+  "pages": [],
+  "title": "Members – Hegira IMPACT design system",
+  "v": 3
+}

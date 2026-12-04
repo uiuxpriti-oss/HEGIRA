@@ -8,49 +8,51 @@ Live design canvas: https://claude.ai/artifact/N41M3gGzwcA2Lje4mqcdxg
 
 ## Open it
 
-No build step, no dependencies to install. The boards are plain HTML.
+No build step, no dependencies to install. Every board is plain HTML.
 
 ```bash
 python3 -m http.server 8000
 # then open http://localhost:8000/
 ```
 
-`index.html` **is** the Members screen — the prototype opens straight into it. `boards.html` lists every
-board, grouped by flow, with the earlier explorations kept at the bottom. There is a quiet **All boards**
-link in the corner of the prototype.
+The URL opens straight into the **Members** screen. From there every link works — the module tabs,
+the member rows, the assign flow, interventions, ongoing care mapping. A quiet **All boards** link
+sits in the bottom-left corner and lists all 41 boards grouped by flow.
 
-Opening the files directly from the filesystem (`file://`) will not work — the boards load their runtime
-with relative `<script>` tags, which browsers block on `file://`.
+Opening the files directly from the filesystem (`file://`) will not work — the boards load their
+runtime with relative `<script>` tags, which browsers block on `file://`.
 
 GitHub Pages works as-is: **Settings → Pages → Deploy from branch → `main` / root**.
 
 ## What is in here
 
 ```
-index.html      the Members screen — what the URL opens
-boards.html     every board, grouped by flow
-preview/        runnable copy of each board (React + runtime injected)
-src/            source of truth — one .dc.html per board, plus canvas.json
-lib/            support.js (board runtime) and React
+index.html          the Members screen — what the URL opens
+all-boards.html     all 41 boards, grouped by flow
+*.dc.html           one file per board, each one runnable on its own
+canvas.json         board titles and canvas positions
+lib/                support.js (board runtime) and React
 ```
 
-`src/*.dc.html` is the authoring format: markup with `{{ bindings }}`, `<sc-if>` / `<sc-for>`
-for branches and loops, and a `class Component extends DCLogic` block holding the logic. Each file
-is one screen and is completely self-contained — no shared CSS, no imports between boards.
+Every board sits at the root under its real name, because the boards link to each other by that
+name — `Flow-Interventions.dc.html`, `Flow-Member-Overview.dc.html` and so on. Move them into a
+subfolder and every link inside the prototype breaks.
 
-`preview/*.html` is generated from `src/` by swapping the runtime `<script>` line. **Edit `src/`,
-never `preview/`.** To regenerate:
+`index.html` is a copy of `Main.dc.html` with the **All boards** link appended. If you change
+`Main.dc.html`, regenerate it:
 
 ```bash
-cd src
-for f in *.dc.html; do
-  sed 's#<script src="./support.js"></script>#<script src="../lib/react.js"></script><script src="../lib/react-dom.js"></script><script src="../lib/support.js"></script>#' \
-    "$f" > "../preview/${f%.dc.html}.html"
-done
+sed 's#<script src="./support.js"></script>#<script src="lib/react.js"></script><script src="lib/react-dom.js"></script><script src="lib/support.js"></script>#' \
+  Main.dc.html > index.html
+# then re-append the All boards anchor before </body>
 ```
 
-`index.html` is the same transform on `src/Main.dc.html`, with `lib/` instead of `../lib/`, plus the
-**All boards** link at the end of the body.
+## The authoring format
+
+A `.dc.html` file is one screen, completely self-contained — no shared CSS, no imports between
+boards. Markup with `{{ bindings }}`, `<sc-if>` and `<sc-for>` for branches and loops, and a
+`class Component extends DCLogic` block at the bottom holding the data and the handlers. The only
+line that differs from the design-canvas export is the `<script>` tag that loads the runtime.
 
 ## The boards that matter
 

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hegira IMPACT &mdash; Members (supervisor) prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light }
+  body { margin:0; background:#FEFCF6; color:#14181E;
+         font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif }
+  header { background:#0E4569; color:#fff; padding:30px 32px }
+  h1 { margin:0; font-size:22px; font-weight:800 }
+  header p { margin:8px 0 0; font-size:14px; opacity:.85; max-width:74ch; line-height:1.55 }
+  main { padding:28px 32px 64px; max-width:1360px }
+  section { margin:0 0 34px }
+  section.muted { border-top:1px solid #DCE1E7; padding-top:26px; margin-top:44px }
+  h2 { font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+       color:#6A7380; margin:0 0 4px }
+  .sub { margin:0 0 14px; font-size:13px; color:#4F5865; line-height:1.5; max-width:70ch }
+  ul { list-style:none; margin:0; padding:0;
+       display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px }
+  a { display:block; background:#fff; border:1px solid #DCE1E7; padding:16px;
+      text-decoration:none; color:#14181E }
+  a:hover { border-color:#0E4569 }
+  section.muted a { background:transparent }
+  .n { display:block; font-size:15px; font-weight:700 }
+  .t { display:block; font-size:13px; color:#4F5865; line-height:1.45; margin-top:4px }
+  .d { display:block; font-size:12px; color:#6A7380; margin-top:8px }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Hegira IMPACT &mdash; Members (supervisor) prototype</h1>
+    <p>Clinical Care Management for the clinical supervisor: the members list, the member record,
+       interventions, and ongoing care mapping. Every board is interactive &mdash; open one and click through it.
+       The clinician product is a separate prototype.</p>
+  </header>
+  <main>
+    <p class="sub" style="margin:-6px 0 26px"><a href="index.html" style="color:#0E4569;font-weight:700">&larr; Back to the prototype</a></p>
+    <section>
+      <h2>Start here</h2>
+      <p class="sub">The four screens that carry the product.</p>
+      <ul>
+      <li><a href="Main.dc.html"><span class="n">Main</span><span class="t">Members list — the supervisor's home</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Member-Overview.dc.html"><span class="n">Flow-Member-Overview</span><span class="t">Member record — evidence and the next decision</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Interventions.dc.html"><span class="n">Flow-Interventions</span><span class="t">Interventions — everything assigned to the care team</span><span class="d">1440 &times; 2050</span></a></li>
+      <li><a href="Flow-CareMapping.dc.html"><span class="n">Flow-CareMapping</span><span class="t">Ongoing care mapping — members already in care</span><span class="d">1440 &times; 1300</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Members list — states</h2>
+      <p class="sub">The same screen, mid-interaction.</p>
+      <ul>
+      <li><a href="Flow-Filter.dc.html"><span class="n">Flow-Filter</span><span class="t">A metric card picked: the table narrows</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-ColumnMenu.dc.html"><span class="n">Flow-ColumnMenu</span><span class="t">A column filter menu open</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Bulk-1-Selected.dc.html"><span class="n">Flow-Bulk-1-Selected</span><span class="t">Bulk assign — rows selected</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Bulk-2-Review.dc.html"><span class="n">Flow-Bulk-2-Review</span><span class="t">Bulk assign — review before sending</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-SidebarCollapsed.dc.html"><span class="n">Flow-SidebarCollapsed</span><span class="t">Sidebar collapsed</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Member record — tabs</h2>
+      <p class="sub">One member, five views.</p>
+      <ul>
+      <li><a href="Flow-Member-Overview.dc.html"><span class="n">Flow-Member-Overview</span><span class="t">Overview</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Member-Timeline.dc.html"><span class="n">Flow-Member-Timeline</span><span class="t">History — service timeline</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Member-Pathway.dc.html"><span class="n">Flow-Member-Pathway</span><span class="t">Care pathway</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Member-Why.dc.html"><span class="n">Flow-Member-Why</span><span class="t">Why this member is flagged</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Member-Interventions.dc.html"><span class="n">Flow-Member-Interventions</span><span class="t">Interventions for this member</span><span class="d">1440 &times; 1500</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Assign an intervention</h2>
+      <p class="sub">Step by step, the supervisor's core action.</p>
+      <ul>
+      <li><a href="Flow-Assign-1-Recommended.dc.html"><span class="n">Flow-Assign-1-Recommended</span><span class="t">1 — recommended items first</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Assign-2-AddMore.dc.html"><span class="n">Flow-Assign-2-AddMore</span><span class="t">2 — add more</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Assign-3-Done.dc.html"><span class="n">Flow-Assign-3-Done</span><span class="t">3 — assigned</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Assign-4-ChangeOpen.dc.html"><span class="n">Flow-Assign-4-ChangeOpen</span><span class="t">4 — change something already open</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-Assign-5-MemberTab.dc.html"><span class="n">Flow-Assign-5-MemberTab</span><span class="t">5 — seen from the member record</span><span class="d">1440 &times; 1500</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Safety follow-up</h2>
+      <p class="sub">High suicide risk: the 24-hour path.</p>
+      <ul>
+      <li><a href="Flow-SafetyAssign.dc.html"><span class="n">Flow-SafetyAssign</span><span class="t">Assign the follow-up and the safety plan</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-SafetyAssigned.dc.html"><span class="n">Flow-SafetyAssigned</span><span class="t">Assigned</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Flow-SafetyOverdue.dc.html"><span class="n">Flow-SafetyOverdue</span><span class="t">Overdue, escalated back</span><span class="d">1440 &times; 1500</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Other modules</h2>
+      <ul>
+      <li><a href="Flow-RiskModule.dc.html"><span class="n">Flow-RiskModule</span><span class="t">Risk management</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="PathwayLibrary.dc.html"><span class="n">PathwayLibrary</span><span class="t">The seven Year 1 pathways</span><span class="d">1440 &times; 1300</span></a></li>
+      </ul>
+    </section>
+    <section class="muted">
+      <h2>Explorations</h2>
+      <p class="sub">Earlier options kept for the record. These are <b>not</b> part of the flow — they are alternates we compared and set aside.</p>
+      <ul>
+      <li><a href="Group.dc.html"><span class="n">Group</span><span class="t">Ideation 2 · Group: waiting for pathway decision</span><span class="d">1440 &times; 1000</span></a></li>
+      <li><a href="Groups.dc.html"><span class="n">Groups</span><span class="t">Ideation 1 · Members: groups that need action</span><span class="d">1440 &times; 1000</span></a></li>
+      <li><a href="Idea-Cards-A-Action.dc.html"><span class="n">Idea-Cards-A-Action</span><span class="t">Option 1 · Action cards (recommended)</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-Cards-B-Chips.dc.html"><span class="n">Idea-Cards-B-Chips</span><span class="t">Option 2 · One number, then chips</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-Cards-C-Headline.dc.html"><span class="n">Idea-Cards-C-Headline</span><span class="t">Option 3 · One headline, list beside it</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-Cards-D-FolderTabs.dc.html"><span class="n">Idea-Cards-D-FolderTabs</span><span class="t">Option 4 · Folder tabs: the chosen tab joins the table</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-Cards-Simpler.dc.html"><span class="n">Idea-Cards-Simpler</span><span class="t">Compare · the three options side by side</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-Chips-Selected.dc.html"><span class="n">Idea-Chips-Selected</span><span class="t">Option 2 · How a chosen chip should look: 6 treatments</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-HostNav-A1.dc.html"><span class="n">Idea-HostNav-A1</span><span class="t">Idea A1 · No switch on the page: the host sidebar opens each module (Clinical care management)</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-HostNav-A2-Risk.dc.html"><span class="n">Idea-HostNav-A2-Risk</span><span class="t">Idea A2 · Risk management, opened from the host sidebar</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-HostNav-B1.dc.html"><span class="n">Idea-HostNav-B1</span><span class="t">Idea B1 · Module switcher at the top of the page</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-HostNav-B2-Open.dc.html"><span class="n">Idea-HostNav-B2-Open</span><span class="t">Idea B2 · Module switcher open, Risk shows 1 urgent</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-Ref-Dashboard.dc.html"><span class="n">Idea-Ref-Dashboard</span><span class="t">Idea C1 · Square theme: top bar with tabs, 3 KPI cards, Needs attention panel, table</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-Ref-Dashboard-Filter.dc.html"><span class="n">Idea-Ref-Dashboard-Filter</span><span class="t">Idea C2 · "Awaiting pathway approval" picked: table narrows</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-Ref-Modules-Top.dc.html"><span class="n">Idea-Ref-Modules-Top</span><span class="t">Idea D1 · Lumenore IMPACT icon and modules at the top left, section tabs below</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Idea-Ref-Modules-Top-Risk.dc.html"><span class="n">Idea-Ref-Modules-Top-Risk</span><span class="t">Idea D2 · Risk management module selected</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Main-Rounded.dc.html"><span class="n">Main-Rounded</span><span class="t">Members – rounded theme (buttons and inputs 8px, cards 12px)</span><span class="d">1440 &times; 1500</span></a></li>
+      <li><a href="Member.dc.html"><span class="n">Member</span><span class="t">Ideation 3 · Member: Long, J.</span><span class="d">1440 &times; 1000</span></a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
