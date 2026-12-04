@@ -3,73 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hegira IMPACT — Members flow</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Hegira IMPACT - Members (supervisor) prototype</title>
 <style>
-  body{margin:0;background:#FEFCF6;color:#14181E;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
-  .wrap{max-width:1100px;margin:0 auto;padding:40px 24px 72px}
-  h1{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
-  p.lead{margin:0 0 32px;font-size:15px;line-height:1.55;color:#4F5865;max-width:760px}
-  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A7380;margin:32px 0 12px}
-  ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-  a.card{display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:#fff;border:1px solid #DCE1E7;border-left:4px solid #0E4569;text-decoration:none;color:#14181E}
-  a.card:hover{background:#E8F0F7}
-  a.card .n{font-size:12px;font-weight:700;color:#6A7380;letter-spacing:.04em}
-  a.card .t{font-size:15px;font-weight:700}
-  a.card .d{font-size:13px;color:#6A7380;line-height:1.45}
-  .start{border-left-color:#B42318}
+  :root { color-scheme: light }
+  body { margin: 0; background: #FEFCF6; color: #14181E;
+         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif }
+  header { background: #0E4569; color: #fff; padding: 28px 32px }
+  h1 { margin: 0; font-size: 22px; font-weight: 800 }
+  header p { margin: 8px 0 0; font-size: 14px; opacity: .85; max-width: 70ch; line-height: 1.5 }
+  main { padding: 28px 32px 56px }
+  h2 { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+       color: #6A7380; margin: 0 0 14px }
+  ul { list-style: none; margin: 0; padding: 0;
+       display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px }
+  a { display: block; background: #fff; border: 1px solid #DCE1E7; padding: 16px;
+      text-decoration: none; color: #14181E }
+  a:hover { border-color: #0E4569 }
+  .n { display: block; font-size: 15px; font-weight: 700 }
+  .t { display: block; font-size: 13px; color: #4F5865; line-height: 1.45; margin-top: 4px }
+  .d { display: block; font-size: 12px; color: #6A7380; margin-top: 8px }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Hegira IMPACT — Members flow</h1>
-  <p class="lead">Clickable screens for the Clinical Care Management module, built for the clinical supervisor. Start with the Members page, then follow the states below. Every screen is a static page: click the cards, the filter, a row or Assign to move through the flow.</p>
-
-  <h2>Start here</h2>
-  <ol>
-    <li><a class="card start" href="Main.html"><span class="n">01</span><span class="t">Members</span><span class="d">The list, four assessment cards, filter, export and bulk select.</span></a></li>
-  </ol>
-
-  <h2>Members page: list states</h2>
-  <ol>
-    <li><a class="card" href="Flow-Filter.html"><span class="n">02</span><span class="t">Filtered by a card</span><span class="d">Awaiting pathway approval.</span></a></li>
-    <li><a class="card" href="Flow-ColumnMenu.html"><span class="n">03</span><span class="t">Column filter open</span><span class="d">Filtering from a column header.</span></a></li>
-    <li><a class="card" href="Flow-SafetyAssign.html"><span class="n">04</span><span class="t">Safety case: assign</span><span class="d">Safety plan review ticked in the panel.</span></a></li>
-    <li><a class="card" href="Flow-SafetyAssigned.html"><span class="n">05</span><span class="t">Safety case: assigned</span><span class="d">Owned, on time.</span></a></li>
-    <li><a class="card" href="Flow-SafetyOverdue.html"><span class="n">06</span><span class="t">Safety case: overdue</span><span class="d">Past the 24 hour window.</span></a></li>
-    <li><a class="card" href="Flow-RiskModule.html"><span class="n">07</span><span class="t">Risk management module</span><span class="d">Not designed yet.</span></a></li>
-  </ol>
-
-  <h2>Member record</h2>
-  <ol>
-    <li><a class="card" href="Flow-Member-Overview.html"><span class="n">08</span><span class="t">Overview</span><span class="d">What needs attention now, and the care plan.</span></a></li>
-    <li><a class="card" href="Flow-Member-Timeline.html"><span class="n">09</span><span class="t">Timeline</span><span class="d">What happened, in order.</span></a></li>
-    <li><a class="card" href="Flow-Member-Pathway.html"><span class="n">10</span><span class="t">Care pathway</span><span class="d">Level of care, services and visits.</span></a></li>
-    <li><a class="card" href="Flow-Member-Why.html"><span class="n">11</span><span class="t">Why flagged</span><span class="d">The scores behind the recommendation.</span></a></li>
-    <li><a class="card" href="Flow-Member-Interventions.html"><span class="n">12</span><span class="t">Interventions</span><span class="d">Every open item for this member.</span></a></li>
-  </ol>
-
-  <h2>Assign an intervention</h2>
-  <ol>
-    <li><a class="card" href="Flow-Assign-1-Recommended.html"><span class="n">13</span><span class="t">Recommended</span><span class="d">Opens with each recommended item ticked.</span></a></li>
-    <li><a class="card" href="Flow-Assign-2-AddMore.html"><span class="n">14</span><span class="t">Add another</span><span class="d">Add an item and change its owner.</span></a></li>
-    <li><a class="card" href="Flow-Assign-3-Done.html"><span class="n">15</span><span class="t">Assigned</span><span class="d">Toast, and the items on the row.</span></a></li>
-    <li><a class="card" href="Flow-Assign-4-ChangeOpen.html"><span class="n">16</span><span class="t">Change an open item</span><span class="d">Reassign, and add a new one.</span></a></li>
-    <li><a class="card" href="Flow-Assign-5-MemberTab.html"><span class="n">17</span><span class="t">On the member record</span><span class="d">All open items listed.</span></a></li>
-  </ol>
-
-  <h2>Reference</h2>
-  <ol>
-    <li><a class="card" href="PathwayLibrary.html"><span class="n">18</span><span class="t">Pathway library</span><span class="d">What a pathway is, and the seven Year 1 pathways.</span></a></li>
-  </ol>
-
-  <h2>Open ideas: the metric cards</h2>
-  <ol>
-    <li><a class="card" href="Idea-Cards-A-Action.html"><span class="n">A</span><span class="t">Action cards</span><span class="d">Cards point at work, not assessment status.</span></a></li>
-    <li><a class="card" href="Idea-Cards-B-Chips.html"><span class="n">B</span><span class="t">One number, then chips</span><span class="d">56 members need you today.</span></a></li>
-    <li><a class="card" href="Idea-Cards-C-Headline.html"><span class="n">C</span><span class="t">Headline and list</span><span class="d">One big number, reasons beside it.</span></a></li>
-    <li><a class="card" href="Idea-Cards-D-FolderTabs.html"><span class="n">D</span><span class="t">Folder tabs</span><span class="d">The chosen tab joins the table.</span></a></li>
-  </ol>
-</div>
+  <header>
+    <h1>Hegira IMPACT - Members (supervisor) prototype</h1>
+    <p>Clinical Care Management for the clinical supervisor: the members list, the member record,
+       interventions, and ongoing care mapping. Every board below is interactive - open one and click through it.</p>
+  </header>
+  <main>
+    <h2>Boards</h2>
+    <ul>
+      <li><a href="preview/Main-Rounded.html"><span class="n">Main-Rounded</span><span class="t">Members – rounded theme (buttons and inputs 8px, cards 12px)</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Groups.html"><span class="n">Groups</span><span class="t">Ideation 1 · Members: groups that need action</span><span class="d">1440 x 1000</span></a></li>
+      <li><a href="preview/Group.html"><span class="n">Group</span><span class="t">Ideation 2 · Group: waiting for pathway decision</span><span class="d">1440 x 1000</span></a></li>
+      <li><a href="preview/Member.html"><span class="n">Member</span><span class="t">Ideation 3 · Member: Long, J.</span><span class="d">1440 x 1000</span></a></li>
+      <li><a href="preview/Idea-HostNav-A1.html"><span class="n">Idea-HostNav-A1</span><span class="t">Idea A1 · No switch on the page: the host sidebar opens each module (Clinical care management)</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-HostNav-A2-Risk.html"><span class="n">Idea-HostNav-A2-Risk</span><span class="t">Idea A2 · Risk management, opened from the host sidebar</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-HostNav-B1.html"><span class="n">Idea-HostNav-B1</span><span class="t">Idea B1 · Module switcher at the top of the page</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-HostNav-B2-Open.html"><span class="n">Idea-HostNav-B2-Open</span><span class="t">Idea B2 · Module switcher open, Risk shows 1 urgent</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Ref-Dashboard.html"><span class="n">Idea-Ref-Dashboard</span><span class="t">Idea C1 · Square theme: top bar with tabs, 3 KPI cards, Needs attention panel, table</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Ref-Dashboard-Filter.html"><span class="n">Idea-Ref-Dashboard-Filter</span><span class="t">Idea C2 · "Awaiting pathway approval" picked: table narrows</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Ref-Modules-Top.html"><span class="n">Idea-Ref-Modules-Top</span><span class="t">Idea D1 · Lumenore IMPACT icon and modules at the top left, section tabs below</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Ref-Modules-Top-Risk.html"><span class="n">Idea-Ref-Modules-Top-Risk</span><span class="t">Idea D2 · Risk management module selected</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Cards-Simpler.html"><span class="n">Idea-Cards-Simpler</span><span class="t">Compare · the three options side by side</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Cards-A-Action.html"><span class="n">Idea-Cards-A-Action</span><span class="t">Option 1 · Action cards (recommended)</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Cards-B-Chips.html"><span class="n">Idea-Cards-B-Chips</span><span class="t">Option 2 · One number, then chips</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Cards-C-Headline.html"><span class="n">Idea-Cards-C-Headline</span><span class="t">Option 3 · One headline, list beside it</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Chips-Selected.html"><span class="n">Idea-Chips-Selected</span><span class="t">Option 2 · How a chosen chip should look: 6 treatments</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Cards-B-Chips-p86c.html"><span class="n">Idea-Cards-B-Chips-p86c</span><span class="t">Option 2 · One number, then chips copy</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Idea-Cards-D-FolderTabs.html"><span class="n">Idea-Cards-D-FolderTabs</span><span class="t">Option 4 · Folder tabs: the chosen tab joins the table</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Main.html"><span class="n">Main</span><span class="t">Members – metrics card above table</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Interventions.html"><span class="n">Flow-Interventions</span><span class="t">Interventions (module) · work first, analytics folded away</span><span class="d">1440 x 2050</span></a></li>
+      <li><a href="preview/Flow-CareMapping.html"><span class="n">Flow-CareMapping</span><span class="t">Ongoing care mapping · map members already in care to a standard pathway</span><span class="d">1440 x 1300</span></a></li>
+      <li><a href="preview/Flow-Filter.html"><span class="n">Flow-Filter</span><span class="t">Flow · Metric card filter: awaiting pathway approval</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-ColumnMenu.html"><span class="n">Flow-ColumnMenu</span><span class="t">Flow · Column filter menu open</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-SafetyAssign.html"><span class="n">Flow-SafetyAssign</span><span class="t">Flow · Safety case: assign panel with Safety plan review ticked</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-SafetyAssigned.html"><span class="n">Flow-SafetyAssigned</span><span class="t">Flow · Safety case: assigned</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-SafetyOverdue.html"><span class="n">Flow-SafetyOverdue</span><span class="t">Flow · Safety case: overdue</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Member-Overview.html"><span class="n">Flow-Member-Overview</span><span class="t">Flow · Member record: Overview</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Member-Timeline.html"><span class="n">Flow-Member-Timeline</span><span class="t">Flow · Member record: Timeline</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Member-Pathway.html"><span class="n">Flow-Member-Pathway</span><span class="t">Flow · Member record: Care pathway</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Member-Why.html"><span class="n">Flow-Member-Why</span><span class="t">Flow · Member record: Why flagged</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Member-Interventions.html"><span class="n">Flow-Member-Interventions</span><span class="t">Flow · Member record: Interventions</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-RiskModule.html"><span class="n">Flow-RiskModule</span><span class="t">Flow · Risk management module (not designed yet)</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/PathwayLibrary.html"><span class="n">PathwayLibrary</span><span class="t">Pathway library</span><span class="d">1440 x 1300</span></a></li>
+      <li><a href="preview/Flow-Assign-1-Recommended.html"><span class="n">Flow-Assign-1-Recommended</span><span class="t">Assign intervention 1 · Opens with every recommended intervention ticked, each with owner and due date</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Assign-2-AddMore.html"><span class="n">Flow-Assign-2-AddMore</span><span class="t">Assign intervention 2 · Add another intervention and change its owner</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Assign-3-Done.html"><span class="n">Flow-Assign-3-Done</span><span class="t">Assign intervention 3 · Assigned: toast, banner in progress, all interventions on the row</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Assign-4-ChangeOpen.html"><span class="n">Flow-Assign-4-ChangeOpen</span><span class="t">Assign intervention 4 · Member with an open intervention: change its owner and add a new one</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Assign-5-MemberTab.html"><span class="n">Flow-Assign-5-MemberTab</span><span class="t">Assign intervention 5 · Member record lists every open intervention</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Bulk-1-Selected.html"><span class="n">Flow-Bulk-1-Selected</span><span class="t">Bulk assign 1 · Rows selected, bulk bar on</span><span class="d">1440 x 1500</span></a></li>
+      <li><a href="preview/Flow-Bulk-2-Review.html"><span class="n">Flow-Bulk-2-Review</span><span class="t">Bulk assign 2 · Review panel: grouped by intervention, skipped shown</span><span class="d">1440 x 1500</span></a></li>
+    </ul>
+  </main>
 </body>
 </html>

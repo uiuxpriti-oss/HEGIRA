@@ -1,47 +1,79 @@
-# Hegira IMPACT — Members flow
+# Hegira IMPACT — Members (supervisor) prototype
 
-Clickable prototype of the Clinical Care Management **Members** page and the flows that start from it.
-Built for the **clinical supervisor**.
+Clinical Care Management, designed for the **clinical supervisor**. This is the V2 of the PM's
+V1 prototype: the same data, reorganised around the one question a supervisor actually opens the
+product to answer — *who needs me, and what do I do about it?*
+
+Live design canvas: https://claude.ai/artifact/N41M3gGzwcA2Lje4mqcdxg
 
 ## Open it
 
-Open `index.html` in a browser, or serve the folder:
+No build step, no dependencies to install. The boards are plain HTML.
 
 ```bash
 python3 -m http.server 8000
+# then open http://localhost:8000/
 ```
 
-Then go to <http://localhost:8000>.
+`index.html` lists every board. Opening it directly from the filesystem (`file://`) will not work —
+the boards load their runtime with relative `<script>` tags, which browsers block on `file://`.
 
-To publish with GitHub Pages: Settings → Pages → Source: `main` branch, `/ (root)`.
+GitHub Pages works as-is: **Settings → Pages → Deploy from branch → `main` / root**.
 
-## What is here
+## What is in here
 
-| Folder / file | What it is |
+```
+index.html      board index, generated from src/canvas.json
+preview/        runnable copy of each board (React + runtime injected)
+src/            source of truth — one .dc.html per board, plus canvas.json
+lib/            support.js (board runtime) and React
+```
+
+`src/*.dc.html` is the authoring format: markup with `{{ bindings }}`, `<sc-if>` / `<sc-for>`
+for branches and loops, and a `class Component extends DCLogic` block holding the logic. Each file
+is one screen and is completely self-contained — no shared CSS, no imports between boards.
+
+`preview/*.html` is generated from `src/` by swapping the runtime `<script>` line. **Edit `src/`,
+never `preview/`.** To regenerate:
+
+```bash
+cd src
+for f in *.dc.html; do
+  sed 's#<script src="./support.js"></script>#<script src="../lib/react.js"></script><script src="../lib/react-dom.js"></script><script src="../lib/support.js"></script>#' \
+    "$f" > "../preview/${f%.dc.html}.html"
+done
+```
+
+## The boards that matter
+
+| Board | What it is |
 |---|---|
-| `index.html` | Index of every screen, in flow order |
-| `Main.html` | The Members page — start here |
-| `Flow-*.html` | States of the list, the member record and the assign panel |
-| `PathwayLibrary.html` | The seven Year 1 pathways |
-| `Idea-Cards-*.html` | Four open ideas for the metric cards |
-| `support.js`, `vendor/` | Runtime that renders the screens. Do not edit. |
+| `Main` | Members list. Metric cards that filter, column-level filter menus, bulk assign. |
+| `Flow-Member-Overview` | Member record. Evidence, assessments, next decision, assign. |
+| `Flow-Member-Timeline` | Service history grouped by category, with a "today" axis line. |
+| `Flow-Interventions` | Everything assigned to the care team: past due, returned, due soon. |
+| `Flow-CareMapping` | Members already in care before go-live, mapped to a standard pathway. |
+| `Flow-Assign-*` | The assign flow, step by step. |
+| `Flow-Bulk-*` | Bulk assign: selection, then review before sending. |
+| `PathwayLibrary` | The seven Year 1 pathways and what each one comes with. |
+| `Idea-*` | Earlier explorations. Kept for the record; not part of the flow. |
 
-## The Members page
+## Rules this design holds to
 
-- **Four cards** — All members, Not started, Incomplete, Ready. Click one to narrow the list.
-- **Filter** — safety, member type, ownership, pathway and follow-up, each with a count.
-- **Export** — CSV or Excel, of the list as it is filtered.
-- **Select** — per row and select-all, with a bulk assign bar.
-- **Row** — click anywhere to open the member record; **Assign** opens the intervention panel.
+- **The supervisor cannot approve a pathway.** Only a licensed clinician can (spec CCM-04). Every
+  supervisor action is assign, reassign, escalate or close — never approve, keep or change a pathway.
+- **Buckets never overlap.** If a card says 43 and three cards under it say 7, 9 and 11, those add up.
+  Counts that double-count the same member were the single biggest comprehension bug in V1.
+- **Nothing says "how many" twice.** A number lives in one place.
+- **Square corners, no gradients, 24px icons, `Plus Jakarta Sans`.** Navy `#0E4569`, sky `#2F6AA3`,
+  ground `#FEFCF6`. Danger `#B42318`, warning `#D9A400` / text `#8A5A00`, success `#18723A`.
+  Control heights 32 / 38 / 40 / 44.
+- **Real buttons, links and labels**, 4.5:1 text contrast, severity carried by words as well as colour.
 
-## Still open
+The one exception to the flat styling is the Ask Me button, which is a circular gradient — deliberately
+the only thing on screen that looks like that, so AI never gets mistaken for a clinical control.
 
-- Which of the four card ideas to build (`Idea-Cards-*.html`).
-- Whether "Waiting" should read "Pending".
-- Whether the system can count members with no open intervention.
-- Whether a clinician can change a member's assessment set after intake.
+## Related
 
-## Design system
-
-Colours, type, icons and components: <https://claude.ai/artifact/QNFRDkPkse4GTLvHAucVrP>
-Canvas with every board: <https://claude.ai/artifact/N41M3gGzwcA2Lje4mqcdxg>
+The clinician product (my work, finish assessments, decide the level of care, hand off, my clients)
+is a separate canvas: https://claude.ai/artifact/VKAYAxxuMhSU47ty2HREUQ
