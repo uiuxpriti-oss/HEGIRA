@@ -15,15 +15,20 @@ python3 -m http.server 8000
 # then open http://localhost:8000/
 ```
 
-`index.html` lists every board. Opening it directly from the filesystem (`file://`) will not work —
-the boards load their runtime with relative `<script>` tags, which browsers block on `file://`.
+`index.html` **is** the Members screen — the prototype opens straight into it. `boards.html` lists every
+board, grouped by flow, with the earlier explorations kept at the bottom. There is a quiet **All boards**
+link in the corner of the prototype.
+
+Opening the files directly from the filesystem (`file://`) will not work — the boards load their runtime
+with relative `<script>` tags, which browsers block on `file://`.
 
 GitHub Pages works as-is: **Settings → Pages → Deploy from branch → `main` / root**.
 
 ## What is in here
 
 ```
-index.html      board index, generated from src/canvas.json
+index.html      the Members screen — what the URL opens
+boards.html     every board, grouped by flow
 preview/        runnable copy of each board (React + runtime injected)
 src/            source of truth — one .dc.html per board, plus canvas.json
 lib/            support.js (board runtime) and React
@@ -44,6 +49,9 @@ for f in *.dc.html; do
 done
 ```
 
+`index.html` is the same transform on `src/Main.dc.html`, with `lib/` instead of `../lib/`, plus the
+**All boards** link at the end of the body.
+
 ## The boards that matter
 
 | Board | What it is |
@@ -56,7 +64,7 @@ done
 | `Flow-Assign-*` | The assign flow, step by step. |
 | `Flow-Bulk-*` | Bulk assign: selection, then review before sending. |
 | `PathwayLibrary` | The seven Year 1 pathways and what each one comes with. |
-| `Idea-*` | Earlier explorations. Kept for the record; not part of the flow. |
+| `Idea-*`, `Main-Rounded`, `Groups`, `Member` | Earlier explorations. Kept because they are the decision history — why square corners, why action cards. Listed at the bottom of `boards.html`, outside the flow. |
 
 ## Rules this design holds to
 

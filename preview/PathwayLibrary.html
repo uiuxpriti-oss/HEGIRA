@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pathway library</title>
+<script src="../lib/react.js"></script><script src="../lib/react-dom.js"></script><script src="../lib/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;color-scheme:light}
+button{cursor:pointer;font-family:inherit}
+a{color:#14181E}a:hover{color:#4F5865}
+.nav:hover{background:#E8F0F7}
+.pw:hover{background:#FCF5DF}
+.side{position:sticky;top:0;height:100vh;align-self:flex-start;overflow-y:auto}
+@media (max-width: 820px){.side{position:static;height:auto;align-self:stretch}}
+button:focus-visible,a:focus-visible{outline:2px solid #2F6AA3;outline-offset:2px}
+</style>
+</helmet>
+<div style="position: relative; overflow: clip; box-sizing: border-box; min-height: 1300px; font-family: 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif; color: #14181E; display: flex; flex-wrap: wrap; align-items: stretch; background-color: #FEFCF6">
+
+  
+
+  <main style="position: relative; flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+  <!-- Top bar: Lumenore IMPACT icon and modules. Section tabs sit below. -->
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+    <div style="display: flex; align-items: center; gap: 10px; flex: none" aria-label="Lumenore IMPACT">
+      <div aria-hidden="true" style="flex: none; width: 40px; height: 40px; background: #0E4569; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 4v16M7 20h11M13 4h5v6h-5z"></path></svg></div>
+      <div style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 16px; font-weight: 700">Lumenore IMPACT</span><span style="font-size: 12px; color: #6A7380">Westland</span></div>
+    </div>
+    <div style="width: 1px; align-self: stretch; background: #DCE1E7"></div>
+    <nav aria-label="Modules" style="display: flex; align-items: center; gap: 8px">
+      <sc-for list="{{ mods }}" as="md" hint-placeholder-count="2">
+        <a href="{{ md.href }}" style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 14px; border: 1px solid {{ md.bd }}; background: {{ md.hbg }}; color: {{ md.hfg }}; font-size: 14px; font-weight: 600; font-family: inherit; text-decoration: none; box-sizing: border-box" aria-current="{{ md.cur }}" aria-label="{{ md.aria }}">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ md.hic }}" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex: none"><path d="{{ md.icon }}"></path></svg>
+          <span>{{ md.label }}</span>
+          <sc-if value="{{ md.badgeOn }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; background: #B42318; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ md.badge }}</span></sc-if>
+        </a>
+      </sc-for>
+    </nav>
+    <div style="margin-left: auto; font-size: 13px; font-weight: 600; color: #6A7380; white-space: nowrap" title="IMPACT pulls from PCE, the ADT feed and claims. Nothing after this time is on screen.">Data as of Dec 1, 9:30 AM</div>
+    <div style="display: flex; align-items: center; gap: 10px; flex: none; margin-left: 16px; padding-left: 16px; border-left: 1px solid #DCE1E7">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAwEBAQEBAQAAAAAAAAAABQYHBAMBAAII/8QAOxAAAgEDAgMGAggFAwUAAAAAAQIDBAURABIGITETIkFRYXEUgQcjUmKRobHBFTJCctEkkvEWMzTh8P/EABkBAAMBAQEAAAAAAAAAAAAAAAMEBQIBAP/EACURAAIBBAICAgIDAAAAAAAAAAECAAMEESESQSIxE2EyQlFxsf/aAAwDAQACEQMRAD8A/pa4PtopmAzhCdT2ftGolfBOc5Onq9TyRUZihXdLMdijS69tZrWI3O1kyD76BXUswx1G7ZgqnPcA0laz2dok/wC4jHl89FjmWhWRBuwM40lVlVVUs4kp+YRsFR0bTvRfVUoL4UMu7n4aDbvyJ+oa5TiB9z21XGCqh3x93BwynqDrlXzvDVLtBZG6jy0vSX2hoKgtCjlWO4yZABHnz8NfHiumrJSomjWNQORHMD3zoouMDBgjb5ORDspYqcLy10pWEkBU+A0Po7rS1cLfC1EVQy9Qjgka60xdqhnXIUrjGiowJ1A1FIXBmewqI75VAeIGmC5/+I/tpctDFeI5l8CmmO486WT21umPEiDqHyB/qDrIS1Ew8mOilMe6BoNw0/aU0w++dG407NNx561T/ETlX8jGGSneSujlJHZxqeXmToFxBuip5VibmSTjTKc45ddCquyCpWVpZiSR3ccsaw65GBNU2AOTEKjolqalQVG1Tk66cR3IKjU0XNQo348cnAX566VRisVLUSO5bblmJ/q8hoNPItDRSV9Y4MqAyup6ByM5P9o8PXSiDHiI85/YwFfIqJIzNc5oki/lVHOBI/oOrY6ctDBwvJfaEmnWWnX+iTaFLfLwGuXDtu/jVdJxBdCJaic5hVuYhj8FA8OWnunqQihVAwOg1oOG0PU98BTZ2ZHo7Zfvo9uwrlDT0hPe2k7k9dVrhbjOj4ghV4nXtQO8vQ++Nda6iS4QFZEVlYYKkakvGthqeDJ0vtnLJFFIDNGpwVyeoOseStCEK6y00kLxcRrN1jlQgMPPTJXIXpnC9SMDU04O4xF3pKOqcgEuI5CBjvHoceGf11SWqNkYMhAH66aoVOQIMQuKXFhiYrPQCiphETl2O5jomx+rPLGNcmAEBdBzIzrnFVrJEAxwSMaKutQLb3GSvrmo5oE2MVlbbuC5wfXy1oq5RFSyyHHdQn8tL1DxFWV8gjNMNgPN8a0X6aSO2yknDMu0fPQlqhlLL6hmolWCN7k44jue+op6cDe08gIXrnHQfMjSj9JF6EFGbTHJl5CInIPXJyx+ei10qlpr1LXykGG2U7SkffIwg9+ZOpPe7hU11bKzNulWVck+bKST+f5aQTMpkAkSg2Suht9Enbskagct7AZ1v/6hhqFxTzRv4DYwOdSqa4UcmKKms38QqF5PPNKVRSfc89M/C3CtXSXOnqJFgSmMgwIc7XHng9Pz1jiQsZyGbE033jSroahkq6x7fQIQHaMZll9B5aL2u42viyhko4bZckpZoyjSyxEq4I8T5+OdMvEnBVqqsVlQEg2LkzBclR4/86/VkorJa6cGmnFTkfzF850xxI8WipYN5L/kRbTb34StUqTsWUVKwE/eBwG/MHVnttTLVU1LvQMroCTpDuNBFfJ6+08hHUhKiB/KQDBHv3QR89USxIsdvgUjvIu3RaC7yDFbk9MJucbV2+mhUlKS5OWXBzy0ZcbxnWd1VeZ6eOnCNSeDuHviaOmlI+rQHyGk/jW/YEawYCPJ2SuRnmBk4HnjOutW5UKi/wA7HahJzjzP4aXeMU7OyK64EkMm6Pn1bBA/fSVdzxIEft6a8wTJlfrzLXU9yt8a4cBZ5cHO5jkn3wMDSfd4lt3EUImHcq4Uk59DzK/sNOtNZgLhR3JQWhrHWNhjru5f+9CPpetlNBX25UqFSenhwYtvMqTkEH5dNBUZXJjecOAPcbeHKCxy08U01FCzqM7iPH21l4l4rjt9wAip5ZIYEyEg6l/DPpjOk6zXSuYQxRNnOBgnodfmtl4gjrnpkpVRWb6ycgMR7D9zpVcjUpMq5BHcfLP9IF94jaOKOJKGM43ySKGCqOuM8uY5c9K/EkcXDVYZ7Ld4ZN5yaQSg/hg6M8PW+1wp/rxXXHodtTMFi/2J8jg6Z6bhm1Vs0tYKGnVpI+yBSJVCp5AD30cEv7OYBl+I6GBA9BcZYKe3Vzk4lI3eO3Izn5HVGsN2WeIZ5bgTjPiOuo3xReEsdytdoiYHDF3H3ACAPnz/AA08cL3AihikU7lEgIPywdapMVETuQHOZRbfVCpWQL1U40CvV/EEjU+0q4OOetyXBqYLLFDGVcgEoeRzr34Ojq6hqmWJGZx4jTwJK4B3JrABuRGp52CvWouchUZjz8yB/nQPiq11dznioYSUgyru/lzB/QHR+NgJpGUZOAB66VeJ+LWWsFsoBvqHHPH9I8z6aFX4ld9mGt+QfXQmS7T2+xLStKV7ChGYacHvSuM4ZvIDJIHXUQ4xvk13+Nq6tgZZKoyx58E24AHpyGmbiW5PUVb7pCUjUmSVvLoAPU9SR5AannFdVHP2YiBCKWAz1I9dADcyFHqNcPjUsfc2cM3qRlcSnmr/ANIxt5cv31Rrbe6e4RIKzAlUbe0TluHr66jnDs4guCKxwkvcPv4adfhnjYGMkBvLWbikA0NaXDGn/OJX7OtqpwshPblvtHOiVx4st1vt80rbYxGp5Ljn5AeuovC9UjBRO4H9xGtNeGNJgFncjaoJ6k8tcUlBgTr8amzFG53qtv3FLVQ51EsqmNeoUZwF+Q/fVv4SkAt6QqwJEje2Qcf51FbFRuOIaieBdz0aExL9qViEjH+451YLdFFYaP4UyMUoadInlU5LSueZ/HOitjUTBO5QLHKk9PUQZ2Dtsop8AcEj8c6J9jMhG0HYNKouNPbZ4GnJ7KdN4ZVJBOfMDl4aYKbiC2oV2VhjzgbXO0fnqjQtcoDmTLi8xUIxPqgtBSS1RBAjRmPLyGpOPiYqO4XKTnPVytErHrtGCw+eR+GqrcQxtcsLHDyodwHgNI90trPZBTDKzPKZ09NykEfhjUy6U5A+pWs2UAn7kzu0huFTEXkCwAc1XqzDwA+WfTSdxDSSJWSqY9i9huUDwx4frp8uNHT2ioo5qlsRyOx9jyBB/wA6x3i1mp7wTdtDRqw6kY/41mj4EQlcioDiTmlhcnaOpGV99Olju3xlOEmI7ReRPmdDZbO8Maug76kEHI0WpbMvZNWkrEpAdueAFOBknp1B/Lz05Xp8hELSuEbBOjCDyqhHe6eWtNLL28kjkd2nhLZ+znqf1/HXxtW2DoHYc8E4zrnS1MVBV7pl7SCVTHNH9tMcx++p4bOpWdDjMIfRbZUmir75VJiJJHnA8e4MIPzJ98adrtbH7GipkQF62YSSAfZx+2Trzhe1w2y1TwU7mailljaJyQS0JUluniCf00YvG6OezyKA0QR4t3jvwqjn/bv01xBk4sRDEtr7WhjpEO1gm+Pd/K3Ppz+WsNtlkgqZ6eRwVTu7ccx6EaKXGq/0nxUPf+GcpIv3f/uh1jmqKOrWSrppFMrIAzAYYgdCfA8tXbVsJx6kC6XLlu5//9k=" alt="Dana Ortiz, clinical supervisor" title="Dana Ortiz · Clinical supervisor" width="36" height="36" style="flex: none; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; display: block; background: #ECEFF3">
+    </div>
+  </header>
+
+
+    <div style="display: flex; flex-wrap: wrap; gap: 28px">
+      <a href="Main.dc.html" style="border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px;text-decoration:none">Members</a>
+      <a href="Flow-Member-Interventions.dc.html" style="border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px;text-decoration:none">Interventions</a>
+      <span style="border-bottom:2px solid transparent;margin-bottom:-1px;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px">Ongoing care mapping</span>
+      <span aria-current="page" style="display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid #0E4569;margin-bottom:-1px;margin-left:auto;color:#14181E;font-weight:700;font-size:14px;padding:14px 2px 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>Pathway library</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+      <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em">Pathway library</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4F5865; width: 1073px">A pathway is the standard care plan for one level of care: which services a member gets, how often, for how long, and when they move up or down. IMPACT recommends one from the assessments, and a licensed clinician approves it.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+      <!-- Pathway list -->
+      <section aria-labelledby="pw-list" style="flex: 1 1 340px; max-width: 420px; background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 0">
+        <div style="padding: 16px 20px; border-bottom: 1px solid #ECEFF3; display: flex; flex-direction: column; gap: 4px">
+          <h2 id="pw-list" style="margin: 0; font-size: 14px; font-weight: 700">Year 1</h2>
+        </div>
+        <sc-for list="{{ list }}" as="p" hint-placeholder-count="7">
+          <button class="pw" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; border: 0; border-bottom: 1px solid #E8F0F7; border-left: 4px solid {{ p.bl }}; background: {{ p.bg }}; color: #14181E; text-align: left; padding: 12px 16px">
+            <span style="flex: none; width: 26px; height: 26px; border-radius: 0; background: #ECEFF3; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ p.rule }}</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 14px; font-weight: 700">{{ p.name }}</span>
+              <span style="font-size: 12px; color: #6A7380">{{ p.code }} · {{ p.short }}</span>
+            </span>
+            <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end">
+              <span style="font-size: 14px; font-weight: 600; color: #6A7380" aria-label="{{ p.n }} members">{{ p.n }}</span>
+            </span>
+          </button>
+        </sc-for>
+        <div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6A7380">Year 2</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <span style="font-size: 13px; font-weight: 600; border-radius: 0; padding: 5px 10px; border: 1px dashed #8A94A1; color: #6A7380">Mental Health</span>
+            <span style="font-size: 13px; font-weight: 600; border-radius: 0; padding: 5px 10px; border: 1px dashed #8A94A1; color: #6A7380">IDDT</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pathway detail -->
+      <section aria-labelledby="pw-detail" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 0; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+          <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+              <h2 id="pw-detail" style="margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700">{{ d.name }}</h2>
+              <span style="font-size: 12px; font-weight: 700; border-radius: 0; padding: 4px 8px; background: #E3F3F7; color: #0B6A82">{{ d.code }}</span>
+            </div>
+            <div style="font-size: 15px; color: #4F5865; line-height: 1.5">{{ d.summary }}</div>
+          </div>
+          <div style="flex: none; display: flex; align-items: center; gap: 20px">
+            <div style="display: flex; flex-direction: column; align-items: flex-end">
+              <span style="font-size: 20px; line-height: 1.2; font-weight: 700">{{ d.n }}</span>
+              <span style="font-size: 13px; color: #6A7380">members</span>
+            </div>
+            <a href="Main.dc.html" style="min-height: 38px; box-sizing: border-box; display: flex; align-items: center; border: 1px solid #DCE1E7; background: #FFFFFF; border-radius: 0; padding: 10px 16px; font-size: 14px; font-weight: 700; text-decoration: none">See members</a>
+          </div>
+        </div>
+
+        <div style="background: #FFF4DB; border-radius: 0; padding: 14px 20px; font-size: 14px; line-height: 1.5"><b style="color: #8A5A00">Recommended when</b>  {{ d.who }}</div>
+
+        <div style="background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 0">
+          <div style="padding: 16px 24px; border-bottom: 1px solid #ECEFF3; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 14px; font-weight: 700">Services</span>
+            <span style="font-size: 13px; color: #6A7380">What the member should get each month. IMPACT reads the delivered units from PCE visits.</span>
+          </div>
+          <sc-if value="{{ d.hasSvc }}" hint-placeholder-val="{{ true }}">
+            <div style="overflow-x: auto">
+              <table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px">
+                <thead>
+                  <tr style="background: #E8F0F7; font-size: 12px; font-weight: 700; color: #6A7380; letter-spacing: .04em; text-transform: uppercase; text-align: left">
+                    <th scope="col" style="padding: 10px 24px; font-weight: 700">Service</th>
+                    <th scope="col" style="padding: 10px 12px; font-weight: 700">Example code</th>
+                    <th scope="col" style="padding: 10px 12px; font-weight: 700">Unit</th>
+                    <th scope="col" style="padding: 10px 24px; font-weight: 700; text-align: right">Expected a month</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <sc-for list="{{ d.svcs }}" as="v" hint-placeholder-count="3">
+                    <tr style="border-top: 1px solid #E8F0F7">
+                      <td style="padding: 14px 24px; font-weight: 600">{{ v.s }}</td>
+                      <td style="padding: 14px 12px; font-family: ui-monospace,SFMono-Regular,Menlo,monospace; color: {{ v.cFg }}">{{ v.c }}</td>
+                      <td style="padding: 14px 12px; color: {{ v.uFg }}">{{ v.u }}</td>
+                      <td style="padding: 14px 24px; text-align: right; font-weight: 700; font-size: 16px; color: {{ v.nFg }}">{{ v.n }}</td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </sc-if>
+          <sc-if value="{{ d.noSvc }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 24px; font-size: 14px; font-style: italic; color: #6A7380">[From pathways document]</div>
+          </sc-if>
+          <sc-if value="{{ d.svcGap }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 10px 24px 14px; font-size: 12px; color: #6A7380">— not in our notes yet; comes from the pathways document.</div>
+          </sc-if>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #DCE1E7; border-radius: 0">
+          <div style="padding: 16px 24px; border-bottom: 1px solid #ECEFF3; font-size: 14px; font-weight: 700">Standard plan</div>
+          <div style="padding: 6px 24px 14px">
+            <sc-for list="{{ d.rows }}" as="k" hint-placeholder-count="8">
+              <div style="display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid #E8F0F7; font-size: 14px; line-height: 1.5">
+                <span style="color: #6A7380; font-weight: 600">{{ k.k }}</span>
+                <span style="color: {{ k.fg }}; font-style: {{ k.fs }}">{{ k.v }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const GAP = '[From pathways document]';
+    const UP = 'Hospital admission, 2 or more ED visits, or a worse score at day 30';
+    const DOWN = 'Improved by 6 points or more at day 60 or 90: step down to Outpatient';
+    const REASSESS = 'Day 30, 60 and 90: PHQ-9, GAD-7, DAST-10, AUDIT, BARC-10, C-SSRS';
+    const P = [
+      { id: 'wm', svcs: [], rule: '1', name: 'Withdrawal management', code: 'ASAM 3.7', short: 'Withdrawal risk High', n: 4, summary: 'Medically monitored withdrawal for members whose withdrawal risk is High.', who: 'Withdrawal risk (ASAM D1) is High', len: GAP, goals: GAP, svc: GAP, visits: GAP, up: GAP, down: GAP, exit: GAP },
+      { id: 'hosp', svcs: [], rule: '2', name: 'Hospital or ED', code: 'ASAM 4.0', short: 'Suicide risk High + severe mood', n: 2, summary: 'Hospital or emergency care when suicide risk is High together with severe depression or mania scores.', who: 'Suicide risk High, and PHQ-9 20+ or MDQ 7+', len: GAP, goals: GAP, svc: GAP, visits: GAP, up: 'Not applicable (highest level)', down: GAP, exit: GAP },
+      { id: 'res', svcs: [], rule: '3', name: 'Residential', code: 'ASAM 3.5', short: 'Score 70 or more', n: 9, summary: 'Live-in treatment for members with the highest weighted scores.', who: 'Score 70 or more', len: GAP, goals: GAP, svc: GAP, visits: GAP, up: GAP, down: GAP, exit: GAP },
+      { id: 'iop', svcs: [['IOP program day', 'H0015', 'day', '12'], ['Individual therapy', '90834', 'session (45 min)', '4'], ['Case management', 'T1017', '15 min', '4']], rule: '4', name: 'Intensive Outpatient (IOP)', code: 'ASAM 2.1', short: 'Score 50 to 69', n: 41, summary: 'Several sessions a week while the member lives at home.', who: 'Score 50 to 69', len: '8 to 12 weeks', goals: 'Reduce use; build coping skills', svc: 'IOP program day, 12 days a month · Individual therapy, 4 sessions a month · Case management, 4 units of 15 minutes a month', visits: '3 group sessions and 1 individual session a week', up: UP, down: DOWN, exit: 'Step down when day 60 or 90 results improve' },
+      { id: 'mat', svcs: [['Medication for opioid use disorder', '—', 'prescriber visit', '1'], ['Individual therapy', '90834', 'session (45 min)', '2']], rule: '5', name: 'Medication treatment (MAT)', code: 'ASAM 1.0 with MOUD', short: 'Score 30 to 49, DAST-10 6+', n: 64, summary: 'Outpatient care with medication for opioid use disorder.', who: 'Score 30 to 49 and DAST-10 6+', len: 'Ongoing, with medication', goals: 'Reduce use; take medication as prescribed', svc: 'Medication for opioid use disorder, monthly · Individual therapy, 2 sessions a month', visits: 'Weekly prescriber visit for 6 weeks, then 3 visits a month', up: UP, down: DOWN, exit: 'Step down when day 60 or 90 results improve' },
+      { id: 'shh', svcs: [['Health home care management', '—', 'contact', '1'], ['Individual therapy', '90834', 'session (45 min)', '2']], rule: '5', name: 'SUD Health Home', code: 'ASAM 1.0', short: 'Score 30 to 49, DAST-10 under 6', n: 48, summary: 'Outpatient care that coordinates physical and behavioral health, without medication for opioid use.', who: 'Score 30 to 49 and DAST-10 under 6', len: 'Ongoing', goals: 'Reduce use; coordinate physical and behavioral health', svc: 'Health home care management, monthly · Individual therapy, 2 sessions a month', visits: '1 care management contact and 2 therapy sessions a month', up: UP, down: DOWN, exit: 'Step down when day 60 or 90 results improve' },
+      { id: 'out', svcs: [['Individual therapy', '90834', 'session (45 min)', '2'], ['Care coordination', 'T1017', '15 min', '—']], rule: '6', name: 'Outpatient', code: 'ASAM 1.0', short: 'Score under 30', n: 112, summary: 'Regular therapy and care coordination for members with the lowest weighted scores.', who: 'Score under 30', len: 'Ongoing, reviewed every 90 days', goals: 'Maintain stability; stable housing and supports', svc: 'Individual therapy, 2 sessions a month · Care coordination', visits: '1 individual session every 2 weeks', up: UP, down: 'Not applicable (lowest level)', exit: 'Discharge when goals are met' }
+    ];
+    const sideOpen = !st.sideMin;
+    const side = {
+      open: sideOpen, flex: sideOpen ? '1 1 232px' : '0 0 72px', pad: sideOpen ? '24px 16px 20px' : '24px 12px 20px', dir: sideOpen ? 'row' : 'column', jc: sideOpen ? 'flex-start' : 'center',
+      chev: sideOpen ? 'm16 15-3-3 3-3' : 'm14 9 3 3-3 3', toggleLabel: sideOpen ? 'Collapse sidebar' : 'Expand sidebar',
+      toggle: () => this.setState({ sideMin: sideOpen })
+    };
+    const ICON = {
+      ccm: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27',
+      risk: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z M12 8v4 M12 16h.01'
+    };
+    const mods = [['ccm', 'Clinical care management', 'Main.dc.html'], ['risk', 'Risk management', 'Flow-RiskModule.dc.html']].map((x) => {
+      const on = x[0] === 'ccm', badge = x[0] === 'risk';
+      return { label: x[1], href: x[2], aria: x[1] + (badge ? ', 1 urgent safety case' : ''), cur: on ? 'page' : 'false', bg: on ? '#E8F0F7' : 'transparent', fw: on ? 700 : 500, icon: ICON[x[0]], ic: on ? '#0E4569' : '#6A7380', badge: '1', bd: on ? '#0E4569' : '#DCE1E7', hbg: on ? '#0E4569' : '#FFFFFF', hfg: on ? '#FFFFFF' : '#14181E', hic: on ? '#FFFFFF' : '#0E4569', badgeOn: badge, };
+    });
+    const sel = st.sel || 'iop';
+    const list = P.map((p) => ({ ...p, on: p.id === sel, bg: p.id === sel ? '#FCF5DF' : '#FFFFFF', bl: p.id === sel ? '#0E4569' : 'transparent', pick: () => this.setState({ sel: p.id }) }));
+    const x = P.find((p) => p.id === sel);
+    const rows = [['Expected length', x.len], ['Goals', x.goals], ['Planned visits', x.visits], ['Reassessments', REASSESS], ['Step up when', x.up], ['Step down when', x.down], ['Exit', x.exit]]
+      .map((r) => ({ k: r[0], v: r[1], fg: r[1] === GAP ? '#6A7380' : '#14181E', fs: r[1] === GAP ? 'italic' : 'normal' }));
+    const svcs = x.svcs.map((v) => ({ s: v[0], c: v[1], u: v[2], n: v[3], cFg: v[1] === '—' ? '#6A7380' : '#14181E', uFg: '#4F5865', nFg: v[3] === '—' ? '#6A7380' : '#14181E' }));
+    const d = { svcs, hasSvc: svcs.length > 0, noSvc: svcs.length === 0, svcGap: x.svcs.some((v) => v.indexOf('—') >= 0), name: x.name, code: x.code, summary: x.summary, who: x.who, n: x.n, rows, hasGap: rows.some((r) => r.v === GAP) };
+    return { list, d, side, mods };
+  }
+}
+</script>
+</body>
+</html>

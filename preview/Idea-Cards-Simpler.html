@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ideation: simpler metric cards</title>
+<script src="../lib/react.js"></script><script src="../lib/react-dom.js"></script><script src="../lib/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;color-scheme:light}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="position:relative;overflow:clip;box-sizing:border-box;min-height:1500px;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#14181E;background:#FEFCF6;padding:32px 32px 56px;display:flex;flex-direction:column;gap:32px">
+
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <h1 style="margin:0;font-size:24px;line-height:1.33;font-weight:700;letter-spacing:-.01em">Making the cards simpler</h1>
+    <p style="margin:0;font-size:15px;line-height:1.5;color:#4F5865;max-width:960px">The supervisor's job is to see who needs action and who has no owner. Today's cards answer a different question: what is the assessment status of all 300. Three ways to fix that, from the smallest change to the biggest.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:24px;height:24px;background:#0E4569;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">0</span><h2 style="margin:0;font-size:18px;font-weight:700">Today</h2></div>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:#4F5865;max-width:900px">Four cards, all about assessment status. Ready 285 is the biggest number and the supervisor has nothing to do with it. Only 15 of 300 members sit behind an actionable card.</p>
+      </div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+        <div style="border:1px solid #DCE1E7;border-left:4px solid #0E4569;background:#fff;padding:18px 20px 18px 17px;display:flex;flex-direction:column;gap:10px;min-width:0">
+          <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#0E4569"></span>All members</span>
+          <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">300</span>
+          <span style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.45;color:#6A7380"><span>on the program</span><span>33 without an intervention</span></span>
+        </div>
+        <div style="border:1px solid #DCE1E7;border-left:1px solid #DCE1E7;background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0">
+          <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#B42318"></span>Not started</span>
+          <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">4</span>
+          <span style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.45;color:#6A7380"><span>No assessments yet</span><span>4 without an intervention</span></span>
+        </div>
+        <div style="border:1px solid #DCE1E7;border-left:1px solid #DCE1E7;background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0">
+          <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#D9A400"></span>Incomplete</span>
+          <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">11</span>
+          <span style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.45;color:#6A7380"><span>Some assessments missing</span><span>9 without an intervention</span></span>
+        </div>
+        <div style="border:1px solid #DCE1E7;border-left:1px solid #DCE1E7;background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0">
+          <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#18723A"></span>Ready</span>
+          <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">285</span>
+          <span style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.45;color:#6A7380"><span>All assessments done</span><span>10 waiting for pathway approval</span></span>
+        </div>
+      </div>
+  </div>
+
+  <div style="height:1px;background:#DCE1E7"></div>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:24px;height:24px;background:#0E4569;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">1</span><h2 style="margin:0;font-size:18px;font-weight:700">Swap in action cards</h2></div>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:#4F5865;max-width:900px">Same shape, different content. Each card is a thing the supervisor can do something about, and the sub-line says what fixes it. Assessment status moves into the Assessments column filter, where it already exists.</p>
+      </div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+        <div style="border:1px solid #DCE1E7;border-left:4px solid #0E4569;background:#fff;padding:18px 20px 18px 17px;display:flex;flex-direction:column;gap:8px;min-width:0">
+          <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#B42318"></span>No one assigned</span>
+          <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">33</span>
+          <span style="font-size:13px;line-height:1.45;color:#6A7380">Pick a task and give it an owner</span>
+        </div>
+        <div style="border:1px solid #DCE1E7;border-left:1px solid #DCE1E7;background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0">
+          <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#5B4BB7"></span>Waiting for decision</span>
+          <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">10</span>
+          <span style="font-size:13px;line-height:1.45;color:#6A7380">A licensed clinician approves the pathway</span>
+        </div>
+        <div style="border:1px solid #DCE1E7;border-left:1px solid #DCE1E7;background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0">
+          <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#B42318"></span>Change recommended</span>
+          <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">14</span>
+          <span style="font-size:13px;line-height:1.45;color:#6A7380">A new score or hospital stay points elsewhere</span>
+        </div>
+        <div style="border:1px solid #DCE1E7;border-left:1px solid #DCE1E7;background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0">
+          <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#D9A400"></span>Assessments not done</span>
+          <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">15</span>
+          <span style="font-size:13px;line-height:1.45;color:#6A7380">4 not started, 11 part way</span>
+        </div>
+      </div>
+    <p style="margin:0;font-size:13px;color:#6A7380">Smallest change. Nothing new to learn, and the four numbers add up to the work in front of them.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:24px;height:24px;background:#0E4569;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">2</span><h2 style="margin:0;font-size:18px;font-weight:700">One number, then chips</h2></div>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:#4F5865;max-width:900px">Lead with a single sentence: 56 members need you today. The breakdown becomes filter chips, so picking one is the same gesture as reading one. Takes about a third of the height of the cards.</p>
+      </div>
+    <div style="border:1px solid #DCE1E7;background:#fff;padding:22px 24px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <span style="font-size:34px;line-height:1;font-weight:700;letter-spacing:-.02em">56</span>
+          <span style="font-size:17px;font-weight:600">members need you today</span>
+          <span style="font-size:14px;color:#6A7380">of 300 on the program</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid #0E4569;background:#0E4569;color:#fff;font-size:14px;font-weight:600"><span style="flex:none;width:8px;height:8px;border-radius:50%;background:#B42318"></span>No one assigned<span style="color:#D3E1EE;font-weight:700">33</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid #DCE1E7;background:#fff;color:#14181E;font-size:14px;font-weight:600"><span style="flex:none;width:8px;height:8px;border-radius:50%;background:#5B4BB7"></span>Waiting for decision<span style="color:#6A7380;font-weight:700">10</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid #DCE1E7;background:#fff;color:#14181E;font-size:14px;font-weight:600"><span style="flex:none;width:8px;height:8px;border-radius:50%;background:#B42318"></span>Change recommended<span style="color:#6A7380;font-weight:700">14</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid #DCE1E7;background:#fff;color:#14181E;font-size:14px;font-weight:600"><span style="flex:none;width:8px;height:8px;border-radius:50%;background:#D9A400"></span>Assessments not done<span style="color:#6A7380;font-weight:700">15</span></span>
+        </div>
+      </div>
+    <p style="margin:0;font-size:13px;color:#6A7380">Lightest on the eye and on the screen. Weakness: four numbers in a row of chips are easier to skim past than four cards.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:24px;height:24px;background:#0E4569;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">3</span><h2 style="margin:0;font-size:18px;font-weight:700">One headline, list beside it</h2></div>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:#4F5865;max-width:900px">The headline answers how much work there is. The list beside it answers what kind. A list reads top to bottom, which is faster than four cards side by side, and it keeps room for a fifth or sixth reason later.</p>
+      </div>
+    <div style="display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:stretch">
+        <div style="border:1px solid #0E4569;border-left:4px solid #0E4569;background:#fff;padding:20px 20px 20px 17px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:15px;font-weight:700">Need action today</span>
+          <span style="font-size:44px;line-height:1;font-weight:700;letter-spacing:-.02em">56</span>
+          <span style="font-size:13px;color:#6A7380">of 300 on the program</span>
+        </div>
+        <div style="border:1px solid #DCE1E7;background:#fff;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #ECEFF3"><span style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#B42318"></span>No one assigned</span><span style="font-size:15px;font-weight:700">33</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #ECEFF3"><span style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#5B4BB7"></span>Waiting for decision</span><span style="font-size:15px;font-weight:700">10</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #ECEFF3"><span style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#B42318"></span>Change recommended</span><span style="font-size:15px;font-weight:700">14</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px"><span style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#D9A400"></span>Assessments not done</span><span style="font-size:15px;font-weight:700">15</span></div>
+        </div>
+      </div>
+    <p style="margin:0;font-size:13px;color:#6A7380">Best if the reasons keep growing. Weakness: the single headline is less glanceable than four big numbers.</p>
+  </div>
+
+  <div style="border:1px solid #DCE1E7;background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:8px">
+    <span style="font-size:15px;font-weight:700">Recommendation</span>
+    <p style="margin:0;font-size:14px;line-height:1.55;color:#4F5865;max-width:960px">Option 1. It is the smallest change, it keeps the layout the team has already reviewed, and it fixes the real problem, which is that the cards point at the wrong question. Option 3 is the better long-term shape once there are more than four reasons to act.</p>
+    <p style="margin:0;font-size:13px;line-height:1.55;color:#6A7380;max-width:960px">To check with Hegira: can the system count members with no open intervention? Every option above leads with that number.</p>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>
