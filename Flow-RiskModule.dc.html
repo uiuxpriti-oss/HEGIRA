@@ -20,6 +20,8 @@ button{cursor:pointer}
 .cta:hover{background:#0A3653}
 .tab:hover{background:#E8F0F7}
 .stat:hover{background:#FCF5DF}
+.sublink{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:none}
+.sublink:hover{text-decoration:underline;color:#14181E}
 .drow:hover{background:#FCF5DF}
 .opt:hover{background:#E8F0F7!important}
 .nav:hover{background:#E8F0F7}
@@ -70,7 +72,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
   <div role="tablist" aria-label="Clinical care management sections" style="display: flex; flex-wrap: wrap; gap: 28px">
     <button role="tab" aria-selected="true" style="border:0;border-bottom:2px solid #0E4569;margin-bottom:-1px;background:none;color:#14181E;font-weight:700;font-size:14px;padding:14px 2px 16px;font-family:inherit">Members</button>
     <a href="Flow-Interventions.dc.html" role="tab" aria-selected="false" style="border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px;font-family:inherit;text-decoration:none">Interventions</a>
-    <a href="Flow-CareMapping.dc.html" role="tab" aria-selected="false" style="border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px;font-family:inherit;text-decoration:none">Ongoing care mapping</a>
+    
     <a href="PathwayLibrary.dc.html" style="display:inline-flex;align-items:center;gap:8px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;margin-left:auto;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>Pathway library</a>
   </div>
 
@@ -93,11 +95,17 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
   <!-- Assessment funnel: four cards. Click one to narrow the table. -->
   <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
     <sc-for list="{{ strip }}" as="s" hint-placeholder-count="4">
-      <button class="stat" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" aria-label="{{ s.aria }}" style="text-align:left;border:1px solid #DCE1E7;border-left:{{ s.bl }};background:#fff;color:#14181E;padding:{{ s.pad }};display:flex;flex-direction:column;gap:10px;min-width:0;font-family:inherit">
-        <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:50%;background:{{ s.dot }}"></span>{{ s.label }}</span>
-        <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">{{ s.n }}</span>
-        <span style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.45;color:#6A7380"><span>{{ s.sub }}</span><span>{{ s.sub2 }}</span></span>
-      </button>
+      <div class="stat" style="text-align:left;border:1px solid #DCE1E7;border-left:{{ s.bl }};background:#fff;color:#14181E;padding:{{ s.pad }};display:flex;flex-direction:column;gap:10px;min-width:0">
+        <button onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" aria-label="{{ s.aria }}" style="text-align:left;border:0;background:none;color:inherit;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0;font-family:inherit">
+          <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:50%;background:{{ s.dot }}"></span>{{ s.label }}</span>
+          <span style="font-size:30px;line-height:1;font-weight:700;letter-spacing:-.02em">{{ s.n }}</span>
+        </button>
+        <span style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.45;color:#6A7380">
+          <sc-if value="{{ s.subSplit }}" hint-placeholder-val="{{ true }}"><span><button class="sublink" onClick="{{ s.pickNew }}" aria-pressed="{{ s.onNew }}" aria-label="{{ s.ariaNew }}" style="color:{{ s.fgNew }};font-weight:{{ s.fwNew }}">{{ s.subNew }}</button> &middot; <button class="sublink" onClick="{{ s.pickOld }}" aria-pressed="{{ s.onOld }}" aria-label="{{ s.ariaOld }}" style="color:{{ s.fgOld }};font-weight:{{ s.fwOld }}">{{ s.subOld }}</button></span></sc-if>
+          <sc-if value="{{ s.subPlain }}" hint-placeholder-val="{{ false }}"><span>{{ s.sub }}</span></sc-if>
+          <span>{{ s.sub2 }}</span>
+        </span>
+      </div>
     </sc-for>
   </div>
 
@@ -127,6 +135,10 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
         <input value="{{ q }}" onInput="{{ onSearch }}" placeholder="Search by name or member ID" aria-label="Search members" style="border:0;outline:0;background:none;font-size:14px;flex:1;min-width:0;color:#14181E">
       </label></div>
       <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <button onClick="{{ demo.open }}" style="display:inline-flex;align-items:center;gap:7px;min-height:32px;border:0;background:none;padding:0;color:#0E4569;font-size:13px;font-weight:600;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+          Who is in this list
+        </button>
         <div style="display:flex;align-items:center;gap:4px">
           <div style="position:relative">
             <button onClick="{{ att.toggle }}" aria-haspopup="true" aria-expanded="{{ att.open }}" aria-label="{{ att.aria }}" title="{{ att.aria }}" style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;background:{{ att.bg }};color:#0E4569;font-family:inherit;padding:0" class="ib">
@@ -174,7 +186,23 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
               <sc-if value="{{ selAll.tick }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
               <sc-if value="{{ selAll.dash }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"></path></svg></sc-if>
             </button></div>
-          <div style="padding:6px 0">Member</div>
+          <div style="position:relative;min-width:0">
+            <button onClick="{{ h.mem.toggle }}" aria-haspopup="true" aria-expanded="{{ h.mem.open }}" style="display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font:inherit;font-size:13px;font-weight:500;color:#6A7380;text-align:left">
+              Member
+              <sc-if value="{{ h.mem.active }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius:0;background:#0E4569"></span></sc-if>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{ h.mem.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" style="position:absolute;top:100%;left:-8px;z-index:10;min-width:230px;background:#fff;border:1px solid #DCE1E7;box-shadow:0 6px 16px rgba(14,69,105,.10);border-radius:0;padding:6px;display:flex;flex-direction:column;gap:2px;text-transform:none;letter-spacing:0">
+                <sc-for list="{{ h.mem.opts }}" as="o" hint-placeholder-count="3">
+                  <button role="menuitem" onClick="{{ o.pick }}" class="opt" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:{{ o.bg }};color:#14181E;font-size:14px;font-weight:{{ o.fw }};padding:9px 10px;border-radius:0;text-align:left;width:100%;font-family:inherit;cursor:pointer">
+                    {{ o.label }}
+                    <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
           <div style="position:relative;min-width:0">
             <button onClick="{{ h.asm.toggle }}" aria-haspopup="true" aria-expanded="{{ h.asm.open }}" style="display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font:inherit;font-size:13px;font-weight:500;color:#6A7380;text-align:left">
               Assessments
@@ -245,7 +273,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
               <div style="font-size:12px;color:#6A7380;margin-top:4px">{{ r.asmSub }}</div>
             </div>
             <div>
-              <sc-if value="{{ r.hasPath }}" hint-placeholder-val="{{ true }}"><span style="display:inline-block;font-size:13px;font-weight:600;border-radius:0;padding:4px 10px;background:#ECEFF3;color:#4F5865">{{ r.path }}</span><div style="font-size:13px;color:#6A7380;margin-top:4px">{{ r.mod }}</div></sc-if><sc-if value="{{ r.noPath }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#6A7380">—</span><div style="font-size:12px;color:#6A7380;margin-top:4px">{{ r.needText }}</div></sc-if>
+              <sc-if value="{{ r.hasPath }}" hint-placeholder-val="{{ true }}"><span style="display:inline-block;font-size:13px;font-weight:600;border-radius:0;padding:4px 10px;background:#ECEFF3;color:#4F5865">{{ r.path }}</span><div style="font-size:12px;color:#6A7380;margin-top:4px">{{ r.scoreLine }}</div><div style="font-size:13px;color:#6A7380;margin-top:4px">{{ r.mod }}</div></sc-if><sc-if value="{{ r.noPath }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#6A7380">—</span><div style="font-size:12px;color:#6A7380;margin-top:4px">{{ r.needText }}</div></sc-if>
             </div>
             <div>
               <span style="display:inline-block;font-size:13px;font-weight:700;border-radius:0;padding:4px 10px;background:{{ r.pBg }};color:{{ r.pFg }};line-height:1.35">{{ r.apprLabel }}</span>
@@ -268,6 +296,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
               </sc-if>
             </div>
             <div style="display:flex;justify-content:flex-end;gap:8px">
+              <button onClick="{{ r.view }}" aria-label="Open the record for {{ r.name }}" title="Open the record" style="display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:#0E4569;border-radius:0;width:32px;height:32px;padding:0;font-family:inherit;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
               <button class="cta" onClick="{{ r.assign }}" style="display:inline-flex;align-items:center;gap:8px;border:0;background:#0E4569;color:#fff;border-radius:0;min-height:32px;padding:0 12px;font-size:13px;font-weight:600;font-family:inherit;white-space:nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none"><rect width="8" height="4" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11v6M9 14h6"></path></svg>Assign</button>
             </div>
           </div>
@@ -294,6 +323,36 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
 
   </div>
 
+  </sc-if>
+
+  <sc-if value="{{ demo.on }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ demo.close }}" style="position:fixed;inset:0;z-index:46;background:rgba(14,24,30,.32)"></div>
+    <aside role="dialog" aria-label="Who is in this list" style="position:fixed;top:0;right:0;bottom:0;z-index:47;width:560px;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#14181E;background:#FFFFFF;border-left:1px solid #DCE1E7;box-shadow:-8px 0 24px rgba(14,69,105,.14)">
+      <div style="flex:none;display:flex;align-items:flex-start;gap:12px;padding:20px 22px 16px;border-bottom:1px solid #ECEFF3">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:18px;font-weight:800;line-height:1.3">Who is in this list</div>
+          <div style="font-size:13px;color:#6A7380;line-height:1.5;margin-top:4px">{{ demo.sub }}</div>
+        </div>
+        <button onClick="{{ demo.close }}" aria-label="Close" style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #DCE1E7;background:#FFFFFF;color:#4F5865;font-family:inherit;cursor:pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div style="flex:1 1 auto;overflow-y:auto;padding:18px 22px 22px;display:flex;flex-direction:column;gap:22px">
+        <sc-for list="{{ demo.groups }}" as="g" hint-placeholder-count="3">
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6A7380;margin-bottom:10px">{{ g.t }}</div>
+            <sc-for list="{{ g.rows }}" as="d" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) 150px 64px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid #F1F4F7;font-size:14px">
+                <span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.k }}</span>
+                <span aria-hidden="true" style="display:block;height:10px;background:#F1F4F7"><span style="display:block;height:10px;width:{{ d.w }};background:{{ d.c }}"></span></span>
+                <span style="text-align:right"><span style="font-weight:700">{{ d.n }}</span><span style="display:block;font-size:12px;color:#6A7380;margin-top:1px">{{ d.pct }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+        <div style="font-size:12px;color:#6A7380;line-height:1.55;border-top:1px solid #ECEFF3;padding-top:14px">{{ demo.foot }}</div>
+      </div>
+    </aside>
   </sc-if>
 
   <sc-if value="{{ anyOpen }}" hint-placeholder-val="{{ false }}">
@@ -362,6 +421,17 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
             <sc-for list="{{ dm.pathKv }}" as="k" hint-placeholder-count="4">
               <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:6px 0;font-size:14px;line-height:1.4"><span style="color:#6A7380">{{ k.k }}</span><span style="font-weight:500;overflow-wrap:anywhere">{{ k.v }}</span></div>
             </sc-for>
+            </div>
+            <div style="border-left:3px solid #DCE1E7;padding:2px 0 2px 12px">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6A7380">Why this pathway</div>
+              <div style="font-size:14px;line-height:1.45;margin-top:5px">{{ dm.whyPath.text }}</div>
+              <div style="font-size:13px;color:#6A7380;line-height:1.45;margin-top:4px">{{ dm.whyPath.when }} &middot; <span style="color:{{ dm.whyPath.byFg }}">{{ dm.whyPath.by }}</span> {{ dm.whyPath.byRole }}</div>
+              <sc-if value="{{ dm.whyPath.hasPrev }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ dm.whyPath.go }}" style="border:0;background:none;padding:6px 0 0;font:inherit;font-size:13px;font-weight:700;color:#2F6AA3;text-decoration:underline;text-align:left">{{ dm.whyPath.prevText }}</button>
+              </sc-if>
+              <sc-if value="{{ dm.whyPath.onePath }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:13px;color:#6A7380;margin-top:4px">No pathway change since intake</div>
+              </sc-if>
             </div>
           </div>
 
@@ -687,6 +757,45 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
               <div style="font-size:20px;font-weight:700;margin-top:6px">{{ dm.pc.title }}</div>
               <div style="font-size:14px;margin-top:6px;line-height:1.5">{{ dm.pc.text }}</div>
               <div style="font-size:13px;color:#6A7380;margin-top:10px;line-height:1.5">{{ dm.pc.note }}</div>
+            </div>
+            <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0">
+              <div style="padding:16px 20px;border-bottom:1px solid #ECEFF3">
+                <div style="font-size:15px;font-weight:700">Pathway history</div>
+                <div style="font-size:13px;color:#6A7380;line-height:1.5;margin-top:3px">{{ dm.ph.sub }}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:13px;line-height:1.5">
+                  <sc-if value="{{ dm.ph.hasLast }}" hint-placeholder-val="{{ true }}"><span style="font-weight:700;color:#14181E">{{ dm.ph.lastLine }}</span></sc-if>
+                  <span style="color:#4F5865">{{ dm.ph.txLine }}</span>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:120px minmax(0,1.4fr) minmax(0,1fr) 150px;gap:12px;align-items:center;padding:10px 20px;background:#F1F4F7;border-bottom:1px solid #DCE1E7;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6A7380">
+                <span>From</span><span>Pathway and treatment</span><span>Why it changed</span><span style="text-align:right">Clinician</span>
+              </div>
+              <sc-for list="{{ dm.ph.rows }}" as="h" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:120px minmax(0,1.4fr) minmax(0,1fr) 150px;gap:12px;align-items:start;padding:12px 20px;border-bottom:1px solid #F1F4F7;font-size:14px;background:{{ h.bg }}">
+                  <span style="min-width:0">
+                    <span style="display:block;font-weight:600">{{ h.from }}</span>
+                    <span style="display:block;font-size:12px;color:#6A7380;margin-top:2px">{{ h.len }}</span>
+                  </span>
+                  <span style="min-width:0">
+                    <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                      <span style="font-weight:700">{{ h.path }}</span>
+                      <sc-if value="{{ h.isNow }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:700;padding:3px 8px;background:#E8F0F7;color:#0E4569">Now</span></sc-if>
+                      <sc-if value="{{ h.hasMove }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;font-weight:700;color:{{ h.moveFg }}">{{ h.move }}</span></sc-if>
+                    </span>
+                    <sc-if value="{{ h.hasTx }}" hint-placeholder-val="{{ true }}">
+                      <span style="display:block;font-size:13px;color:#4F5865;line-height:1.45;margin-top:4px">{{ h.txList }}</span>
+                      <sc-if value="{{ h.hasTxCount }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-size:12px;color:#6A7380;margin-top:2px">{{ h.txCount }}</span></sc-if>
+                    </sc-if>
+                    <sc-if value="{{ h.noTx }}" hint-placeholder-val="{{ false }}"><span style="display:block;font-size:13px;color:#8A5A00;line-height:1.45;margin-top:4px">No treatment started on this pathway</span></sc-if>
+                  </span>
+                  <span style="min-width:0;font-size:13px;color:#4F5865;line-height:1.45">{{ h.why }}</span>
+                  <span style="min-width:0;text-align:right;font-size:13px">
+                    <span style="display:block;font-weight:600;color:{{ h.byFg }}">{{ h.by }}</span>
+                    <span style="display:block;font-size:12px;color:#6A7380;margin-top:2px">{{ h.byRole }}</span>
+                  </span>
+                </div>
+              </sc-for>
+              <div style="padding:12px 20px;font-size:12px;color:#6A7380;line-height:1.55">{{ dm.ph.foot }}</div>
             </div>
             <div style="background:#fff;border:1px solid #DCE1E7;border-radius:0">
               <div style="padding:16px 20px;border-bottom:1px solid #ECEFF3;font-size:15px;font-weight:700">{{ dm.planTitle }}</div>
@@ -1093,9 +1202,9 @@ class Component extends DCLogic {
   askMe(st) {
     const AS_OF = 'Data as of Dec 1, 2026, 6:00 AM';
     const QS = [
-      ['q1', 'Which members had a hospital visit but no pathway change since?', 'Members + Timeline + Ongoing care mapping',
+      ['q1', 'Which members had a hospital visit but no pathway change since?', 'Members + Timeline + pathway approvals',
         '9 members had an inpatient or ED event in the last 30 days and are still on the pathway they were on before it.',
-        ['5 of them are waiting in Ongoing care mapping \u2014 no clinician has confirmed a pathway yet.',
+        ['5 of them are awaiting pathway approval \u2014 no clinician has confirmed a pathway yet.',
          '3 have an open intervention that is already past due.',
          '1 has nothing open at all, so nobody is looking at them.'],
         'Open these 9 in Members', 'Main.dc.html',
@@ -1114,10 +1223,10 @@ class Component extends DCLogic {
          'The other 3 past-due items are on members whose score is flat or falling.'],
         'Open these 4 in Interventions', 'Flow-Interventions.dc.html',
         AS_OF + ' \u00b7 scores compared against the date each item was assigned'],
-      ['q4', 'Who is high risk but has had no contact for a month?', 'Members + contact history + Ongoing care mapping',
+      ['q4', 'Who is high risk but has had no contact for a month?', 'Members + contact history + pathway approvals',
         '12 members are in the High band and nobody on the team has logged contact for 30 days or more.',
         ['7 of them have no open intervention at all.',
-         '4 are also waiting in Ongoing care mapping, so their pathway is unconfirmed as well.',
+         '4 are also awaiting pathway approval, so their pathway is unconfirmed as well.',
          'Longest gap is 61 days.'],
         'Open these 12 in Members', 'Main.dc.html',
         AS_OF + ' \u00b7 contact taken from logged calls, visits and messages']
@@ -1132,7 +1241,7 @@ class Component extends DCLogic {
       ? { q: sel[1], head: sel[3], bar: '#0E4569', pts: sel[4].map((t) => ({ t })), hasLink: true, link: sel[5], href: sel[6], src: sel[7] }
       : unknown
         ? { q: st.amAsked || '', head: 'I cannot answer that from the data in IMPACT.', bar: '#D9A400',
-            pts: [{ t: 'Ask Me only reads Members, Interventions and Ongoing care mapping.' },
+            pts: [{ t: 'Ask Me only reads Members and Interventions.' },
                   { t: 'It does not read notes, documents or anything outside IMPACT.' },
                   { t: 'The questions below are the ones this data can answer today.' }],
             hasLink: false, link: '', href: '#', src: AS_OF }
@@ -1242,7 +1351,9 @@ class Component extends DCLogic {
       return base.map((x) => Object.assign({}, x, { o: REOWN[r.mrn + '|' + x.id] || x.o, d: REDUE[r.mrn + '|' + x.id] || x.d }));
     };
     const ST = { Assigned: ['#FFF4DB', '#8A5A00'], 'In progress': ['#E6F6EC', '#18723A'], Overdue: ['#FDECEC', '#B42318'] };
-    const m = st.m || null, q = (st.q || '').trim().toLowerCase(), fa = st.fa || 'all', fp = st.fp || 'all', fap = st.fap || 'all', fi = st.fi || 'all', op = st.op || null;
+    // missed appointments in the last 30 days, read from PCE
+    const MISSAPT = { HH211860: 1, HH637874: 3, HH402883: 2, HH187225: 1, HH967815: 2 };
+    const m = st.m || null, q = (st.q || '').trim().toLowerCase(), fa = st.fa || 'all', fp = st.fp || 'all', fap = st.fap || 'all', fi = st.fi || 'all', fk = st.fk || 'all', op = st.op || null;
     const OUT = ['ASAM 1.0', 'Outpatient', 'out'], MAT = ['ASAM 1.0 with MOUD', 'MAT', 'mat'], SHH = ['ASAM 1.0 with MOUD', 'SUD Health Home', 'shh'], IOP = ['ASAM 2.1', 'IOP', 'iop'];
     // R(name, mrn, age, sex, assessments, done, pathway, score, approval, approver, why, intervention, flags)
     const R = (name, mrn, age, sex, asm, done, p, score, appr, by, why, iv, flags) => ({ name, mrn, age, sex, asm, done, path: p[0], mod: p[1], pk: p[2], score, appr, by, why, iv, flags: flags || '', ik: iv === 'None yet' ? 'none' : iv === 'None needed' ? 'na' : 'active' });
@@ -1281,6 +1392,7 @@ class Component extends DCLogic {
       opts: [['all', 'All']].concat(list).map((o) => ({ label: o[1], on: cur === o[0], bg: cur === o[0] ? '#E8F0F7' : '#fff', fw: cur === o[0] ? 700 : 500, pick: () => this.setState({ [key]: o[0], op: null }) }))
     });
     const h = {
+      mem: mk('mem', 'fk', 'Member', [['new', 'New'], ['old', 'Old']], fk),
       asm: mk('asm', 'fa', 'Assessments', [['Ready', 'Ready'], ['Reassessment', 'Reassessment'], ['Incomplete', 'Incomplete'], ['Not started', 'Not started']], fa),
       path: mk('path', 'fp', 'Recommended pathway', [['out', 'ASAM 1.0'], ['mat', 'ASAM 1.0 with MOUD (MAT)'], ['shh', 'SUD Health Home'], ['iop', 'ASAM 2.1 IOP']], fp),
       appr: mk('appr', 'fap', 'Pathway approval', [['Approved', 'Approved'], ['Waiting', 'Waiting'], ['Not yet', 'Blocked']], fap),
@@ -1288,7 +1400,8 @@ class Component extends DCLogic {
     };
     const ASM = { ns: 'Not started', inc: 'Incomplete', ready: 'Ready' };
     const flagOk = (r) => !m || m === 'all' ? true : m === 'safety' ? (!!sEff && r.mrn === SAFE_MRN) : m === 'new' || m === 'ongoing' ? ((parseInt(r.mrn.replace(/\D/g, ''), 10) % 2 === 1) === (m === 'new')) : m === 'unassigned' ? r.ik === 'none' : ASM[m] ? r.asm === ASM[m] : r.flags.split(',').indexOf(m) >= 0;
-    const rowsAll = all.filter((r) => flagOk(r) && (fa === 'all' || (fa === 'Reassessment' ? r.flags.split(',').indexOf('due') >= 0 : r.asm === fa)) && (fp === 'all' || r.pk === fp) && (fap === 'all' || r.appr === fap) && (fi === 'all' || r.ik === fi) && (!q || r.name.toLowerCase().indexOf(q) >= 0 || r.mrn.toLowerCase().indexOf(q) >= 0));
+    const kindOf = (r) => parseInt(r.mrn.replace(/\D/g, ''), 10) % 2 === 1 ? 'new' : 'old';
+    const rowsAll = all.filter((r) => flagOk(r) && (fk === 'all' || kindOf(r) === fk) && (fa === 'all' || (fa === 'Reassessment' ? r.flags.split(',').indexOf('due') >= 0 : r.asm === fa)) && (fp === 'all' || r.pk === fp) && (fap === 'all' || r.appr === fap) && (fi === 'all' || r.ik === fi) && (!q || r.name.toLowerCase().indexOf(q) >= 0 || r.mrn.toLowerCase().indexOf(q) >= 0));
     const rows = rowsAll.map((r) => ({ ...r, safe: !!sEff && r.mrn === SAFE_MRN, safeText: sEff === 'late' ? 'Suicide risk High · overdue' : 'Suicide risk High', safeBg: sEff === 'asg' ? '#FFF4DB' : '#FDECEC', safeFg: sEff === 'asg' ? '#8A5A00' : '#B42318', aBg: aT[r.asm][0], aFg: aT[r.asm][1], pBg: pT[r.appr][0], pFg: pT[r.appr][1], apprLabel: pLab[r.appr], initials: r.name.split(', ')[0][0] + (r.name.split(', ')[1] || ' ')[0], av: AVA(r.mrn), openLabel: 'Open ' + r.name, view: () => this.setState({ sel: r.mrn, tab: 'ov', js: null }) }));
     const picked = st.sel2 || {};
     const pickedN = rowsAll.filter((r) => picked[r.mrn]).length;
@@ -1343,7 +1456,7 @@ class Component extends DCLogic {
       r.kind = isNew ? 'New' : 'Old';
       r.kindBg = isNew ? '#FCF5DF' : '#ECEFF3';
       r.kindFg = isNew ? '#8A5A00' : '#4F5865';
-      r.kindTitle = isNew ? 'New member' : 'Old member, in ongoing care';
+      r.kindTitle = isNew ? 'New member' : 'Old member';
       const reass = r.flags.split(',').indexOf('due') >= 0;
       r.asmLabel = reass ? 'Reassessment' : r.asm;
       r.aBg = reass ? '#E3F3F7' : aT[r.asm][0];
@@ -1351,6 +1464,19 @@ class Component extends DCLogic {
       r.asmSub = reass ? 'Due in the next 7 days' : r.doneN + ' of ' + r.req + ' done';
       const ready = r.asm === 'Ready';
       r.hasPath = ready;
+      // the score and the band that produced the recommendation (rules v1.4)
+      const scNum = parseInt(String(r.score).replace(/\D/g, '').slice(0, 2), 10);
+      r.scoreLine = isNaN(scNum) ? '' : scNum + ' of 100';
+      // a missed appointment is quiet in the row, loud in the record
+      const missN = MISSAPT[r.mrn] || 0;
+      r.missed = missN > 0;
+      r.missText = missN === 1 ? '1 missed visit' : missN + ' missed visits';
+      // the missed visits belong in the Note, where the clinician is already reading
+      if (missN > 0 && !/missed visit/.test(r.why)) {
+        r.why = r.why.replace(/\s*$/, '') + ' ' + (missN === 1 ? '1 missed visit' : missN + ' missed visits') + ' in the last 30 days.';
+      }
+      r.noPath = !ready;
+      r.needText = 'Needs all ' + r.req + ' assessments';
       r.noPath = !ready;
       r.needText = 'Needs all ' + r.req + ' assessments';
       const ol = openList(r);
@@ -1363,6 +1489,7 @@ class Component extends DCLogic {
       r.ivRest = allIv.slice(2).map((x) => x.t).join(', ');
       const _ap = openAp(r.mrn);
       r.assign = (e) => { if (e && e.stopPropagation) e.stopPropagation(); _ap(); };
+      r.view = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ sel: r.mrn, tab: 'ov' }); };
     });
     const ROLEL = { clinician: 'licensed clinician', coordinator: 'care coordinator', peer: 'peer specialist' };
     const PEOPLE = { clinician: [['Maya Chen', '6 open'], ['Elena Jackson', '4 open'], ['Priya Nair', '9 open'], ['Marcus Webb', '7 open']], coordinator: [['Jordan Ellis', '5 open'], ['Sam Rivera', '3 open'], ['Ava Johnson', '7 open']], peer: [['Dee Harris', '4 open'], ['Luis Ortega', '2 open']] };
@@ -1537,7 +1664,7 @@ class Component extends DCLogic {
         pick: () => this.setState({ mod: x[0], sel: null }), bd: on ? '#0E4569' : '#DCE1E7', hbg: on ? '#0E4569' : '#FFFFFF', hfg: on ? '#FFFFFF' : '#14181E', hic: on ? '#FFFFFF' : '#0E4569', badgeOn: badge
       };
     });
-    const other = fa !== 'all' || fp !== 'all' || fap !== 'all' || fi !== 'all' || !!q;
+    const other = fa !== 'all' || fp !== 'all' || fap !== 'all' || fi !== 'all' || fk !== 'all' || !!q;
     const anyFilter = !!m || other;
     const total = 300;
     // ---- Member page data (sample, built from the row) ----
@@ -1563,6 +1690,8 @@ class Component extends DCLogic {
     };
     const REQM = (r) => ({ HH967815: 5, HH187225: 5, HH211860: 7, HH402883: 6 })[r.mrn] || 11;
     const detail = (r) => {
+      const _n0 = parseInt(r.mrn.replace(/\D/g, ''), 10);
+      const ph = phistFor(r.mrn, r.mod, r.mrn === SAFE_MRN ? 'Maya Chen' : ['Maya Chen', 'Priya Nair', 'Elena Jackson', 'Marcus Webb'][_n0 % 4]);
       const num = parseInt(r.mrn.replace(/\D/g, ''), 10), pk = (a, k) => a[(num + k) % a.length];
       const fl = r.flags.split(','), has = (k) => fl.indexOf(k) >= 0;
       const nm = r.name.split(', '), initials = nm[0][0] + (nm[1] || ' ')[0];
@@ -2061,7 +2190,7 @@ class Component extends DCLogic {
           back: () => this.setState({ ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '' }),
           confirm: () => { clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 3500); this.setState({ ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '', ivd: null, toast: msg }); } };
       };
-      const chips = [['MRN: ' + r.mrn, 'grey'], ['Age: ' + r.age, 'grey'], ['Gender: ' + r.sex, 'grey'], ['Coverage: ' + cov, 'grey'], [ongoing ? 'Ongoing care member' : 'New member', 'good'], [cur, 'info']].map((c) => ({ t: c[0], bg: TN[c[1]][0], fg: TN[c[1]][1] }));
+      const chips = [['MRN: ' + r.mrn, 'grey'], ['Age: ' + r.age, 'grey'], ['Gender: ' + r.sex, 'grey'], ['Coverage: ' + cov, 'grey'], [ongoing ? 'Old member' : 'New member', 'good'], [cur, 'info']].map((c) => ({ t: c[0], bg: TN[c[1]][0], fg: TN[c[1]][1] }));
       const nextCk = S.slice(4).find((x) => x.st === 'todo');
       // the one decision the supervisor owns next: the first open step, in order.
       // Day 30/60/90 only become the next decision once the pathway is approved.
@@ -2104,18 +2233,124 @@ class Component extends DCLogic {
       const apprTone = appr ? 'good' : r.appr === 'Waiting' ? 'pend' : 'grey';
       const patientKv = [['MRN', r.mrn], ['Age', String(r.age)], ['Gender', r.sex], ['Coverage', cov]].map((x) => ({ k: x[0], v: x[1] }));
       const pathKv = [['Started', appr ? dFull(pd) : 'Not started'], ['Approved by', appr ? r.by : 'Pending'], ['Review', res ? 'Change recommended' : 'No change recommended']].map((x) => ({ k: x[0], v: x[1] }));
+      // the reason this member is on this pathway, in the profile itself, not only in the history table
+      const phNow = ph.rows[ph.rows.length - 1];
+      const nPrev = ph.rows.length - 1;
+      const whyPath = { when: phNow.from, text: phNow.why, by: phNow.by, byRole: phNow.byRole, byFg: phNow.byFg,
+        hasPrev: nPrev > 0, prevText: nPrev === 1 ? 'See 1 earlier pathway' : 'See ' + nPrev + ' earlier pathways',
+        onePath: nPrev === 0, go: goTab('path') };
       const clinKv = [['Care coordinator', coord], ['Team', 'Adult outpatient team'], ['Site', 'Westland']].map((x) => ({ k: x[0], v: x[1] }));
       const clinInit = clin.split(' ').map((w) => w[0]).join('');
       return {
-        kindBg: ongoing ? TN.good[0] : TN.info[0], kindFg: ongoing ? TN.good[1] : TN.info[1], apprBg: TN[apprTone][0], apprFg: TN[apprTone][1], apprText, pathTag: cur, patientKv, pathKv, clinKv, clinInit, clinName: clin,
+        kindBg: ongoing ? TN.good[0] : TN.info[0], kindFg: ongoing ? TN.good[1] : TN.info[1], apprBg: TN[apprTone][0], apprFg: TN[apprTone][1], apprText, pathTag: cur, patientKv, pathKv, whyPath, clinKv, clinInit, clinName: clin,
         sc: scOf(r), initials, av: AVA(r.mrn), name: r.name, chips, team: 'Clinician ' + clin + ' · Care coordinator ' + coord + ' · Last contact ' + lastC + ' days ago',
         steps, stepLabel, nextText, nd, nextDecision: nextDec, nextOwner: nextOwn, nextCheck: nextCk ? nextCk.title + (appr ? ' · ' + nextCk.sub.replace('Due ', '') : '') : 'None', journeyKind: ongoing ? 'Old member' : 'New member', selStep: S[sIdx], selHasNote: !!S[sIdx].note, alerts, attn, attnCount: ATopen[0] && ATopen[0][0] === 'good' ? 'Clear' : attn.length + (attn.length === 1 ? ' item' : ' items'), attTone: ATTC[attWorst][0], attBg: ATTC[attWorst][1], overview, plan,
-        histNote, tiles, events, eventsR, lanes, eps, groups, legend, tlTabs, tlNote, axis, hvTabs, hvTl: hv === 'tl', hvList: hv === 'list', histSum, pc, planTitle: res ? 'Standard plan for the recommended pathway' : 'Standard plan for this pathway', planFull,
+        ph, histNote, tiles, events, eventsR, lanes, eps, groups, legend, tlTabs, tlNote, axis, hvTabs, hvTl: hv === 'tl', hvList: hv === 'list', histSum, pc, planTitle: res ? 'Standard plan for the recommended pathway' : 'Standard plan for this pathway', planFull,
         hr: { t: 'Module score · ' + hrScore, bg: TN[hrTone][0], fg: TN[hrTone][1] }, factors,
         dx, util, engKv, eng: { t: engLab, bg: engC[0], fg: engC[1] },
         sr: { t: 'C-SSRS ' + (cStat ? cLvl : 'Low'), bg: TN[srT][0], fg: TN[srT][1] }, srSteps, srQs, srQsNote, srQsFoot, asmRows, asmHead, asmSub, asmFoot, asmTotal, asmDims, scBand, trend,
         ivs, noIv: ivs.length === 0, ivOpenN: nOpen, ivAll: ivAll2, ivPrev, ivNone: ivAll2.length === 0, ivEmpty, ivCols, ivNote, ivd: mkIvd(ivdSel), ivdOpen: !!ivdSel
       };
+    };
+    // Demographics are context, not a task: a tertiary link opens them, nothing
+    // on the page competes with the work.
+    const DEMOG = [
+      ['Age', [['18 to 25', 245], ['26 to 34', 172], ['35 to 44', 184], ['45 to 54', 168], ['55 to 64', 175], ['65 and over', 241]]],
+      ['Gender', [['Female', 578], ['Male', 577], ['Nonbinary', 30]]],
+      ['Race and ethnicity', [['Black or African American', 440], ['White', 392], ['Hispanic or Latino', 147], ['Middle Eastern or North African', 75], ['Multiracial', 63], ['Not reported', 47], ['Asian', 21]]]
+    ];
+    const demoPanel = {
+      on: !!st.demo,
+      open: () => this.setState({ demo: true, op: null }),
+      close: () => this.setState({ demo: false }),
+      sub: 'All 1,185 members on the program, not the filtered view. Counts come from PCE.',
+      // One hue per group, light to dark by size: this is magnitude, not identity,
+      // so the ramp repeats what the bar length already says. Palette validated
+      // for colour-vision deficiency before use.
+      groups: DEMOG.map((g, gi) => {
+        const RAMP = [
+          ['#CDE9F0', '#8FCFDE', '#4FAFC6', '#1E8AA8', '#146C85'],
+          ['#E0D9F7', '#B9A9EB', '#9478DE', '#7A4FD0', '#5E3BA8'],
+          ['#F8D9E3', '#EEA8C0', '#DC7095', '#C2456F', '#9B3458']
+        ][gi % 3];
+        const max = Math.max.apply(null, g[1].map((x) => x[1]));
+        const total = g[1].reduce((a, x) => a + x[1], 0);
+        return { t: g[0], rows: g[1].map((x) => {
+          const share = x[1] / max;
+          // the palest step is skipped: a 3% bar still has to be visible
+          const step = share > 0.8 ? 4 : share > 0.6 ? 3 : share > 0.35 ? 2 : 1;
+          return { k: x[0], n: String(x[1]), w: Math.round(share * 100) + '%',
+            c: RAMP[step], pct: Math.round(x[1] / total * 100) + '%' };
+        }) };
+      }),
+      foot: 'Shown so the team can see who the programme is reaching and who it is not. Nothing here filters the list \u2014 a clinical list should never be narrowed by race, age or gender.'
+    };
+    // Pathway history. A member record has to answer "what were they on before,
+    // and what moved them", otherwise a reassessment or a hospital event reads as
+    // a fact with no consequence.
+    const RANK = { Outpatient: 1, 'SUD Health Home': 2, MAT: 2, IOP: 3, Residential: 4 };
+    const PHIST = {
+      HH506158: [['Mar 2026', 'Outpatient', '8 months', 'First pathway at intake', 'Elena Jackson', ['Weekly counselling', 'Care coordination call'], '2 completed'],
+                 ['Nov 2026', 'MAT', 'current, 1 month', 'DAST-10 rose to 7 at day 90', 'Elena Jackson', ['Medication review', 'Peer recovery outreach'], '1 open, 1 completed']],
+      HH888864: [['Jan 2026', 'Outpatient', '4 months', 'First pathway at intake', 'Marcus Webb', ['Weekly counselling'], '2 completed'],
+                 ['May 2026', 'IOP', '3 months', 'Hospital admission while on this pathway', 'Maya Chen', ['Relapse prevention group', 'Care coordination call'], '3 completed'],
+                 ['Aug 2026', 'MAT', '2 months', 'Completed the IOP block, stepped down as planned', 'Maya Chen', ['Medication review'], '2 completed'],
+                 ['Oct 2026', 'Outpatient', 'current, 2 months', 'DAST-10 fell below 6 at day 90', 'Marcus Webb', ['Weekly counselling', 'Peer recovery outreach'], '1 open, 1 completed']],
+      HH177762: [['Aug 2026', 'SUD Health Home', '3 months', 'First pathway at intake', 'Priya Nair', ['Care coordination call', 'Housing referral'], '2 completed'],
+                 ['Nov 2026', 'IOP', 'waiting for approval', 'Score rose from 34 to 58', '\u2014', [], '']]
+    };
+    const TXPOOL = ['Weekly counselling', 'Care coordination call', 'Peer recovery outreach', 'Medication review', 'Relapse prevention group', 'Housing referral'];
+    const PHLVL = ['Outpatient', 'SUD Health Home', 'MAT', 'IOP', 'Residential'];
+    const PHWHY = ['Score rose at the day 30 reassessment', 'Hospital admission while on this pathway', 'DAST-10 fell below 6 at day 90', 'Missed three sessions in a row', 'PHQ-9 and AUDIT both improved at day 60', 'ED visit followed by no planned care for 2 weeks', 'Completed the IOP block, stepped down as planned'];
+    const PHCLIN = ['Maya Chen', 'Priya Nair', 'Elena Jackson', 'Marcus Webb'];
+    const PHMON = ['Jan 2026', 'Feb 2026', 'Apr 2026', 'Jun 2026', 'Aug 2026', 'Sep 2026', 'Nov 2026'];
+    // members hop between levels more than once; build 1 to 4 pathways per member so the
+    // history shows the real shape, not just the current row
+    const phGen = (seed, curPath, curClin) => {
+      const n = 1 + (seed % 4), start = PHMON.length - n, out = [];
+      for (let i = 0; i < n; i++) {
+        const last = i === n - 1;
+        let lvl = last ? curPath : PHLVL[(seed + i * 3) % 5];
+        if (i > 0 && lvl === out[i - 1][1]) lvl = PHLVL[(seed + i * 3 + 1) % 5];
+        const why = i === 0 ? 'First pathway at intake' : PHWHY[(seed + i) % 7];
+        const by = last ? (curClin || PHCLIN[seed % 4]) : PHCLIN[(seed + i) % 4];
+        const tx = [TXPOOL[(seed + i) % 6], TXPOOL[(seed + i + 2) % 6]];
+        const len = last ? 'current, ' + (1 + (seed % 4)) + ' months' : (2 + ((seed + i) % 6)) + ' months';
+        const cnt = last ? '1 open, ' + (1 + ((seed + i) % 3)) + ' completed' : (2 + ((seed + i) % 3)) + ' completed';
+        out.push([PHMON[start + i], lvl, len, why, by, tx, cnt]);
+      }
+      return out;
+    };
+    const phistFor = (mrn, curPath, curClin) => {
+      const seed = parseInt(String(mrn).replace(/\D/g, ''), 10) || 1;
+      const raw = PHIST[mrn] || phGen(seed, curPath, curClin);
+      const rows = raw.map((x, i) => {
+        const prev = i > 0 ? raw[i - 1][1] : null;
+        const up = prev && RANK[x[1]] > RANK[prev], down = prev && RANK[x[1]] < RANK[prev];
+        const last = i === raw.length - 1;
+        const tx = x[5] || [];
+        const named = x[4] && x[4] !== '\u2014';
+        return { from: x[0], path: x[1], len: x[2], why: x[3], by: named ? x[4] : 'Not yet assigned',
+          byRole: named ? (last ? 'confirmed this pathway' : 'confirmed it then') : 'waiting for a clinician',
+          byFg: named ? '#14181E' : '#8A5A00',
+          hasTx: tx.length > 0, txList: tx.join(', '), txCount: x[6] || '',
+          hasTxCount: !!x[6], noTx: tx.length === 0,
+          isNow: last, bg: last ? '#FAFBFC' : '#FFFFFF',
+          hasMove: !!prev, move: up ? 'stepped up' : down ? 'stepped down' : 'same level',
+          moveFg: up ? '#B42318' : down ? '#18723A' : '#6A7380' };
+      });
+      const n = raw.length;
+      // the last clinician who actually confirmed something, which may not be the current row
+      let lastBy = null, lastWhen = '';
+      for (let i = 0; i < raw.length; i++) { if (raw[i][4] && raw[i][4] !== '\u2014') { lastBy = raw[i][4]; lastWhen = raw[i][0]; } }
+      const allTx = [];
+      raw.forEach((x) => (x[5] || []).forEach((t) => { if (allTx.indexOf(t) < 0) allTx.push(t); }));
+      return { rows,
+        sub: n === 1 ? 'One pathway since intake. Nothing has changed it yet.'
+          : n + ' pathways since intake. The current one is at the bottom.',
+        hasLast: !!lastBy, lastLine: lastBy ? 'Last clinician: ' + lastBy + ' \u00b7 ' + lastWhen : '',
+        txLine: allTx.length ? 'Treatment so far: ' + allTx.join(', ') : 'No treatment on record yet',
+        foot: 'Each row is a clinician decision with a reason attached. Day 30, 60 and 90 restart from the date of the current row.' };
     };
     const selM = all.find((x) => x.mrn === st.sel) || null;
     const dtab = st.tab || 'ov';
@@ -2125,12 +2360,12 @@ class Component extends DCLogic {
     const ivN = dm.ivOpenN;
     const tabs = TABS.map((t) => { const on = dtab === t[0]; const n = t[0] === 'iv' ? ivN : 0; return { label: t[1], on, fg: on ? '#14181E' : '#6A7380', fw: on ? 700 : 500, bb: on ? '#0E4569' : 'transparent', hasN: n > 0, n: String(n), nBg: on ? '#0E4569' : '#ECEFF3', nFg: on ? '#FFFFFF' : '#4F5865', pick: () => this.setState({ tab: t[0] }) }; });
     const FUN = [
-      ['all', 'All members', '300', '#0E4569', 'on the program', '33 without an intervention'],
+      ['all', 'All members', '300', '#0E4569', '116 new this quarter · 184 old', '33 without an intervention'],
       ['ns', 'Not started', '4', '#B42318', 'No assessments yet', '4 without an intervention'],
       ['inc', 'Incomplete', '11', '#D9A400', 'Some assessments missing', '9 without an intervention'],
       ['ready', 'Ready', '285', '#18723A', 'All assessments done', '10 waiting for pathway approval']
     ];
-    const strip = FUN.map((x) => { const on = x[0] === 'all' ? !m : m === x[0]; return { label: x[1], n: x[2], dot: x[3], sub: x[4], sub2: x[5], on: on ? 'true' : 'false', bl: on ? '4px solid #0E4569' : '1px solid #DCE1E7', pad: on ? '18px 20px 18px 17px' : '18px 20px', aria: x[1] + ', ' + x[2] + ' members', pick: pickM(x[0]) }; });
+    const strip = FUN.map((x) => { const on = x[0] === 'all' ? !m : m === x[0]; const split = x[0] === 'all'; return { label: x[1], n: x[2], dot: x[3], sub: x[4], sub2: x[5], subSplit: split, subPlain: !split, subNew: '116 new this quarter', subOld: '184 old', onNew: fk === 'new' ? 'true' : 'false', onOld: fk === 'old' ? 'true' : 'false', fgNew: fk === 'new' ? '#0E4569' : '#6A7380', fgOld: fk === 'old' ? '#0E4569' : '#6A7380', fwNew: fk === 'new' ? '700' : '400', fwOld: fk === 'old' ? '700' : '400', ariaNew: 'Show only the 116 new members', ariaOld: 'Show only the 184 old members', pickNew: () => this.setState({ fk: 'new', pg: 1 }), pickOld: () => this.setState({ fk: 'old', pg: 1 }), on: on ? 'true' : 'false', bl: on ? '4px solid #0E4569' : '1px solid #DCE1E7', pad: on ? '18px 20px 18px 17px' : '18px 20px', aria: x[1] + ', ' + x[2] + ' members', pick: pickM(x[0]) }; });
     const ATT = [
       ['h', 'Safety'],
       ['safety', 'Suicide risk High', 1, '#B42318'],
@@ -2161,6 +2396,7 @@ class Component extends DCLogic {
     if (fp !== 'all') chips.push({ label: 'Pathway: ' + (PLAB[fp] || fp), clear: () => this.setState({ fp: 'all' }) });
     if (fap !== 'all') chips.push({ label: 'Pathway approval: ' + (pLab[fap] || fap), clear: () => this.setState({ fap: 'all' }) });
     if (fi !== 'all') chips.push({ label: 'Intervention: ' + (ILAB[fi] || fi), clear: () => this.setState({ fi: 'all' }) });
+    if (fk !== 'all') chips.push({ label: 'Member: ' + (fk === 'new' ? 'New' : 'Old'), clear: () => this.setState({ fk: 'all' }) });
     if (q) chips.push({ label: 'Search: ' + q, clear: () => this.setState({ q: '' }) });
     const MCOUNT = { all: 300, ns: 4, inc: 11, ready: 285, await: 10, due: 29, miss: 19, result: 14, unassigned: 33, safety: 1, new: 36, ongoing: 264 };
     const scope = other ? rows.length : (m && MCOUNT[m] !== undefined ? MCOUNT[m] : total);
@@ -2191,6 +2427,7 @@ class Component extends DCLogic {
       ap, apOpen: !!apR, closeAp: () => this.setState({ ap: null, apSel: null, apRe: null, apReD: null, apMore: false, apDD: null }), hasToast: !!st.toast, toast: st.toast || '',
       side, sb, mods, isCcm: mod === 'ccm', isRisk: mod === 'risk',
       dm, tabs, drawerOpen: !!selM, closeDrawer: () => this.setState({ sel: null }), goIv: () => this.setState({ tab: 'iv' }),
+      demo: demoPanel,
       tOv: dtab === 'ov', tTl: dtab === 'tl', tPath: dtab === 'path', tWhy: dtab === 'why', tIv: dtab === 'iv',
       ivd: dm.ivd, ivdOpen: !!dm.ivdOpen, ivdClose: () => this.setState({ ivd: null }),
       strip, selAll, bulk, bk, att, exp, chips, h, rows, anyFilter, pg, pgRange,
@@ -2198,7 +2435,7 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ op: null }),
       q: st.q || '',
       onSearch: (e) => this.setState({ q: e.target.value }),
-      clearAll: () => this.setState({ m: null, q: '', fa: 'all', fp: 'all', fap: 'all', fi: 'all', op: null }),
+      clearAll: () => this.setState({ m: null, q: '', fa: 'all', fp: 'all', fap: 'all', fi: 'all', fk: 'all', op: null }),
       listTitle: m && m !== 'all' ? M[m].t : 'All members',
       
       empty: rows.length === 0,

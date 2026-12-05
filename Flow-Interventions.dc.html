@@ -51,7 +51,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F6AA3;outline-offset:2p
     <div style="display: flex; flex-wrap: wrap; gap: 28px">
       <a href="Main.dc.html" style="border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px;text-decoration:none">Members</a>
       <span aria-current="page" style="border-bottom:2px solid #0E4569;margin-bottom:-1px;color:#14181E;font-weight:700;font-size:14px;padding:14px 2px 16px">Interventions</span>
-      <a href="Flow-CareMapping.dc.html" style="border-bottom:2px solid transparent;margin-bottom:-1px;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px;text-decoration:none">Ongoing care mapping</a>
       <a href="PathwayLibrary.dc.html" style="display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid transparent;margin-bottom:-1px;margin-left:auto;color:#6A7380;font-weight:500;text-decoration:none;font-size:14px;padding:14px 2px 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>Pathway library</a>
     </div>
 
@@ -334,9 +333,9 @@ class Component extends DCLogic {
   askMe(st) {
     const AS_OF = 'Data as of Dec 1, 2026, 6:00 AM';
     const QS = [
-      ['q1', 'Which members had a hospital visit but no pathway change since?', 'Members + Timeline + Ongoing care mapping',
+      ['q1', 'Which members had a hospital visit but no pathway change since?', 'Members + Timeline + pathway approvals',
         '9 members had an inpatient or ED event in the last 30 days and are still on the pathway they were on before it.',
-        ['5 of them are waiting in Ongoing care mapping \u2014 no clinician has confirmed a pathway yet.',
+        ['5 of them are awaiting pathway approval \u2014 no clinician has confirmed a pathway yet.',
          '3 have an open intervention that is already past due.',
          '1 has nothing open at all, so nobody is looking at them.'],
         'Open these 9 in Members', 'Main.dc.html',
@@ -355,10 +354,10 @@ class Component extends DCLogic {
          'The other 3 past-due items are on members whose score is flat or falling.'],
         'Open these 4 in Interventions', 'Flow-Interventions.dc.html',
         AS_OF + ' \u00b7 scores compared against the date each item was assigned'],
-      ['q4', 'Who is high risk but has had no contact for a month?', 'Members + contact history + Ongoing care mapping',
+      ['q4', 'Who is high risk but has had no contact for a month?', 'Members + contact history + pathway approvals',
         '12 members are in the High band and nobody on the team has logged contact for 30 days or more.',
         ['7 of them have no open intervention at all.',
-         '4 are also waiting in Ongoing care mapping, so their pathway is unconfirmed as well.',
+         '4 are also awaiting pathway approval, so their pathway is unconfirmed as well.',
          'Longest gap is 61 days.'],
         'Open these 12 in Members', 'Main.dc.html',
         AS_OF + ' \u00b7 contact taken from logged calls, visits and messages']
@@ -373,7 +372,7 @@ class Component extends DCLogic {
       ? { q: sel[1], head: sel[3], bar: '#0E4569', pts: sel[4].map((t) => ({ t })), hasLink: true, link: sel[5], href: sel[6], src: sel[7] }
       : unknown
         ? { q: st.amAsked || '', head: 'I cannot answer that from the data in IMPACT.', bar: '#D9A400',
-            pts: [{ t: 'Ask Me only reads Members, Interventions and Ongoing care mapping.' },
+            pts: [{ t: 'Ask Me only reads Members and Interventions.' },
                   { t: 'It does not read notes, documents or anything outside IMPACT.' },
                   { t: 'The questions below are the ones this data can answer today.' }],
             hasLink: false, link: '', href: '#', src: AS_OF }

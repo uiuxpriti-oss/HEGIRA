@@ -18,6 +18,8 @@ button{cursor:pointer}
 .cta:hover{background:#0A3653}
 .tab:hover{background:#E8F0F7}
 .stat:hover{background:#FCF5DF}
+.sublink{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:none}
+.sublink:hover{text-decoration:underline;color:#14181E}
 .drow:hover{background:#FCF5DF}
 .opt:hover{background:#E8F0F7!important}
 .nav:hover{background:#E8F0F7}
@@ -68,7 +70,6 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
     <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch; border-style: solid; border-color: #DCE1E7; border-top-width: 0px; border-right-width: 0px; border-bottom-width: 1px; border-left-width: 0px" role="tablist" aria-label="Clinical Care Management sections">
       <button role="tab" aria-selected="true" style="border:0;border-bottom:2px solid #0E4569;margin-bottom:-1px;background:none;color:#14181E;font-weight:700;font-size:14px;padding:14px 2px 16px">Members</button>
       <button role="tab" aria-selected="false" style="border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px">Interventions</button>
-      <button role="tab" aria-selected="false" style="border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:#6A7380;font-weight:500;font-size:14px;padding:14px 2px 16px">Ongoing care mapping</button>
     </div>
     <div style="display: flex; align-items: center; gap: 24px; padding-bottom: 10px">
       
@@ -160,7 +161,23 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F6AA3;outline-offse
 
     <div style="display:flex;flex-direction:column">
         <div style="display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,2.6fr) 96px; gap: 14px; padding: 6px 20px; border-top: 1px solid #ECEFF3; border-bottom: 1px solid #ECEFF3; align-items: center; font-size: 12px; font-weight: 700; color: #6A7380; letter-spacing: .04em; text-transform: uppercase; background-color: transparent; background-image: none">
-          <div style="padding:6px 0">Member</div>
+          <div style="position:relative;min-width:0">
+            <button onClick="{{ h.mem.toggle }}" aria-haspopup="true" aria-expanded="{{ h.mem.open }}" style="display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font:inherit;font-size:13px;font-weight:500;color:#6A7380;text-align:left">
+              Member
+              <sc-if value="{{ h.mem.active }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius:0;background:#0E4569"></span></sc-if>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{ h.mem.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" style="position:absolute;top:100%;left:-8px;z-index:10;min-width:230px;background:#fff;border:1px solid #DCE1E7;box-shadow:0 6px 16px rgba(14,69,105,.10);border-radius:0;padding:6px;display:flex;flex-direction:column;gap:2px;text-transform:none;letter-spacing:0">
+                <sc-for list="{{ h.mem.opts }}" as="o" hint-placeholder-count="3">
+                  <button role="menuitem" onClick="{{ o.pick }}" class="opt" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:{{ o.bg }};color:#14181E;font-size:14px;font-weight:{{ o.fw }};padding:9px 10px;border-radius:0;text-align:left;width:100%;font-family:inherit;cursor:pointer">
+                    {{ o.label }}
+                    <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
           <div style="position:relative;min-width:0">
             <button onClick="{{ h.asm.toggle }}" aria-haspopup="true" aria-expanded="{{ h.asm.open }}" style="display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font:inherit;font-size:12px;font-weight:700;color:#6A7380;letter-spacing:.04em;text-transform:uppercase;text-align:left">
               Assessments
@@ -696,7 +713,7 @@ class Component extends DCLogic {
       return base.map((x) => Object.assign({}, x, { o: REOWN[r.mrn + '|' + x.id] || x.o, d: REDUE[r.mrn + '|' + x.id] || x.d }));
     };
     const ST = { Assigned: ['#FFF4DB', '#8A5A00'], Accepted: ['#E6F6EC', '#18723A'], Overdue: ['#FDECEC', '#B42318'] };
-    const m = st.m || null, q = (st.q || '').trim().toLowerCase(), fa = st.fa || 'all', fp = st.fp || 'all', fap = st.fap || 'all', fi = st.fi || 'all', op = st.op || null;
+    const m = st.m || null, q = (st.q || '').trim().toLowerCase(), fa = st.fa || 'all', fp = st.fp || 'all', fap = st.fap || 'all', fi = st.fi || 'all', fk = st.fk || 'all', op = st.op || null;
     const OUT = ['ASAM 1.0', 'Outpatient', 'out'], MAT = ['ASAM 1.0 with MOUD', 'MAT', 'mat'], SHH = ['ASAM 1.0 with MOUD', 'SUD Health Home', 'shh'], IOP = ['ASAM 2.1', 'IOP', 'iop'];
     // R(name, mrn, age, sex, assessments, done, pathway, score, approval, approver, why, intervention, flags)
     const R = (name, mrn, age, sex, asm, done, p, score, appr, by, why, iv, flags) => ({ name, mrn, age, sex, asm, done, path: p[0], mod: p[1], pk: p[2], score, appr, by, why, iv, flags: flags || '', ik: iv === 'None yet' ? 'none' : iv === 'None needed' ? 'na' : 'active' });
@@ -744,13 +761,15 @@ class Component extends DCLogic {
       opts: [['all', 'All']].concat(list).map((o) => ({ label: o[1], on: cur === o[0], bg: cur === o[0] ? '#E8F0F7' : '#fff', fw: cur === o[0] ? 700 : 500, pick: () => this.setState({ [key]: o[0], op: null }) }))
     });
     const h = {
+      mem: mk('mem', 'fk', 'Member', [['new', 'New'], ['old', 'Old']], fk),
       asm: mk('asm', 'fa', 'Assessments', [['Ready', 'Ready'], ['Incomplete', 'Incomplete'], ['Not started', 'Not started']], fa),
       path: mk('path', 'fp', 'Recommended pathway', [['out', 'ASAM 1.0'], ['mat', 'ASAM 1.0 with MOUD (MAT)'], ['shh', 'SUD Health Home'], ['iop', 'ASAM 2.1 IOP']], fp),
       appr: mk('appr', 'fap', 'Pathway approval', [['Approved', 'Approved'], ['Waiting', 'Waiting'], ['After assessments', 'After assessments']], fap),
       iv: mk('iv', 'fi', 'Intervention', [['none', 'None yet'], ['active', 'Assigned or accepted'], ['na', 'Not needed']], fi)
     };
     const flagOk = (r) => !m || m === 'all' ? true : m === 'done' ? r.asm === 'Ready' : r.flags.split(',').indexOf(m) >= 0;
-    const rowsAll = all.filter((r) => flagOk(r) && (fa === 'all' || r.asm === fa) && (fp === 'all' || r.pk === fp) && (fap === 'all' || r.appr === fap) && (fi === 'all' || r.ik === fi) && (!q || r.name.toLowerCase().indexOf(q) >= 0 || r.mrn.toLowerCase().indexOf(q) >= 0));
+    const kindOf = (r) => parseInt(r.mrn.replace(/\D/g, ''), 10) % 2 === 1 ? 'new' : 'old';
+    const rowsAll = all.filter((r) => flagOk(r) && (fk === 'all' || kindOf(r) === fk) && (fa === 'all' || r.asm === fa) && (fp === 'all' || r.pk === fp) && (fap === 'all' || r.appr === fap) && (fi === 'all' || r.ik === fi) && (!q || r.name.toLowerCase().indexOf(q) >= 0 || r.mrn.toLowerCase().indexOf(q) >= 0));
     const rows = rowsAll.map((r) => ({ ...r, safe: !!sEff && r.mrn === SAFE_MRN, safeText: sEff === 'asg' ? 'Suicide risk High · safety plan with ' + sOwner : sEff === 'late' ? 'Suicide risk High · safety plan overdue' : 'Suicide risk High · no safety plan', safeBg: sEff === 'asg' ? '#FFF4DB' : '#FDECEC', safeFg: sEff === 'asg' ? '#8A5A00' : '#B42318', aBg: aT[r.asm][0], aFg: aT[r.asm][1], pBg: pT[r.appr][0], pFg: pT[r.appr][1], initials: r.name.split(', ')[0][0] + (r.name.split(', ')[1] || ' ')[0], view: () => this.setState({ sel: r.mrn, tab: 'ov', js: null }) }));
     rows.sort((a, b) => (b.safe ? 1 : 0) - (a.safe ? 1 : 0));
     const recKeys = (r) => {
@@ -899,7 +918,7 @@ class Component extends DCLogic {
         pick: () => this.setState({ mod: x[0], sel: null, mswOpen: false }), on: on ? 'true' : 'false', desc: x[0] === 'ccm' ? 'Members, interventions and care mapping' : 'Urgent safety cases and risk follow-up', badgeOn: badge, hbg: on ? '#FFFFFF' : 'transparent', hsh: on ? '0 1px 2px rgba(14,69,105,.08)' : 'none'
       };
     });
-    const other = fa !== 'all' || fp !== 'all' || fap !== 'all' || fi !== 'all' || !!q;
+    const other = fa !== 'all' || fp !== 'all' || fap !== 'all' || fi !== 'all' || fk !== 'all' || !!q;
     const anyFilter = !!m || other;
     const total = M[m || 'all'].n;
     // ---- Member page data (sample, built from the row) ----
@@ -1014,7 +1033,7 @@ class Component extends DCLogic {
       const srSteps = [['Responses', sHigh ? 'From PCE today at 9:10 AM' : 'From PCE on ' + dAgo(20)], ['Rule applied', 'C-SSRS screener triage 1.2'], ['Risk indicators', cStat ? 'Yes to Q1, Q2, Q6 · behavior more than 3 months ago' : 'No indicators'], ['Rule outcome', cStat ? cLvl : 'Low'], ['Clinician decision', cStat ? 'Waiting for a licensed clinician' : 'Not required'], ['Safety plan', cStat ? 'Missing' : 'Not required']].map((x) => ({ k: x[0], v: x[1] }));
       // interventions
       const ivs = openList(r).map((x) => ({ t: x.t, m: 'Clinical Care Management', o: x.o, d: x.d, s: x.s, bg: ST[x.s][0], fg: ST[x.s][1] }));
-      const chips = [['MRN: ' + r.mrn, 'grey'], ['Age: ' + r.age, 'grey'], ['Gender: ' + r.sex, 'grey'], ['Coverage: ' + cov, 'grey'], [ongoing ? 'Ongoing care member' : 'New member', 'good'], [cur, 'info']].map((c) => ({ t: c[0], bg: TN[c[1]][0], fg: TN[c[1]][1] }));
+      const chips = [['MRN: ' + r.mrn, 'grey'], ['Age: ' + r.age, 'grey'], ['Gender: ' + r.sex, 'grey'], ['Coverage: ' + cov, 'grey'], [ongoing ? 'Old member' : 'New member', 'good'], [cur, 'info']].map((c) => ({ t: c[0], bg: TN[c[1]][0], fg: TN[c[1]][1] }));
       const nextCk = S.slice(4).find((x) => x.st === 'todo');
       const race = pk(['Black or African American', 'White', 'Hispanic or Latino', 'Two or more races'], 3);
       const apprText = appr ? 'Approved' : r.appr === 'Waiting' ? 'Waiting for approval' : 'Not ready';
@@ -1026,7 +1045,7 @@ class Component extends DCLogic {
       return {
         kindBg: ongoing ? TN.good[0] : TN.info[0], kindFg: ongoing ? TN.good[1] : TN.info[1], apprBg: TN[apprTone][0], apprFg: TN[apprTone][1], apprText, pathTag: cur, patientKv, pathKv, clinKv, clinInit, clinName: clin,
         sc: scOf(r), initials, name: r.name, chips, team: 'Clinician ' + clin + ' · Care coordinator ' + coord + ' · Last contact ' + lastC + ' days ago',
-        steps, stepLabel, nextText, journeyKind: ongoing ? 'Ongoing care member' : 'New member', selStep: S[sIdx], alerts, attn, attnCount: attn.length + (attn.length === 1 ? ' item' : ' items'), overview, plan,
+        steps, stepLabel, nextText, journeyKind: ongoing ? 'Old member' : 'New member', selStep: S[sIdx], alerts, attn, attnCount: attn.length + (attn.length === 1 ? ' item' : ' items'), overview, plan,
         histNote, tiles, events, pc, planTitle: res ? 'Standard plan for the recommended pathway' : 'Standard plan for this pathway', planFull,
         hr: { t: (res ? 'High' : has('miss') ? 'Medium' : 'Low') + ' · ' + hrScore, bg: TN[hrTone][0], fg: TN[hrTone][1] }, factors,
         sr: { t: 'C-SSRS ' + (cStat ? cLvl : 'Low'), bg: TN[srT][0], fg: TN[srT][1] }, srSteps,
@@ -1049,7 +1068,7 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ op: null }),
       q: st.q || '',
       onSearch: (e) => this.setState({ q: e.target.value }),
-      clearAll: () => this.setState({ m: null, q: '', fa: 'all', fp: 'all', fap: 'all', fi: 'all', op: null }),
+      clearAll: () => this.setState({ m: null, q: '', fa: 'all', fp: 'all', fap: 'all', fi: 'all', fk: 'all', op: null }),
       listTitle: m && m !== 'all' ? M[m].t : 'All members',
       listSub: m && m !== 'all' ? 'Members behind the ' + M[m].label.toLowerCase() + ' metric' : 'Everyone on the program. Select a metric above to narrow the list.',
       empty: rows.length === 0,
