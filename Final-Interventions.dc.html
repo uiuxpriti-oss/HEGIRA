@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Interventions</title>
+<title>Tasks</title>
 <script src="lib/react.js"></script><script src="lib/react-dom.js"></script><script src="lib/support.js"></script>
 </head>
 <body>
@@ -53,7 +53,7 @@ body{background-color:#E8F0F7}
     <div style="display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.34); margin-top: 10px">
       <div role="tablist" aria-label="Clinical care management sections" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px">
         <a href="Final-Members.dc.html" role="tab" aria-selected="false" class="tabw" style="border:0;border-bottom:2.5px solid transparent;margin-bottom:-1px;color:#FFFFFF;font-weight:500;font-size:16px;padding:8px 0 12px;text-decoration:none">Members</a>
-        <span role="tab" aria-selected="true" aria-current="page" style="border-bottom:2.5px solid #FFFFFF;margin-bottom:-1px;color:#FFFFFF;font-weight:700;font-size:16px;padding:8px 0 12px">Interventions</span>
+        <span role="tab" aria-selected="true" aria-current="page" style="border-bottom:2.5px solid #FFFFFF;margin-bottom:-1px;color:#FFFFFF;font-weight:700;font-size:16px;padding:8px 0 12px">Tasks</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 13px">
         <span style="flex: none; font-size: 14px; font-weight: 500; color: #FFFFFF" title="IMPACT pulls from PCE, the ADT feed and claims. Nothing after this time is on screen.">Westland · Data as of Dec 1, 9:30&nbsp;AM</span>
@@ -62,7 +62,7 @@ body{background-color:#E8F0F7}
     </div>
 
     <div style="display: flex; flex-direction: column; max-width: 820px">
-      <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Interventions</h1>
+      <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Tasks</h1>
       <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FFFFFF">Work you assigned to the care team. The team updates their own items; you step in when something is late or comes back.</p>
     </div>
 
@@ -83,7 +83,7 @@ body{background-color:#E8F0F7}
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:16px 20px;border-bottom:1px solid #ECEFF3">
         <label style="display:flex;align-items:center;gap:10px;border:1px solid #DCE1E7;border-radius: 999px;padding:0 14px;height:40px;background:#fff;width:380px;max-width:100%">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-          <input value="{{ q }}" onInput="{{ onSearch }}" placeholder="Search by member, intervention or person" aria-label="Search interventions" style="border:0;outline:0;background:none;font-size:14px;flex:1;min-width:0;color:#14181E;font-family:inherit">
+          <input value="{{ q }}" onInput="{{ onSearch }}" placeholder="Search by member, task or person" aria-label="Search tasks" style="border:0;outline:0;background:none;font-size:14px;flex:1;min-width:0;color:#14181E;font-family:inherit">
         </label>
         <div style="display:flex;align-items:center;gap:4px">
           <div style="position:relative">
@@ -115,7 +115,7 @@ body{background-color:#E8F0F7}
         </div>
       </sc-if>
 
-      <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.3fr);gap:14px;align-items:center;padding:10px 20px;background:#F1F4F7;border-bottom:1px solid #DCE1E7;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#646D7A">
+      <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,.7fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.2fr) 84px;gap:14px;align-items:center;padding:10px 20px;background:#F1F4F7;border-bottom:1px solid #DCE1E7;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#646D7A">
         <div style="padding:6px 0">Member</div>
         <sc-for list="{{ hcols }}" as="h" hint-placeholder-count="2">
           <div style="position:relative;min-width:0">
@@ -157,15 +157,16 @@ body{background-color:#E8F0F7}
           </div>
         </sc-for>
         <div style="padding:6px 0">Member now</div>
+        <div style="padding:6px 0;text-align:right">Action</div>
       </div>
 
       <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-        <button onClick="{{ r.open }}" aria-label="{{ r.aria }}" style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.3fr);gap:14px;width:100%;align-items:center;padding:13px 20px;border:0;border-bottom:1px solid #ECEFF3;background:{{ r.rowBg }};font-family:inherit;font-size:14px;text-align:left;cursor:pointer">
+        <div class="drow" role="button" tabindex="0" onClick="{{ r.prof }}" aria-label="Open profile: {{ r.m }}" style="cursor:pointer;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,.7fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.2fr) 84px;gap:14px;width:100%;box-sizing:border-box;align-items:center;padding:13px 20px;border:0;border-bottom:1px solid #ECEFF3;background:{{ r.rowBg }};font-family:inherit;font-size:14px;text-align:left;cursor:pointer">
           <span style="min-width:0;display:block">
             <span style="display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.m }}</span>
             <span style="display:block;font-size:12px;color:#646D7A">{{ r.mrn }}</span>
           </span>
-          <span style="min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:underline;text-decoration-color:#DCE1E7;text-underline-offset:3px;font-weight:600">{{ r.t }}</span>
+          <button onClick="{{ r.openS }}" title="Open task details" style="border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:underline;text-decoration-color:#DCE1E7;text-underline-offset:3px;font-weight:600;color:#14181E">{{ r.t }}</button>
           <span style="min-width:0;display:block">
             <span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:{{ r.oFg }}">{{ r.o }}</span>
             <span title="{{ r.role }}" style="display:block;font-size:12px;color:#646D7A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.role }}</span>
@@ -174,7 +175,8 @@ body{background-color:#E8F0F7}
           <span style="min-width:0;display:block"><span style="display:block;color:{{ r.dFg }};font-weight:{{ r.dFw }}">{{ r.dShort }}</span><span style="display:block;font-size:12px;color:#B42318;margin-top:2px">{{ r.dl }}</span></span>
           <span><span style="display:inline-block;font-size:13px;font-weight:500;border-radius:999px;padding:4px 10px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.s }}</span></span>
           <span style="min-width:0;font-size:13px;color:#4F5865">{{ r.now }}</span>
-        </button>
+          <a href="Final-Member-Overview.dc.html#m={{ r.mrn }}" onClick="{{ r.stop }}" aria-label="View {{ r.m }} profile" style="text-decoration:none;justify-self:end;display:inline-flex;align-items:center;gap:6px;border:1px solid #DCE1E7;background:#FFFFFF;color:#0E4569;font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>View</a>
+        </div>
       </sc-for>
       <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
         <div style="padding:34px 20px;text-align:center;color:#646D7A;font-size:14px">{{ emptyText }}</div>
@@ -200,10 +202,10 @@ body{background-color:#E8F0F7}
   </main>
 </div>
 
-  <!-- Intervention detail -->
+  <!-- Task detail -->
   <sc-if value="{{ ivdOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ ivdClose }}" style="position:fixed;inset:0;z-index:44;background:rgba(14,24,30,.32)"></div>
-    <aside class="drawer" role="dialog" aria-label="Intervention detail" style="position:fixed;top:0;right:0;bottom:0;z-index:45;width:560px;max-width:100%;box-sizing:border-box;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#14181E;background:#FFFFFF;border-left:1px solid #DCE1E7;box-shadow:-8px 0 24px rgba(14,69,105,.14);display:flex;flex-direction:column">
+    <aside class="drawer" role="dialog" aria-label="Task detail" style="position:fixed;top:0;right:0;bottom:0;z-index:45;width:560px;max-width:100%;box-sizing:border-box;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#14181E;background:#FFFFFF;border-left:1px solid #DCE1E7;box-shadow:-8px 0 24px rgba(14,69,105,.14);display:flex;flex-direction:column">
       <div style="display:flex;align-items:flex-start;gap:12px;padding:20px 22px 16px;border-bottom:1px solid #ECEFF3">
         <div style="flex:1;min-width:0">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
@@ -350,7 +352,7 @@ body{background-color:#E8F0F7}
       </div>
       <div style="flex:none;border-top:1px solid #ECEFF3;padding:14px 22px 16px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF">
         <div style="display:flex;gap:8px">
-          <input value="{{ am.text }}" onInput="{{ am.onText }}" placeholder="Ask about members, interventions or pathways" aria-label="Ask a question" style="flex:1;min-width:0;height:40px;padding:0 12px;border:1px solid #DCE1E7;background:#FFFFFF;font-size:14px;font-family:inherit;color:#14181E;box-sizing:border-box">
+          <input value="{{ am.text }}" onInput="{{ am.onText }}" placeholder="Ask about members, tasks or pathways" aria-label="Ask a question" style="flex:1;min-width:0;height:40px;padding:0 12px;border:1px solid #DCE1E7;background:#FFFFFF;font-size:14px;font-family:inherit;color:#14181E;box-sizing:border-box">
           <button type="button" onClick="{{ am.send }}" style="border-radius:999px;flex:none;height:40px;padding:0 16px;border:1px solid #0E4569;background:linear-gradient(90deg,#0E4569 0%,#2F6AA3 100%);color:#FFFFFF;font-size:14px;font-weight:700;font-family:inherit">Ask</button>
         </div>
         <div style="font-size:12px;color:#646D7A;line-height:1.55">Ask Me reads the same records you see. It cannot assign work, and it does not give clinical advice.</div>
@@ -366,27 +368,27 @@ class Component extends DCLogic {
       ['q1', 'Which members had a hospital visit but no pathway change since?', 'Members + Timeline + pathway approvals',
         '9 members had an inpatient or ED event in the last 30 days and are still on the pathway they were on before it.',
         ['5 of them are awaiting pathway approval \u2014 no clinician has confirmed a pathway yet.',
-         '3 have an open intervention that is already past due.',
+         '3 have an open task that is already past due.',
          '1 has nothing open at all, so nobody is looking at them.'],
         'Open these 9 in Members', 'Final-Members.dc.html',
         AS_OF + ' \u00b7 counted from claims and encounters for 9 members'],
-      ['q2', 'Is one clinician holding more than they can carry?', 'Interventions + team licences',
+      ['q2', 'Is one clinician holding more than they can carry?', 'Tasks + team licences',
         'Marcus Webb holds 11 open items, 4 of them past due. That is the heaviest load on the team right now.',
         ['Priya Raman holds the same licence and has 3 open items.',
          '2 of Marcus\u2019s past-due items are safety follow-ups, which cannot wait for the next review.',
          'Reassigning keeps the due date with the item, so nothing restarts.'],
         'Open Marcus Webb\u2019s open items', 'Flow-Interventions.dc.html',
-        AS_OF + ' \u00b7 counted across all open interventions in your sites'],
-      ['q3', 'Which past-due interventions sit on members whose risk went up after we assigned them?', 'Interventions + risk scores over time',
-        '4 of the 7 past-due interventions are on members whose weighted score has risen since the day the work was assigned.',
+        AS_OF + ' \u00b7 counted across all open tasks in your sites'],
+      ['q3', 'Which past-due tasks sit on members whose risk went up after we assigned them?', 'Tasks + risk scores over time',
+        '4 of the 7 past-due tasks are on members whose weighted score has risen since the day the work was assigned.',
         ['Biggest rise: Hughes, A. \u2014 41 to 58 since Nov 12.',
          '3 of the 4 are with the same clinician, so one conversation covers them.',
          'The other 3 past-due items are on members whose score is flat or falling.'],
-        'Open these 4 in Interventions', 'Flow-Interventions.dc.html',
+        'Open these 4 in Tasks', 'Flow-Interventions.dc.html',
         AS_OF + ' \u00b7 scores compared against the date each item was assigned'],
       ['q4', 'Who is high risk but has had no contact for a month?', 'Members + contact history + pathway approvals',
         '12 members are in the High band and nobody on the team has logged contact for 30 days or more.',
-        ['7 of them have no open intervention at all.',
+        ['7 of them have no open task at all.',
          '4 are also awaiting pathway approval, so their pathway is unconfirmed as well.',
          'Longest gap is 61 days.'],
         'Open these 12 in Members', 'Final-Members.dc.html',
@@ -402,7 +404,7 @@ class Component extends DCLogic {
       ? { q: sel[1], head: sel[3], bar: '#0E4569', pts: sel[4].map((t) => ({ t })), hasLink: true, link: sel[5], href: sel[6], src: sel[7] }
       : unknown
         ? { q: st.amAsked || '', head: 'I cannot answer that from the data in IMPACT.', bar: '#D9A400',
-            pts: [{ t: 'Ask Me only reads Members and Interventions.' },
+            pts: [{ t: 'Ask Me only reads Members and Tasks.' },
                   { t: 'It does not read notes, documents or anything outside IMPACT.' },
                   { t: 'The questions below are the ones this data can answer today.' }],
             hasLink: false, link: '', href: '#', src: AS_OF }
@@ -467,8 +469,8 @@ class Component extends DCLogic {
     ];
     const BACK = ['Member said no', 'Not right for this member', 'No longer needed', 'Member went into hospital', 'Could not reach the member'];
     const WORK = ['Complete missing assessments', 'Peer outreach to re-engage', 'Schedule assessment visit', 'Safety plan review', 'Pathway decision'];
-    const NAMES = ['Johnson, O.', 'Sullivan, V.', 'Foster, J.', 'Cooper, I.', 'Watson, P.', 'Howard, N.', 'Gray, V.', 'Flores, H.', 'Morris, C.', 'Howard, J.', 'Johnson, K.', 'Butler, G.', 'Thomas, B.', 'Walker, J.', 'Alvarez, Z.', 'Morales, K.', 'Parker, G.', 'Ross, T.', 'Ross, G.', 'Coleman, D.', 'Bennett, A.', 'Price, L.', 'Dixon, R.', 'Shaw, M.'];
-    const MRNS = ['HH652252', 'HH102769', 'HH106615', 'HH285816', 'HH109008', 'HH965052', 'HH798542', 'HH661377', 'HH551321', 'HH478103', 'HH432656', 'HH239831', 'HH637874', 'HH860985', 'HH658548', 'HH180555', 'HH887053', 'HH793425', 'HH262901', 'HH995421', 'HH334410', 'HH551902', 'HH620338', 'HH771245'];
+    const NAMES = ['Long, J.', 'Kelly, G.', 'Moore, L.', 'Myers, D.', 'Long, E.', 'Cox, S.', 'Thomas, B.', 'Oyelaran-Vandenberghe, C.', 'Fisher, F.', 'Alvarez, R.', 'Morgan, U.', 'Watson, Z.', 'Ross, Z.', 'Brown, T.', 'Taylor, G.', 'Diaz, A.', 'Peterson, W.', 'Hayes, C.', 'Webb, S.', 'Gomez, T.'];  // same sample members as the member list, so View opens the right record
+    const MRNS = ['HH177762', 'HH506158', 'HH888864', 'HH191923', 'HH211860', 'HH967815', 'HH637874', 'HH402883', 'HH187225', 'HH317438', 'HH455971', 'HH289931', 'HH300205', 'HH964451', 'HH172025', 'HH180858', 'HH520495', 'HH463027', 'HH118694', 'HH705319'];
     // 16 need the supervisor (7 past due, 9 returned), 27 sit with the team, 58 are done, 12 were cancelled.
     const SHAPE = [].concat(
       [9, 7, 6, 3, 2, 1, 1].map((n, i) => ['Overdue', n, i]),
@@ -511,12 +513,12 @@ class Component extends DCLogic {
     const mk = (id, key, label, list, cur) => ({
       label, open: op === id, active: cur !== 'all',
       toggle: () => this.setState({ op: op === id ? null : id }),
-      opts: [['all', 'All interventions']].concat(list).map((o) => ({ label: o[1], on: cur === o[0],
+      opts: [['all', 'All tasks']].concat(list).map((o) => ({ label: o[1], on: cur === o[0],
         bg: cur === o[0] ? '#E8F0F7' : '#fff', fw: cur === o[0] ? 700 : 500,
         pick: () => this.setState({ [key]: o[0], op: null, pg: 1 }) }))
     });
     const hcolsAll = [
-      mk('t', 'fT', 'Intervention', WORK.map((w) => [w, w]), fT),
+      mk('t', 'fT', 'Task', WORK.map((w) => [w, w]), fT),
       mk('o', 'fO', 'Owner', [['none', 'Nobody holds it'], ['Clinician', 'Clinicians'], ['Care coordinator', 'Care coordinators'], ['Peer support', 'Peer support']], fO),
       mk('d', 'fD', 'Due', [['late', 'Past due or waiting'], ['soon', 'Due in the next 7 days'], ['later', 'Due later']], fD),
       mk('s', 'fS', 'Status', [['Overdue', 'Overdue'], ['Rejected', 'Rejected'], ['Not assigned', 'Not assigned'], ['Assigned', 'Assigned'], ['Accepted', 'Accepted']], fS)
@@ -544,7 +546,7 @@ class Component extends DCLogic {
     const PER = 12, pgN = Math.max(1, Math.ceil(sorted.length / PER)), pgCur = Math.min(st.pg || 1, pgN);
     const listed = sorted.slice((pgCur - 1) * PER, pgCur * PER);
     const pgFrom = sorted.length === 0 ? 0 : (pgCur - 1) * PER + 1, pgTo = (pgCur - 1) * PER + listed.length;
-    const pgRange = sorted.length === 0 ? 'No interventions' : 'Showing ' + pgFrom + ' to ' + pgTo + ' of ' + sorted.length;
+    const pgRange = sorted.length === 0 ? 'No tasks' : 'Showing ' + pgFrom + ' to ' + pgTo + ' of ' + sorted.length;
     const pgSet = (n) => () => this.setState({ pg: Math.min(Math.max(1, n), pgN) });
     const pgList = pgN <= 5 ? Array.from({ length: pgN }, (_, i) => i + 1) : [1, 2, 3, '\u2026', pgN];
     const pg = {
@@ -557,7 +559,7 @@ class Component extends DCLogic {
       prevFg: pgCur === 1 ? '#808A97' : '#14181E', nextFg: pgCur === pgN ? '#808A97' : '#14181E'
     };
     const expDo = (kind) => () => {
-      this.setState({ op: null, toast: 'Exporting ' + sorted.length + ' interventions to ' + kind + '. The file includes only the columns and filters you see now.' });
+      this.setState({ op: null, toast: 'Exporting ' + sorted.length + ' tasks to ' + kind + '. The file includes only the columns and filters you see now.' });
       clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 4000);
     };
     const exp = {
@@ -570,10 +572,13 @@ class Component extends DCLogic {
     const rows = listed.map((x) => Object.assign({}, x, {
       rowBg: openIdx === x.i ? '#E8F0F7' : '#FFFFFF',
       aria: 'Open ' + x.t + ' for ' + x.m,
+      stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      prof: (e) => { const el = e && e.currentTarget && e.currentTarget.querySelector ? e.currentTarget.querySelector('a[href]') : null; if (el) el.click(); },
+      openS: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ ivd: x.i, ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '', ivDD: null, op: null }); },
       open: () => this.setState({ ivd: x.i, ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '', ivDD: null, op: null })
     }));
 
-    // the same intervention drawer as the member record
+    // the same task drawer as the member record
     const ROLEL = { Clinician: 'licensed clinician', 'Care coordinator': 'care coordinator', 'Peer support': 'peer specialist' };
     const STAFF = { Clinician: [['Maya Chen', '6 open'], ['Elena Jackson', '4 open'], ['Priya Nair', '9 open'], ['Marcus Webb', '7 open']], 'Care coordinator': [['Jordan Ellis', '5 open'], ['Sam Rivera', '3 open'], ['Ava Johnson', '7 open']], 'Peer support': [['Dee Harris', '4 open'], ['Luis Ortega', '2 open']] };
     const WHYK = {
@@ -586,7 +591,7 @@ class Component extends DCLogic {
     const SFLOW = ['Assigned', 'Accepted', 'Delivered', 'Confirmed in PCE'];
     const OPEN_S = ['Not assigned', 'Assigned', 'Accepted', 'Overdue', 'Rejected'];
     const DUEOPT = [['keep', 'Keep current date'], ['today', 'Today'], ['tom', 'Tomorrow'], ['d3', 'In 3 days'], ['d7', 'In 7 days'], ['d14', 'In 14 days']];
-    const CANCELOPT = [['moved', 'Member moved to another site'], ['dup', 'Already covered by another intervention'], ['declined', 'Member declined the service'], ['noneed', 'No longer clinically needed'], ['err', 'Assigned by mistake']];
+    const CANCELOPT = [['moved', 'Member moved to another site'], ['dup', 'Already covered by another task'], ['declined', 'Member declined the service'], ['noneed', 'No longer clinically needed'], ['err', 'Assigned by mistake']];
     const setAct = (a) => () => this.setState({ ivact: a, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '' });
     const ACTS = [
       { label: 'Change owner or due date', bd: '#DCE1E7', fg: '#14181E', pick: setAct('move') },
@@ -619,7 +624,7 @@ class Component extends DCLogic {
         isMove: !isCancel, isCancel, ownLabel: 'Assign to \u00b7 ' + (ROLEL[roleK] || 'licensed clinician'),
         own, due, reason,
         hint: isCancel ? 'Anything the record should show' : 'Why it is moving, what they should know',
-        note: st.ivactNote || '', cta: isCancel ? 'Cancel intervention' : 'Save changes', cBg: isCancel ? '#B42318' : '#0E4569',
+        note: st.ivactNote || '', cta: isCancel ? 'Cancel task' : 'Save changes', cBg: isCancel ? '#B42318' : '#0E4569',
         setNote: (e) => this.setState({ ivactNote: e && e.target ? e.target.value : '' }),
         back: () => this.setState({ ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '' }),
         confirm: () => { clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 3500); this.setState({ ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '', ivd: null, toast: msg }); } };
@@ -628,7 +633,7 @@ class Component extends DCLogic {
     const mkIvd = (x) => {
       if (!x) return { facts: [], steps: [], hist: [], acts: ACTS, t: '', m: '', s: '', bg: '', fg: '', member: '', why: '', rule: '', showBar: false, showForm: false, form: mkForm({ t: '', o: '', d: '', role: 'Clinician' }), close: () => {} };
       const isOpen = OPEN_S.indexOf(x.s) >= 0;
-      const w = WHYK[x.t] || ['Assigned from the Interventions list.', 'Rule: assigned by hand.'];
+      const w = WHYK[x.t] || ['Assigned from the Tasks list.', 'Rule: assigned by hand.'];
       const owner = x.s === 'Rejected' ? (x.role.split(' \u00b7 was with ')[1] || 'the care team') : x.o;
       const assignedOn = x.s === 'Not assigned' ? 'Not assigned yet' : x.a + ', 2026';
       const si = x.s === 'Not assigned' ? 0 : x.s === 'Assigned' || x.s === 'Overdue' ? 0 : x.s === 'Accepted' ? 1 : x.s === 'Delivered' ? 3 : 1;
@@ -662,12 +667,12 @@ class Component extends DCLogic {
     const nOpen = nNeeds + nTeam;
     // four buckets that do not overlap: every open item sits in exactly one
     const FUN = [
-      ['all', 'All interventions', String(nOpen), '#0E4569', 'Open with the care team', (nOver + nRet) + ' need you now'],
+      ['all', 'All tasks', String(nOpen), '#0E4569', 'Open with the care team', (nOver + nRet) + ' need you now'],
       ['Overdue', 'Past due', String(nOver), '#B42318', 'The team missed the due date', 'Oldest is 9 days late'],
       ['Rejected', 'Rejected', String(nRet), '#D9A400', 'Came back from the team', 'Nobody holds them'],
       ['soon', 'Due in 7 days', String(nSoon), '#18723A', 'With the team, on time', 'No action needed yet']
     ];
-    const openNote = nOpen + ' interventions are open \u00b7 ' + (nOver + nRet) + ' of them need you now';
+    const openNote = nOpen + ' tasks are open \u00b7 ' + (nOver + nRet) + ' of them need you now';
     const pickFun = (k) => () => {
       if (k === 'all') return this.setState({ fS: 'all', fD: 'all', fT: 'all', fO: 'all', q: '', pg: 1, op: null });
       const onNow = k === 'soon' || k === 'later' ? fD === k : fS === k;
@@ -678,7 +683,7 @@ class Component extends DCLogic {
       const on = x[0] === 'all' ? !anyFilter : x[0] === 'soon' || x[0] === 'later' ? fD === x[0] : fS === x[0];
       return { label: x[1], n: x[2], dot: x[3], sub: x[4], sub2: x[5], on: on ? 'true' : 'false',
         bl: on ? '4px solid #0E4569' : '1px solid #DCE1E7', pad: on ? '18px 20px 18px 17px' : '18px 20px',
-        aria: x[1] + ', ' + x[2] + ' interventions' + (on ? ', selected' : ''), pick: pickFun(x[0]) };
+        aria: x[1] + ', ' + x[2] + ' tasks' + (on ? ', selected' : ''), pick: pickFun(x[0]) };
     });
     const listNote = sorted.length + (sorted.length === 1 ? ' open item' : ' open items') + (anyFilter ? ' in this view' : ' \u00b7 ' + nOver + ' past due, ' + nRet + ' returned');
     const emptyText = 'Nothing in this view.';

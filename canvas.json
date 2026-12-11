@@ -27,7 +27,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "clin",
-      "title": "Member record · same record as the supervisor, your intervention on top",
+      "title": "Member record · same record as the supervisor, your task on top",
       "w": 1440,
       "x": 1520,
       "y": 5400
@@ -127,7 +127,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "clin",
-      "title": "Clinician · Today: intervention accepted, the next step opens the work",
+      "title": "Clinician · Today: task accepted, the next step opens the work",
       "w": 1440,
       "x": 1520,
       "y": 0
@@ -157,7 +157,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "clin",
-      "title": "Clinician · Today: your work by priority and member, interventions on the right",
+      "title": "Clinician · Today: your work by priority and member, tasks on the right",
       "w": 1440,
       "x": 0,
       "y": 0
@@ -167,7 +167,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "final",
-      "title": "Assign intervention 1 · every recommended intervention ticked",
+      "title": "Assign task 1 · every recommended task ticked",
       "w": 1440,
       "x": 0,
       "y": 4550
@@ -177,7 +177,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "final",
-      "title": "Assign intervention 2 · add another and change its owner",
+      "title": "Assign task 2 · add another and change its owner",
       "w": 1440,
       "x": 1520,
       "y": 4550
@@ -187,7 +187,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "final",
-      "title": "Assign intervention 3 · assigned",
+      "title": "Assign task 3 · assigned",
       "w": 1440,
       "x": 3040,
       "y": 4550
@@ -197,7 +197,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "final",
-      "title": "Assign intervention 4 · member with an open intervention",
+      "title": "Assign task 4 · member with an open task",
       "w": 1440,
       "x": 4560,
       "y": 4550
@@ -207,7 +207,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "final",
-      "title": "Assign intervention 5 · member record lists every open intervention",
+      "title": "Assign task 5 · member record lists every open task",
       "w": 1440,
       "x": 6080,
       "y": 4550
@@ -257,7 +257,7 @@
       "h": 2050,
       "is_interactive": true,
       "page": "final",
-      "title": "Interventions (module) · work first, analytics folded away",
+      "title": "Tasks (module) · work first, analytics folded away",
       "w": 1440,
       "x": 1520,
       "y": 0
@@ -267,7 +267,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "final",
-      "title": "Member record · Interventions",
+      "title": "Member record · Tasks",
       "w": 1440,
       "x": 6080,
       "y": 2550
@@ -347,7 +347,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "final",
-      "title": "Risk management 2 · Assign intervention: recommended ticked, owner and due",
+      "title": "Risk management 2 · Assign task: recommended ticked, owner and due",
       "w": 1440,
       "x": 1520,
       "y": 8350
@@ -357,7 +357,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "final",
-      "title": "Risk management 3 · Interventions assigned",
+      "title": "Risk management 3 · Tasks assigned",
       "w": 1440,
       "x": 3040,
       "y": 8350
@@ -387,7 +387,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "final",
-      "title": "Risk management 6 · Intervention insights tab",
+      "title": "Risk management 6 · Task insights tab",
       "w": 1440,
       "x": 7600,
       "y": 8350
@@ -407,7 +407,7 @@
       "h": 1500,
       "is_interactive": true,
       "page": "final",
-      "title": "Risk management 8 · Intervention details (click a row in Intervention insights)",
+      "title": "Risk management 8 · Task details (click a row in Task insights)",
       "w": 1440,
       "x": 10640,
       "y": 8350
@@ -456,7 +456,7 @@
       "expand": "fill",
       "h": 1500,
       "is_interactive": true,
-      "title": "Assign intervention 1 · Opens with every recommended intervention ticked, each with owner and due date",
+      "title": "Assign task 1 · Opens with every recommended task ticked, each with owner and due date",
       "w": 1440,
       "x": 0,
       "y": 4872
@@ -465,7 +465,7 @@
       "expand": "fill",
       "h": 1500,
       "is_interactive": true,
-      "title": "Assign intervention 2 · Add another intervention and change its owner",
+      "title": "Assign task 2 · Add another task and change its owner",
       "w": 1440,
       "x": 1520,
       "y": 4872
@@ -474,7 +474,7 @@
       "expand": "fill",
       "h": 1500,
       "is_interactive": true,
-      "title": "Assign intervention 3 · Assigned: toast, banner in progress, all interventions on the row",
+      "title": "Assign task 3 · Assigned: toast, banner in progress, all tasks on the row",
       "w": 1440,
       "x": 3040,
       "y": 4872
@@ -483,7 +483,7 @@
       "expand": "fill",
       "h": 1500,
       "is_interactive": true,
-      "title": "Assign intervention 4 · Member with an open intervention: change its owner and add a new one",
+      "title": "Assign task 4 · Member with an open task: change its owner and add a new one",
       "w": 1440,
       "x": 4560,
       "y": 4872
@@ -492,7 +492,7 @@
       "expand": "fill",
       "h": 1500,
       "is_interactive": true,
-      "title": "Assign intervention 5 · Member record lists every open intervention",
+      "title": "Assign task 5 · Member record lists every open task",
       "w": 1440,
       "x": 6080,
       "y": 4872
@@ -510,7 +510,7 @@
       "expand": "fill",
       "h": 1500,
       "is_interactive": true,
-      "title": "Bulk assign 2 · Review panel: grouped by intervention, skipped shown",
+      "title": "Bulk assign 2 · Review panel: grouped by task, skipped shown",
       "w": 1440,
       "x": 9120,
       "y": 4872
@@ -537,7 +537,7 @@
       "expand": "fill",
       "h": 2050,
       "is_interactive": true,
-      "title": "Interventions (module) · work first, analytics folded away",
+      "title": "Tasks (module) · work first, analytics folded away",
       "w": 1440,
       "x": 1620,
       "y": -1264
@@ -546,7 +546,7 @@
       "expand": "fill",
       "h": 1500,
       "is_interactive": true,
-      "title": "Flow · Member record: Interventions",
+      "title": "Flow · Member record: Tasks",
       "w": 1440,
       "x": 6080,
       "y": 1212
