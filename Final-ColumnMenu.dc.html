@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{
 <div class="{{ thmCls }}" style="position: relative; overflow: clip; box-sizing: border-box; min-height: 1500px; font-family: 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif; color: #14181E; display: flex; flex-wrap: wrap; align-items: stretch; background-color: #E8F0F7">
   <span aria-hidden="true" class="band" style="background:{{ bandBg }}"></span>
 
-  <main style="position: relative; flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 18px max(34px, calc((100% - 1280px) / 2)) 56px; display: flex; flex-direction: column; gap: 20px">
+  <main style="position: relative; flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 18px 120px 56px; display: flex; flex-direction: column; gap: 20px">
   <!-- Top bar on the gradient: product name, module switcher, user -->
   <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px">
     <span style="flex: none; font-size: 15px; font-weight: 600; color: #FFFFFF; letter-spacing: -.01em">Lumenore IMPACT</span>
@@ -1343,8 +1343,8 @@ button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{
 
   <!-- Member screen: full page, patient card on the left -->
   <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
-    <div class="screen" role="region" aria-label="Member record" style="position:absolute;inset:0;z-index:20;background:{{ recBg }};overflow:auto;box-sizing:border-box;padding:0 32px 56px;display:flex;flex-direction:column;gap:20px">
-      <div style="position:sticky;top:0;z-index:22;margin:0 -32px 0;padding:18px 32px 16px;background:{{ recTop }};display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+    <div class="screen" role="region" aria-label="Member record" style="position:absolute;inset:0;z-index:20;background:{{ recBg }};overflow:auto;box-sizing:border-box;padding:0 120px 56px;display:flex;flex-direction:column;gap:20px">
+      <div style="position:sticky;top:0;z-index:22;margin:0 -120px 0;padding:18px 120px 16px;background:{{ recTop }};display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
         <button onClick="{{ closeDrawer }}" class="glassdark" style="color:#FFFFFF;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;display:flex;align-items:center;gap:8px;font-family:inherit;cursor:pointer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>{{ backLabel }}
         </button>
