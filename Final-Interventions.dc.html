@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Interventions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;color-scheme:light}
+button{cursor:pointer;font-family:inherit}
+a{color:#14181E}a:hover{color:#4F5865}
+.nav:hover{background:#E8F0F7}
+.pw:hover{background:#F4F7FA}
+.side{position:sticky;top:0;height:100vh;align-self:flex-start;overflow-y:auto}
+@media (max-width: 820px){.side{position:static;height:auto;align-self:stretch}}
+button:focus-visible,a:focus-visible{outline:2px solid #2F6AA3;outline-offset:2px}
+
+.band{position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(180deg,#0A3653 0%,#0E4569 9%,#1B588A 20%,#2F6AA3 31%,#5589B8 43%,#7FA7C9 55%,#A5C3DA 67%,#C4D9E9 79%,#DCE9F3 90%,rgba(232,240,247,0) 100%);pointer-events:none}
+.glassdark{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.mod[aria-current="false"]:hover{background:rgba(255,255,255,.16)!important}
+.tabw:hover{border-bottom-color:rgba(255,255,255,.5)!important;color:#FFFFFF!important}
+.lnk:hover{text-decoration:underline;text-underline-offset:3px;color:#FFFFFF!important}
+.kcard{background:rgba(255,255,255,.92)!important;border:1px solid rgba(255,255,255,.8)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:transform .12s ease,box-shadow .12s ease}
+.kcard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(14,69,105,.14)}
+.kcard[aria-pressed="true"]{outline:2px solid #0E4569;outline-offset:-2px;box-shadow:0 10px 26px rgba(14,69,105,.16)}
+.cta{transition:filter .12s ease}.cta:hover{filter:brightness(.8)}
+body{background-color:#E8F0F7}
+</style>
+</helmet>
+<div style="position: relative; overflow: clip; box-sizing: border-box; min-height: 1300px; font-family: 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif; color: #14181E; display: flex; flex-wrap: wrap; align-items: stretch; background-color: #E8F0F7">
+  <span aria-hidden="true" class="band"></span>
+  <main style="position: relative; flex: 999 1 560px; min-width: 0; box-sizing: border-box; max-width: 1348px; margin: 0 auto; padding: 18px 34px 56px; display: flex; flex-direction: column; gap: 20px">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px">
+    <span style="flex: none; font-size: 15px; font-weight: 600; color: #FFFFFF; letter-spacing: -.01em">Lumenore IMPACT</span>
+    <nav aria-label="Modules" class="glassdark" style="display: inline-flex; align-items: center; gap: 4px; margin: 0 auto; padding: 4px; border-radius: 999px">
+      <sc-for list="{{ mods }}" as="md" hint-placeholder-count="2">
+        <a href="{{ md.href }}" class="mod" aria-current="{{ md.cur }}" aria-label="{{ md.aria }}" style="border-radius: 999px; display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 18px; border: 0; background: {{ md.hbg }}; color: {{ md.hfg }}; font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; box-sizing: border-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{ md.hic }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{ md.icon }}"></path></svg>
+          <span>{{ md.label }}</span>
+          <sc-if value="{{ md.badgeOn }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="border-radius: 999px; flex: none; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; background: #B42318; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ md.badge }}</span></sc-if>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="glassdark" style="display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px">
+      <img src="data:image/jpeg;base64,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" alt="Dana Ortiz, clinical supervisor" title="Dana Ortiz · Clinical supervisor" width="40" height="40" style="flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block">
+    </div>
+  </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.34); margin-top: 10px">
+      <div role="tablist" aria-label="Clinical care management sections" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px">
+        <a href="Final-Members.dc.html" role="tab" aria-selected="false" class="tabw" style="border:0;border-bottom:2.5px solid transparent;margin-bottom:-1px;color:#FFFFFF;font-weight:500;font-size:16px;padding:8px 0 12px;text-decoration:none">Members</a>
+        <span role="tab" aria-selected="true" aria-current="page" style="border-bottom:2.5px solid #FFFFFF;margin-bottom:-1px;color:#FFFFFF;font-weight:700;font-size:16px;padding:8px 0 12px">Interventions</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 13px">
+        <span style="flex: none; font-size: 14px; font-weight: 500; color: #FFFFFF" title="IMPACT pulls from PCE, the ADT feed and claims. Nothing after this time is on screen.">Westland · Data as of Dec 1, 9:30&nbsp;AM</span>
+        <a href="Final-PathwayLibrary.dc.html" class="lnk" style="display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:4px 0;color:#FFFFFF;font-size:15px;font-weight:500;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>Pathway library</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; max-width: 820px">
+      <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Interventions</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FFFFFF">Work you assigned to the care team. The team updates their own items; you step in when something is late or comes back.</p>
+    </div>
+
+    <!-- Four buckets that do not overlap. Select one to narrow the table. -->
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+      <sc-for list="{{ strip }}" as="s" hint-placeholder-count="4">
+        <button class="kcard" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" aria-label="{{ s.aria }}" style="border-radius:22px;text-align:left;color:#14181E;padding:20px 22px;display:flex;flex-direction:column;gap:0;min-width:0;font-family:inherit">
+          <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#4F5865"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:{{ s.dot }}"></span>{{ s.label }}</span>
+          <span style="margin-top:14px;font-size:38px;line-height:1;font-weight:300;letter-spacing:-.035em">{{ s.n }}</span>
+          <span style="margin-top:11px;display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.45;color:#646D7A"><span>{{ s.sub }}</span><span>{{ s.sub2 }}</span></span>
+        </button>
+      </sc-for>
+    </div>
+
+
+    <!-- The work list comes first -->
+    <div style="border-radius: 22px; background:#FFFFFF;border:1px solid #DCE1E7">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:16px 20px;border-bottom:1px solid #ECEFF3">
+        <label style="display:flex;align-items:center;gap:10px;border:1px solid #DCE1E7;border-radius: 999px;padding:0 14px;height:40px;background:#fff;width:380px;max-width:100%">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input value="{{ q }}" onInput="{{ onSearch }}" placeholder="Search by member, intervention or person" aria-label="Search interventions" style="border:0;outline:0;background:none;font-size:14px;flex:1;min-width:0;color:#14181E;font-family:inherit">
+        </label>
+        <div style="display:flex;align-items:center;gap:4px">
+          <div style="position:relative">
+            <button onClick="{{ exp.toggle }}" aria-haspopup="true" aria-expanded="{{ exp.open }}" aria-label="Export this list" title="Export this list" style="border-radius:50%;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;background:{{ exp.bg }};color:#0E4569;font-family:inherit;padding:0;cursor:pointer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 19h16"></path></svg>
+            </button>
+            <sc-if value="{{ exp.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" aria-label="Export" style="position:absolute;top:calc(100% + 4px);right:0;z-index:12;width:300px;max-width:calc(100vw - 48px);box-sizing:border-box;background:#fff;border:1px solid #DCE1E7;border-radius:14px;box-shadow:0 6px 16px rgba(14,69,105,.10);padding:6px;display:flex;flex-direction:column;gap:2px">
+                <sc-for list="{{ exp.opts }}" as="o" hint-placeholder-count="2">
+                  <button role="menuitem" onClick="{{ o.pick }}" style="border-radius:10px;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:9px 10px;border:0;background:#fff;color:#14181E;font-size:14px;font-weight:500;text-align:left;font-family:inherit;cursor:pointer">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+                    <span style="flex:1;min-width:0">{{ o.label }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+
+      <sc-if value="{{ anyFilter }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid #ECEFF3">
+          <span style="font-size:13px;color:#646D7A">Filtered by</span>
+          <sc-for list="{{ fchips }}" as="c" hint-placeholder-count="1">
+            <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:#E8F0F7;color:#14181E;padding:5px 6px 5px 10px">{{ c.label }}<button onClick="{{ c.clear }}" aria-label="Remove filter: {{ c.label }}" style="display:flex;align-items:center;justify-content:center;width:20px;height:20px;border:0;background:none;color:#0E4569;padding:0;font-family:inherit;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></span>
+          </sc-for>
+          <button onClick="{{ clearAll }}" style="border:0;background:none;color:#14181E;font-weight:700;font-size:13px;text-decoration:underline;padding:5px 4px;font-family:inherit;cursor:pointer">Clear all</button>
+        </div>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.3fr);gap:14px;align-items:center;padding:10px 20px;background:#F1F4F7;border-bottom:1px solid #DCE1E7;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#646D7A">
+        <div style="padding:6px 0">Member</div>
+        <sc-for list="{{ hcols }}" as="h" hint-placeholder-count="2">
+          <div style="position:relative;min-width:0">
+            <button onClick="{{ h.toggle }}" aria-haspopup="true" aria-expanded="{{ h.open }}" style="display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#646D7A;text-align:left;cursor:pointer">
+              {{ h.label }}
+              <sc-if value="{{ h.active }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius: 50%;background:#0E4569"></span></sc-if>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{ h.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" style="position:absolute;top:100%;left:-8px;z-index:10;min-width:210px;background:#fff;border:1px solid #DCE1E7;border-radius:14px;box-shadow:0 6px 16px rgba(14,69,105,.10);border-radius: 22px;padding:6px;display:flex;flex-direction:column;gap:2px;text-transform:none;letter-spacing:0">
+                <sc-for list="{{ h.opts }}" as="o" hint-placeholder-count="2">
+                  <button role="menuitem" onClick="{{ o.pick }}" style="border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:{{ o.bg }};color:#14181E;font-size:14px;font-weight:{{ o.fw }};padding:9px 10px;border-radius: 999px;text-align:left;width:100%;font-family:inherit;cursor:pointer">
+                    {{ o.label }}
+                    <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <div style="padding:6px 0">Assigned</div>
+        <sc-for list="{{ hcols2 }}" as="h" hint-placeholder-count="2">
+          <div style="position:relative;min-width:0">
+            <button onClick="{{ h.toggle }}" aria-haspopup="true" aria-expanded="{{ h.open }}" style="display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#646D7A;text-align:left;cursor:pointer">
+              {{ h.label }}
+              <sc-if value="{{ h.active }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius: 50%;background:#0E4569"></span></sc-if>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{ h.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" style="position:absolute;top:100%;left:-8px;z-index:10;min-width:210px;background:#fff;border:1px solid #DCE1E7;border-radius:14px;box-shadow:0 6px 16px rgba(14,69,105,.10);border-radius: 22px;padding:6px;display:flex;flex-direction:column;gap:2px;text-transform:none;letter-spacing:0">
+                <sc-for list="{{ h.opts }}" as="o" hint-placeholder-count="2">
+                  <button role="menuitem" onClick="{{ o.pick }}" style="border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:{{ o.bg }};color:#14181E;font-size:14px;font-weight:{{ o.fw }};padding:9px 10px;border-radius: 999px;text-align:left;width:100%;font-family:inherit;cursor:pointer">
+                    {{ o.label }}
+                    <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <div style="padding:6px 0">Member now</div>
+      </div>
+
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+        <button onClick="{{ r.open }}" aria-label="{{ r.aria }}" style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.3fr);gap:14px;width:100%;align-items:center;padding:13px 20px;border:0;border-bottom:1px solid #ECEFF3;background:{{ r.rowBg }};font-family:inherit;font-size:14px;text-align:left;cursor:pointer">
+          <span style="min-width:0;display:block">
+            <span style="display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.m }}</span>
+            <span style="display:block;font-size:12px;color:#646D7A">{{ r.mrn }}</span>
+          </span>
+          <span style="min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:underline;text-decoration-color:#DCE1E7;text-underline-offset:3px;font-weight:600">{{ r.t }}</span>
+          <span style="min-width:0;display:block">
+            <span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:{{ r.oFg }}">{{ r.o }}</span>
+            <span title="{{ r.role }}" style="display:block;font-size:12px;color:#646D7A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.role }}</span>
+          </span>
+          <span style="color:#14181E">{{ r.a }}</span>
+          <span style="min-width:0;display:block"><span style="display:block;color:{{ r.dFg }};font-weight:{{ r.dFw }}">{{ r.dShort }}</span><span style="display:block;font-size:12px;color:#B42318;margin-top:2px">{{ r.dl }}</span></span>
+          <span><span style="display:inline-block;font-size:13px;font-weight:500;border-radius:999px;padding:4px 10px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.s }}</span></span>
+          <span style="min-width:0;font-size:13px;color:#4F5865">{{ r.now }}</span>
+        </button>
+      </sc-for>
+      <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:34px 20px;text-align:center;color:#646D7A;font-size:14px">{{ emptyText }}</div>
+      </sc-if>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-top:1px solid #ECEFF3">
+        <div style="font-size:13px;color:#646D7A">{{ pgRange }}</div>
+        <nav aria-label="Pages" style="display:flex;align-items:center;gap:6px">
+          <button onClick="{{ pg.prev }}" aria-disabled="{{ pg.firstPage }}" style="border-radius:999px;display:flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid #DCE1E7;background:#fff;color:{{ pg.prevFg }};font-size:13px;font-weight:600;font-family:inherit;cursor:pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Previous
+          </button>
+          <sc-for list="{{ pg.items }}" as="p" hint-placeholder-count="2">
+            <button onClick="{{ p.pick }}" aria-current="{{ p.cur }}" aria-label="{{ p.aria }}" style="border-radius:999px;min-width:32px;min-height:32px;padding:0 8px;border:1px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};font-size:13px;font-weight:{{ p.fw }};font-family:inherit;cursor:pointer">{{ p.label }}</button>
+          </sc-for>
+          <button onClick="{{ pg.next }}" aria-disabled="{{ pg.lastPage }}" style="border-radius:999px;display:flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid #DCE1E7;background:#fff;color:{{ pg.nextFg }};font-size:13px;font-weight:600;font-family:inherit;cursor:pointer">
+            Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+        </nav>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#646D7A;margin-top:-10px">{{ closedNote }}</div>
+
+  </main>
+</div>
+
+  <!-- Intervention detail -->
+  <sc-if value="{{ ivdOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ ivdClose }}" style="position:fixed;inset:0;z-index:44;background:rgba(14,24,30,.32)"></div>
+    <aside class="drawer" role="dialog" aria-label="Intervention detail" style="position:fixed;top:0;right:0;bottom:0;z-index:45;width:560px;max-width:100%;box-sizing:border-box;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#14181E;background:#FFFFFF;border-left:1px solid #DCE1E7;box-shadow:-8px 0 24px rgba(14,69,105,.14);display:flex;flex-direction:column">
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:20px 22px 16px;border-bottom:1px solid #ECEFF3">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+            <span style="font-size:18px;font-weight:700">{{ ivd.t }}</span>
+            <span style="font-size:12px;font-weight:500;border-radius: 999px;padding:4px 8px;background:{{ ivd.bg }};color:{{ ivd.fg }}">{{ ivd.s }}</span>
+          </div>
+          <div style="font-size:13px;color:#646D7A;margin-top:5px">{{ ivd.m }}  ·  {{ ivd.member }}</div>
+        </div>
+        <button onClick="{{ ivdClose }}" aria-label="Close" style="flex:none;border:1px solid #DCE1E7;background:#fff;border-radius: 999px;width:32px;height:32px;font-family:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div style="flex:1;overflow:auto;padding:18px 22px 22px;display:flex;flex-direction:column;gap:20px">
+
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ECEFF3;border:1px solid #ECEFF3">
+          <sc-for list="{{ ivd.facts }}" as="f" hint-placeholder-count="3">
+            <div style="background:#FAFBFC;padding:12px 14px">
+              <div style="font-size:12px;color:#646D7A;letter-spacing:.03em;text-transform:uppercase;font-weight:700">{{ f.k }}</div>
+              <div style="font-size:14px;font-weight:600;margin-top:4px;line-height:1.4;color:{{ f.fg }}">{{ f.v }}</div>
+              <div style="font-size:12px;color:#646D7A;margin-top:2px">{{ f.sub }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#646D7A;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px">Progress</div>
+          <div style="display:flex">
+            <sc-for list="{{ ivd.steps }}" as="s" hint-placeholder-count="4">
+              <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;padding-right:4px">
+                <span style="height:6px;background:{{ s.bar }}"></span>
+                <span style="font-size:12px;font-weight:{{ s.fw }};color:{{ s.fg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.t }}</span>
+                <span style="font-size:11px;color:#646D7A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.d }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background:#E8F0F7;padding:14px 16px">
+          <div style="font-size:12px;font-weight:700;color:#0E4569;letter-spacing:.04em;text-transform:uppercase">Why it was assigned</div>
+          <div style="font-size:14px;line-height:1.5;margin-top:6px">{{ ivd.why }}</div>
+          <div style="font-size:13px;color:#4F5865;line-height:1.5;margin-top:6px">{{ ivd.rule }}</div>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#646D7A;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px">History</div>
+          <sc-for list="{{ ivd.hist }}" as="h" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #F1F4F7">
+              <span style="width:8px;height:8px;background:{{ h.dot }};margin-top:6px"></span>
+              <div><div style="font-size:14px;line-height:1.45">{{ h.t }}</div><div style="font-size:12px;color:#646D7A;margin-top:2px">{{ h.d }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+
+      </div>
+
+      <sc-if value="{{ ivd.showBar }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding:14px 22px;border-top:1px solid #ECEFF3;background:#FAFBFC">
+          <sc-for list="{{ ivd.acts }}" as="a" hint-placeholder-count="3">
+            <button onClick="{{ a.pick }}" style="flex:1 1 auto;min-height:38px;border:1px solid {{ a.bd }};background:#fff;color:{{ a.fg }};font-weight:600;font-size:13px;border-radius: 999px;font-family:inherit;cursor:pointer">{{ a.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ ivd.showForm }}" hint-placeholder-val="{{ false }}">
+        <div style="border-top:1px solid #ECEFF3;background:#FAFBFC;padding:16px 22px 18px;display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:14px;font-weight:700">{{ ivd.form.title }}</div>
+          <sc-if value="{{ ivd.form.isMove }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#646D7A"><span>{{ ivd.form.ownLabel }}</span>
+              <div style="position: relative"><button type="button" onClick="{{ ivd.form.own.toggle }}" aria-haspopup="listbox" aria-expanded="{{ ivd.form.own.open }}" aria-label="Assign to" style="width: 100%; min-height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid {{ ivd.form.own.bd }}; border-radius: 999px; background: #FFFFFF; color: #14181E; font-family: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ ivd.form.own.label }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181E" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ ivd.form.own.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="border-radius: 14px; position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: #FFFFFF; border: 1px solid #DCE1E7; box-shadow: 0 6px 16px rgba(14,69,105,.10); padding: 4px 0; max-height: 240px; overflow: auto"><sc-for list="{{ ivd.form.own.items }}" as="it" hint-placeholder-count="3"><button type="button" role="option" aria-selected="{{ it.sel }}" onClick="{{ it.pick }}" style="border-radius:999px;width: 100%; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 0; background: {{ it.bg }}; color: #14181E; font-family: inherit; font-size: 14px; font-weight: {{ it.fw }}; text-align: left; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex: none; visibility: {{ it.tick }}"><path d="M20 6 9 17l-5-5"></path></svg>{{ it.label }}</button></sc-for></div></sc-if></div>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#646D7A"><span>Due</span>
+              <div style="position: relative"><button type="button" onClick="{{ ivd.form.due.toggle }}" aria-haspopup="listbox" aria-expanded="{{ ivd.form.due.open }}" aria-label="Due" style="width: 100%; min-height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid {{ ivd.form.due.bd }}; border-radius: 999px; background: #FFFFFF; color: #14181E; font-family: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ ivd.form.due.label }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181E" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ ivd.form.due.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="border-radius: 14px; position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: #FFFFFF; border: 1px solid #DCE1E7; box-shadow: 0 6px 16px rgba(14,69,105,.10); padding: 4px 0; max-height: 240px; overflow: auto"><sc-for list="{{ ivd.form.due.items }}" as="it" hint-placeholder-count="3"><button type="button" role="option" aria-selected="{{ it.sel }}" onClick="{{ it.pick }}" style="border-radius:999px;width: 100%; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 0; background: {{ it.bg }}; color: #14181E; font-family: inherit; font-size: 14px; font-weight: {{ it.fw }}; text-align: left; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex: none; visibility: {{ it.tick }}"><path d="M20 6 9 17l-5-5"></path></svg>{{ it.label }}</button></sc-for></div></sc-if></div>
+              </label>
+            </div>
+          </sc-if>
+          <sc-if value="{{ ivd.form.isCancel }}" hint-placeholder-val="{{ false }}">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#646D7A"><span>Reason</span>
+            <div style="position: relative"><button type="button" onClick="{{ ivd.form.reason.toggle }}" aria-haspopup="listbox" aria-expanded="{{ ivd.form.reason.open }}" aria-label="Reason" style="width: 100%; min-height: 38px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid {{ ivd.form.reason.bd }}; border-radius: 999px; background: #FFFFFF; color: #14181E; font-family: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ ivd.form.reason.label }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181E" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ ivd.form.reason.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="border-radius: 14px; position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: #FFFFFF; border: 1px solid #DCE1E7; box-shadow: 0 6px 16px rgba(14,69,105,.10); padding: 4px 0; max-height: 240px; overflow: auto"><sc-for list="{{ ivd.form.reason.items }}" as="it" hint-placeholder-count="3"><button type="button" role="option" aria-selected="{{ it.sel }}" onClick="{{ it.pick }}" style="border-radius:999px;width: 100%; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 0; background: {{ it.bg }}; color: #14181E; font-family: inherit; font-size: 14px; font-weight: {{ it.fw }}; text-align: left; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E4569" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex: none; visibility: {{ it.tick }}"><path d="M20 6 9 17l-5-5"></path></svg>{{ it.label }}</button></sc-for></div></sc-if></div>
+            </label>
+          </sc-if>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#646D7A"><span>Note for the assignee, optional</span>
+            <textarea onInput="{{ ivd.form.setNote }}" rows="2" placeholder="{{ ivd.form.hint }}" style="width:100%;box-sizing:border-box;border:1px solid #808A97;border-radius: 14px;padding:9px 12px;font-size:14px;font-family:inherit;font-weight:400;color:#14181E;resize:vertical" value="{{ ivd.form.note }}"></textarea>
+          </label>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button onClick="{{ ivd.form.back }}" style="min-height:38px;border:1px solid #DCE1E7;background:#fff;color:#14181E;font-weight:600;font-size:13px;padding:0 16px;border-radius: 999px;font-family:inherit;cursor:pointer">Back</button>
+            <button class="cta" onClick="{{ ivd.form.confirm }}" style="min-height:38px;border:0;background:{{ ivd.form.cBg }};color:#fff;font-weight:700;font-size:13px;padding:0 18px;border-radius: 999px;font-family:inherit;cursor:pointer">{{ ivd.form.cta }}</button>
+          </div>
+        </div>
+      </sc-if>
+    </aside>
+  </sc-if>
+
+  <!-- Ask Me — cross-module questions only -->
+  <button type="button" onClick="{{ am.open }}" aria-label="Ask Me, answers questions that span modules" title="Ask Me" style="position:fixed;right:28px;bottom:28px;z-index:38;width:60px;height:60px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;padding:0;background:linear-gradient(125deg,#29C5E8 0%,#3B46DC 48%,#C85AE8 100%);color:#FFFFFF;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 10px 26px rgba(59,70,220,.34),0 2px 8px rgba(200,90,232,.26)">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.2 13.7 8c.2.5.6.9 1.1 1.1l4.8 1.7-4.8 1.7c-.5.2-.9.6-1.1 1.1L12 18.4l-1.7-4.8c-.2-.5-.6-.9-1.1-1.1L4.4 10.8l4.8-1.7c.5-.2.9-.6 1.1-1.1zM18.6 16.4l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"></path></svg>
+    <span style="font-size:9px;font-weight:700;letter-spacing:.04em;line-height:1">ASK</span>
+  </button>
+  <sc-if value="{{ am.on }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ am.close }}" style="position:fixed;inset:0;z-index:46;background:rgba(14,24,30,.32)"></div>
+    <aside role="dialog" aria-label="Ask Me" style="position:fixed;top:0;right:0;bottom:0;z-index:47;width:520px;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#14181E;background:#FFFFFF;border-left:1px solid #DCE1E7">
+      <div style="flex:none;display:flex;align-items:flex-start;gap:12px;padding:20px 22px 16px;border-bottom:1px solid #ECEFF3">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:18px;font-weight:800;line-height:1.3">Ask Me</div>
+          <div style="font-size:13px;color:#646D7A;margin-top:4px">Answers that need more than one module. Everything else is already on the screen.</div>
+        </div>
+        <button type="button" onClick="{{ am.close }}" aria-label="Close Ask Me" style="border-radius:50%;flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #DCE1E7;background:#FFFFFF;color:#4F5865">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div style="flex:1 1 auto;overflow-y:auto;padding:18px 22px 22px">
+        <sc-if value="{{ am.hasAnswer }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div>
+              <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#646D7A">You asked</div>
+              <div style="font-size:15px;font-weight:700;line-height:1.45;margin-top:6px">{{ am.a.q }}</div>
+            </div>
+            <div style="border-left:4px solid {{ am.a.bar }};background:#F1F4F7;padding:14px 16px;font-size:15px;line-height:1.5">{{ am.a.head }}</div>
+            <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.55;color:#4F5865">
+              <sc-for list="{{ am.a.pts }}" as="p" hint-placeholder-count="3"><li>{{ p.t }}</li></sc-for>
+            </ul>
+            <sc-if value="{{ am.a.hasLink }}" hint-placeholder-val="{{ true }}">
+              <a href="{{ am.a.href }}" style="display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #0E4569;background:#FFFFFF;color:#0E4569;font-size:14px;font-weight:700;text-decoration:none;align-self:flex-start;box-sizing:border-box">
+                {{ am.a.link }}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+              </a>
+            </sc-if>
+            <div style="font-size:12px;color:#646D7A;line-height:1.55;border-top:1px solid #ECEFF3;padding-top:12px">{{ am.a.src }}</div>
+            <button type="button" onClick="{{ am.back }}" style="border-radius:999px;align-self:flex-start;min-height:38px;padding:0 14px;border:1px solid #DCE1E7;background:#FFFFFF;color:#14181E;font-size:14px;font-weight:600;font-family:inherit">Ask something else</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ am.hasList }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="font-size:14px;line-height:1.55;color:#4F5865">The cards and columns already answer “how many” and “with whom”. Ask Me is for questions that pull two or three modules together.</div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#646D7A;margin-top:4px">Questions the screens cannot answer</div>
+            <sc-for list="{{ am.qs }}" as="qq" hint-placeholder-count="4">
+              <button type="button" onClick="{{ qq.pick }}" style="border-radius:999px;display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid #DCE1E7;background:#FFFFFF;font-family:inherit;color:#14181E;box-sizing:border-box">
+                <span style="display:block;font-size:14px;font-weight:600;line-height:1.45">{{ qq.t }}</span>
+                <span style="display:block;font-size:12px;color:#646D7A;margin-top:5px">{{ qq.sub }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <div style="flex:none;border-top:1px solid #ECEFF3;padding:14px 22px 16px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF">
+        <div style="display:flex;gap:8px">
+          <input value="{{ am.text }}" onInput="{{ am.onText }}" placeholder="Ask about members, interventions or pathways" aria-label="Ask a question" style="flex:1;min-width:0;height:40px;padding:0 12px;border:1px solid #DCE1E7;background:#FFFFFF;font-size:14px;font-family:inherit;color:#14181E;box-sizing:border-box">
+          <button type="button" onClick="{{ am.send }}" style="border-radius:999px;flex:none;height:40px;padding:0 16px;border:1px solid #0E4569;background:linear-gradient(90deg,#0E4569 0%,#2F6AA3 100%);color:#FFFFFF;font-size:14px;font-weight:700;font-family:inherit">Ask</button>
+        </div>
+        <div style="font-size:12px;color:#646D7A;line-height:1.55">Ask Me reads the same records you see. It cannot assign work, and it does not give clinical advice.</div>
+      </div>
+    </aside>
+  </sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  askMe(st) {
+    const AS_OF = 'Data as of Dec 1, 2026, 6:00 AM';
+    const QS = [
+      ['q1', 'Which members had a hospital visit but no pathway change since?', 'Members + Timeline + pathway approvals',
+        '9 members had an inpatient or ED event in the last 30 days and are still on the pathway they were on before it.',
+        ['5 of them are awaiting pathway approval \u2014 no clinician has confirmed a pathway yet.',
+         '3 have an open intervention that is already past due.',
+         '1 has nothing open at all, so nobody is looking at them.'],
+        'Open these 9 in Members', 'Final-Members.dc.html',
+        AS_OF + ' \u00b7 counted from claims and encounters for 9 members'],
+      ['q2', 'Is one clinician holding more than they can carry?', 'Interventions + team licences',
+        'Marcus Webb holds 11 open items, 4 of them past due. That is the heaviest load on the team right now.',
+        ['Priya Raman holds the same licence and has 3 open items.',
+         '2 of Marcus\u2019s past-due items are safety follow-ups, which cannot wait for the next review.',
+         'Reassigning keeps the due date with the item, so nothing restarts.'],
+        'Open Marcus Webb\u2019s open items', 'Flow-Interventions.dc.html',
+        AS_OF + ' \u00b7 counted across all open interventions in your sites'],
+      ['q3', 'Which past-due interventions sit on members whose risk went up after we assigned them?', 'Interventions + risk scores over time',
+        '4 of the 7 past-due interventions are on members whose weighted score has risen since the day the work was assigned.',
+        ['Biggest rise: Hughes, A. \u2014 41 to 58 since Nov 12.',
+         '3 of the 4 are with the same clinician, so one conversation covers them.',
+         'The other 3 past-due items are on members whose score is flat or falling.'],
+        'Open these 4 in Interventions', 'Flow-Interventions.dc.html',
+        AS_OF + ' \u00b7 scores compared against the date each item was assigned'],
+      ['q4', 'Who is high risk but has had no contact for a month?', 'Members + contact history + pathway approvals',
+        '12 members are in the High band and nobody on the team has logged contact for 30 days or more.',
+        ['7 of them have no open intervention at all.',
+         '4 are also awaiting pathway approval, so their pathway is unconfirmed as well.',
+         'Longest gap is 61 days.'],
+        'Open these 12 in Members', 'Final-Members.dc.html',
+        AS_OF + ' \u00b7 contact taken from logged calls, visits and messages']
+    ];
+    const KEYS = { q1: ['hospital', 'inpatient', 'ed ', 'admit', 'pathway change'], q2: ['load', 'carry', 'workload', 'marcus', 'too much', 'capacity'],
+      q3: ['risk went', 'score went', 'risk up', 'score up', 'worse', 'rising'], q4: ['contact', 'reach', 'touch', 'no call', 'month'] };
+    const pick = st.amQ || null;
+    let sel = null;
+    for (let i = 0; i < QS.length; i++) { if (QS[i][0] === pick) sel = QS[i]; }
+    const unknown = pick === 'none';
+    const a = sel
+      ? { q: sel[1], head: sel[3], bar: '#0E4569', pts: sel[4].map((t) => ({ t })), hasLink: true, link: sel[5], href: sel[6], src: sel[7] }
+      : unknown
+        ? { q: st.amAsked || '', head: 'I cannot answer that from the data in IMPACT.', bar: '#D9A400',
+            pts: [{ t: 'Ask Me only reads Members and Interventions.' },
+                  { t: 'It does not read notes, documents or anything outside IMPACT.' },
+                  { t: 'The questions below are the ones this data can answer today.' }],
+            hasLink: false, link: '', href: '#', src: AS_OF }
+        : null;
+    const match = (txt) => {
+      const s = (txt || '').toLowerCase().trim();
+      if (!s) return null;
+      const ks = Object.keys(KEYS);
+      for (let i = 0; i < ks.length; i++) {
+        const list = KEYS[ks[i]];
+        for (let j = 0; j < list.length; j++) { if (s.indexOf(list[j]) !== -1) return ks[i]; }
+      }
+      return 'none';
+    };
+    return { am: {
+      on: !!st.amOn,
+      open: () => this.setState({ amOn: true, amQ: null, amText: '', amAsked: '' }),
+      close: () => this.setState({ amOn: false, amQ: null, amText: '', amAsked: '' }),
+      back: () => this.setState({ amQ: null, amText: '', amAsked: '' }),
+      hasAnswer: !!a, hasList: !a, a: a || { q: '', head: '', bar: '#0E4569', pts: [], hasLink: false, link: '', href: '#', src: '' },
+      qs: QS.map((x) => ({ t: x[1], sub: x[2], pick: () => this.setState({ amQ: x[0], amAsked: x[1] }) })),
+      text: st.amText || '',
+      onText: (e) => this.setState({ amText: e && e.target ? e.target.value : '' }),
+      send: () => { const t = st.amText || ''; if (!t.trim()) return; this.setState({ amQ: match(t), amAsked: t }); }
+    } };
+  }
+
+  renderVals() {
+    const st = this.state || {};
+    const sideOpen = !st.sideMin;
+    const side = {
+      open: sideOpen, flex: sideOpen ? '1 1 232px' : '0 0 72px', pad: sideOpen ? '24px 16px 20px' : '24px 12px 20px', dir: sideOpen ? 'row' : 'column', jc: sideOpen ? 'flex-start' : 'center',
+      chev: sideOpen ? 'm16 15-3-3 3-3' : 'm14 9 3 3-3 3', toggleLabel: sideOpen ? 'Collapse sidebar' : 'Expand sidebar',
+      toggle: () => this.setState({ sideMin: sideOpen })
+    };
+    const ICON = {
+      ccm: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27',
+      risk: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z M12 8v4 M12 16h.01'
+    };
+    const mods = [['ccm', 'Clinical care management', 'Final-Members.dc.html'], ['risk', 'Risk management', 'Final-RiskModule.dc.html']].map((x) => {
+      const on = x[0] === 'ccm', badge = x[0] === 'risk';
+      return { label: x[1], href: x[2], aria: x[1] + (badge ? ', 1 urgent safety case' : ''), cur: on ? 'page' : 'false', bg: on ? '#E8F0F7' : 'transparent', fw: on ? 700 : 500, icon: ICON[x[0]], ic: on ? '#0E4569' : '#646D7A', badge: '1', bd: 'transparent', hbg: on ? '#FFFFFF' : 'transparent', hfg: on ? '#0E4569' : '#FFFFFF', hic: on ? '#0E4569' : '#FFFFFF', badgeOn: badge, };
+    });
+    // One vocabulary, the same one the member record uses.
+    const ST = {
+      'Overdue':      ['#FDECEC', '#B42318'],
+      'Rejected':     ['#FFF4DB', '#8A5A00'],
+      'Not assigned': ['#FDECEC', '#B42318'],
+      'Assigned':     ['#FFF4DB', '#8A5A00'],
+      'Accepted':  ['#E6F6EC', '#18723A'],
+      'Delivered':    ['#E6F6EC', '#18723A'],
+      'Cancelled':    ['#F1F4F7', '#4F5865']
+    };
+    const NEEDS = ['Overdue', 'Rejected', 'Not assigned'];
+    const WITH_TEAM = ['Assigned', 'Accepted'];
+    const PEOPLE = [
+      ['Hector Morgan', 'Clinician'], ['Mona Robinson', 'Clinician'], ['Wes Taylor', 'Care coordinator'],
+      ['Zack Cooper', 'Peer support'], ['Gina White', 'Clinician'], ['Nate Baker', 'Peer support'],
+      ['Frank Cooper', 'Clinician'], ['Nate Turner', 'Clinician'], ['Quinn Barnes', 'Peer support'],
+      ['Zack Reed', 'Peer support'], ['Zack Allen', 'Clinician'], ['Elena Mitchell', 'Care coordinator'],
+      ['Hector Cooper', 'Clinician'], ['Maya Chen', 'Clinician'], ['Rosa Reynolds', 'Care coordinator']
+    ];
+    const BACK = ['Member said no', 'Not right for this member', 'No longer needed', 'Member went into hospital', 'Could not reach the member'];
+    const WORK = ['Complete missing assessments', 'Peer outreach to re-engage', 'Schedule assessment visit', 'Safety plan review', 'Pathway decision'];
+    const NAMES = ['Johnson, O.', 'Sullivan, V.', 'Foster, J.', 'Cooper, I.', 'Watson, P.', 'Howard, N.', 'Gray, V.', 'Flores, H.', 'Morris, C.', 'Howard, J.', 'Johnson, K.', 'Butler, G.', 'Thomas, B.', 'Walker, J.', 'Alvarez, Z.', 'Morales, K.', 'Parker, G.', 'Ross, T.', 'Ross, G.', 'Coleman, D.', 'Bennett, A.', 'Price, L.', 'Dixon, R.', 'Shaw, M.'];
+    const MRNS = ['HH652252', 'HH102769', 'HH106615', 'HH285816', 'HH109008', 'HH965052', 'HH798542', 'HH661377', 'HH551321', 'HH478103', 'HH432656', 'HH239831', 'HH637874', 'HH860985', 'HH658548', 'HH180555', 'HH887053', 'HH793425', 'HH262901', 'HH995421', 'HH334410', 'HH551902', 'HH620338', 'HH771245'];
+    // 16 need the supervisor (7 past due, 9 returned), 27 sit with the team, 58 are done, 12 were cancelled.
+    const SHAPE = [].concat(
+      [9, 7, 6, 3, 2, 1, 1].map((n, i) => ['Overdue', n, i]),
+      [0, 0, 0, 0, 0, 0, 0, 0, 0].map((n, i) => ['Rejected', 0, i + 7]),
+      [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 14, 15].map((n, i) => [i % 3 === 0 ? 'Accepted' : 'Assigned', -n, i + 16])
+    );
+    // caseloads are uneven in real life: a few people carry most of the open work
+    const WEIGHT = [6, 5, 5, 4, 4, 3, 3, 3, 2, 2, 2, 2, 1, 1];
+    const OSEQ = [];
+    WEIGHT.forEach((w, pi) => { for (let j = 0; j < w; j++) OSEQ.push(pi); });
+    const DUE = (k) => k > 0 ? k + (k === 1 ? ' day late' : ' days late') : k === 0 ? 'Due today' : 'Due ' + ['Dec 4', 'Dec 5', 'Dec 8', 'Dec 9', 'Dec 10', 'Dec 11', 'Dec 12', 'Dec 15'][Math.min(7, Math.floor(-k / 2))];
+    const ALL = SHAPE.map((x, i) => {
+      const s = x[0], k = x[1];
+      const p = PEOPLE[OSEQ[(i * 17) % OSEQ.length]];
+      return {
+        i, s, m: NAMES[i % NAMES.length], mrn: MRNS[i % MRNS.length], t: WORK[(i * 3 + 1) % WORK.length],
+        o: s === 'Rejected' ? 'Nobody holds it' : p[0], role: s === 'Rejected' ? BACK[i % BACK.length] + ' \u00b7 was with ' + p[0] : p[1],
+        oFg: s === 'Rejected' ? '#8A5A00' : '#14181E',
+        d: s === 'Rejected' ? ['3 days waiting', '4 days waiting', '5 days waiting', '6 days waiting'][i % 4] : DUE(k),
+        dFg: k > 0 || s === 'Rejected' ? '#B42318' : '#4F5865', dFw: k > 0 || s === 'Rejected' ? 700 : 500,
+        dDate: s === 'Overdue' ? ['Nov 24, 2026', 'Nov 26, 2026', 'Nov 27, 2026', 'Nov 29, 2026', 'Nov 30, 2026'][i % 5] : s === 'Rejected' ? ['Nov 27, 2026', 'Nov 28, 2026', 'Nov 29, 2026', 'Nov 30, 2026'][i % 4] : ['Dec 4, 2026', 'Dec 5, 2026', 'Dec 8, 2026', 'Dec 9, 2026', 'Dec 11, 2026'][i % 5],
+        dShort: '', dl: '',
+        a: s === 'Not assigned' ? '—' : ['Nov 22', 'Nov 24', 'Nov 25', 'Nov 26', 'Nov 27', 'Nov 28'][i % 6],
+        now: ({ 'Complete missing assessments': (5 + (i % 5)) + ' of 11 assessments in PCE', 'Peer outreach to re-engage': 'No visit in ' + (10 + (i % 9)) + ' days', 'Schedule assessment visit': 'No assessments yet', 'Safety plan review': 'C-SSRS Moderate · no safety plan', 'Pathway decision': '11 of 11 · waiting for approval' })[WORK[(i * 3 + 1) % WORK.length]],
+        bg: ST[s][0], fg: ST[s][1], late: s === 'Overdue' || s === 'Rejected'
+      };
+    });
+    const md = (n) => (n > 0 ? 'Dec ' + n : 'Nov ' + (30 + n));
+    ALL.forEach((x) => { if (x.s === 'Overdue') { const k = parseInt(x.d, 10) || 0; x.dDate = md(1 - k) + ', 2026'; x.a = md(1 - k - 4); } });
+    ALL.forEach((x) => { x.dShort = x.dDate.replace(', 2026', ''); x.dl = x.late ? x.d : ''; });
+    const nNeeds = ALL.filter((x) => NEEDS.indexOf(x.s) >= 0).length;
+    const nTeam = ALL.filter((x) => WITH_TEAM.indexOf(x.s) >= 0).length;
+    const nDone = 58, nCancel = 12, nAll = nNeeds + nTeam + nDone + nCancel;
+    const nOver = ALL.filter((x) => x.s === 'Overdue').length;
+    const nRet = ALL.filter((x) => x.s === 'Rejected').length;
+
+    // column level menus, the same control the members table uses
+    const op = st.op || null;
+    const fT = st.fT || 'all', fO = st.fO || 'all', fD = st.fD || 'all', fS = st.fS || 'all';
+    const mk = (id, key, label, list, cur) => ({
+      label, open: op === id, active: cur !== 'all',
+      toggle: () => this.setState({ op: op === id ? null : id }),
+      opts: [['all', 'All interventions']].concat(list).map((o) => ({ label: o[1], on: cur === o[0],
+        bg: cur === o[0] ? '#E8F0F7' : '#fff', fw: cur === o[0] ? 700 : 500,
+        pick: () => this.setState({ [key]: o[0], op: null, pg: 1 }) }))
+    });
+    const hcolsAll = [
+      mk('t', 'fT', 'Intervention', WORK.map((w) => [w, w]), fT),
+      mk('o', 'fO', 'Owner', [['none', 'Nobody holds it'], ['Clinician', 'Clinicians'], ['Care coordinator', 'Care coordinators'], ['Peer support', 'Peer support']], fO),
+      mk('d', 'fD', 'Due', [['late', 'Past due or waiting'], ['soon', 'Due in the next 7 days'], ['later', 'Due later']], fD),
+      mk('s', 'fS', 'Status', [['Overdue', 'Overdue'], ['Rejected', 'Rejected'], ['Not assigned', 'Not assigned'], ['Assigned', 'Assigned'], ['Accepted', 'Accepted']], fS)
+    ];
+    const hcols = hcolsAll.slice(0, 2), hcols2 = hcolsAll.slice(2);
+    const LBL = { none: 'Nobody holds it', Clinician: 'Clinicians', 'Care coordinator': 'Care coordinators', 'Peer support': 'Peer support', late: 'Past due or waiting', soon: 'Due in the next 7 days', later: 'Due later' };
+    const fchips = [['fT', fT], ['fO', fO], ['fD', fD], ['fS', fS]].filter((x) => x[1] !== 'all')
+      .map((x) => ({ label: LBL[x[1]] || x[1], clear: () => this.setState({ [x[0]]: 'all', pg: 1 }) }));
+    if (st.q) fchips.push({ label: 'Search: ' + st.q, clear: () => this.setState({ q: '', pg: 1 }) });
+    const anyFilter = fchips.length > 0;
+    const clearAll = () => this.setState({ fT: 'all', fO: 'all', fD: 'all', fS: 'all', q: '', pg: 1 });
+
+
+    const dueBand = (x) => (x.late ? 'late' : ['Dec 4, 2026', 'Dec 5, 2026'].indexOf(x.dDate) >= 0 ? 'soon' : 'later');
+    const ownBand = (x) => (x.s === 'Rejected' || x.s === 'Not assigned' ? 'none' : x.role);
+    const q = (st.q || '').toLowerCase();
+    const hit = (x) => !q || (x.m + ' ' + x.mrn + ' ' + x.t + ' ' + x.o + ' ' + x.role).toLowerCase().indexOf(q) >= 0;
+    const base = ALL.filter((x) => (fT === 'all' || x.t === fT) && (fO === 'all' || ownBand(x) === fO)
+      && (fD === 'all' || dueBand(x) === fD) && (fS === 'all' || x.s === fS) && hit(x));
+    const SORD = { 'Overdue': 0, 'Rejected': 1, 'Not assigned': 2, 'Accepted': 3, 'Assigned': 4 };
+    const sort = st.sort || 's', dir = st.dir === 'desc' ? -1 : 1;
+    const keyOf = (x) => sort === 's' ? SORD[x.s] : sort === 'm' ? x.m.toLowerCase() : sort === 't' ? x.t.toLowerCase() : sort === 'o' ? x.o.toLowerCase() : (x.late ? 0 : 1) + ' ' + x.i;
+    const sorted = base.slice().sort((a, b) => { const ka = keyOf(a), kb = keyOf(b); return ka < kb ? -1 * dir : ka > kb ? 1 * dir : 0; });
+    // pagination, the same shape as the members list
+    const PER = 12, pgN = Math.max(1, Math.ceil(sorted.length / PER)), pgCur = Math.min(st.pg || 1, pgN);
+    const listed = sorted.slice((pgCur - 1) * PER, pgCur * PER);
+    const pgFrom = sorted.length === 0 ? 0 : (pgCur - 1) * PER + 1, pgTo = (pgCur - 1) * PER + listed.length;
+    const pgRange = sorted.length === 0 ? 'No interventions' : 'Showing ' + pgFrom + ' to ' + pgTo + ' of ' + sorted.length;
+    const pgSet = (n) => () => this.setState({ pg: Math.min(Math.max(1, n), pgN) });
+    const pgList = pgN <= 5 ? Array.from({ length: pgN }, (_, i) => i + 1) : [1, 2, 3, '\u2026', pgN];
+    const pg = {
+      items: pgList.map((v) => { const on = v === pgCur, dots = v === '\u2026';
+        return { label: v, aria: dots ? 'More pages' : 'Page ' + v, cur: on ? 'page' : 'false',
+          bg: on ? '#0E4569' : '#fff', fg: on ? '#fff' : dots ? '#646D7A' : '#14181E',
+          bd: on ? '#0E4569' : dots ? 'transparent' : '#DCE1E7', fw: on ? 700 : 500, pick: dots ? () => {} : pgSet(v) }; }),
+      prev: pgSet(pgCur - 1), next: pgSet(pgCur + 1),
+      firstPage: pgCur === 1 ? 'true' : 'false', lastPage: pgCur === pgN ? 'true' : 'false',
+      prevFg: pgCur === 1 ? '#808A97' : '#14181E', nextFg: pgCur === pgN ? '#808A97' : '#14181E'
+    };
+    const expDo = (kind) => () => {
+      this.setState({ op: null, toast: 'Exporting ' + sorted.length + ' interventions to ' + kind + '. The file includes only the columns and filters you see now.' });
+      clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 4000);
+    };
+    const exp = {
+      open: op === 'exp', bg: op === 'exp' ? '#E8F0F7' : 'transparent',
+      toggle: () => this.setState({ op: op === 'exp' ? null : 'exp' }),
+      opts: [{ label: 'CSV (.csv)', pick: expDo('CSV') }, { label: 'Excel (.xlsx)', pick: expDo('Excel') }]
+    };
+
+    const openIdx = st.ivd;
+    const rows = listed.map((x) => Object.assign({}, x, {
+      rowBg: openIdx === x.i ? '#E8F0F7' : '#FFFFFF',
+      aria: 'Open ' + x.t + ' for ' + x.m,
+      open: () => this.setState({ ivd: x.i, ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '', ivDD: null, op: null })
+    }));
+
+    // the same intervention drawer as the member record
+    const ROLEL = { Clinician: 'licensed clinician', 'Care coordinator': 'care coordinator', 'Peer support': 'peer specialist' };
+    const STAFF = { Clinician: [['Maya Chen', '6 open'], ['Elena Jackson', '4 open'], ['Priya Nair', '9 open'], ['Marcus Webb', '7 open']], 'Care coordinator': [['Jordan Ellis', '5 open'], ['Sam Rivera', '3 open'], ['Ava Johnson', '7 open']], 'Peer support': [['Dee Harris', '4 open'], ['Luis Ortega', '2 open']] };
+    const WHYK = {
+      'Safety plan review': ['The C-SSRS screen came back High and no safety plan is on file.', 'Rule: C-SSRS screener triage 1.2 \u00b7 due in 24 hours \u00b7 escalates back to you if it is not done in time.'],
+      'Pathway decision': ['All assessments are done, so IMPACT has a recommendation waiting for approval.', 'Rule: pathway decision \u00b7 due in 1 day \u00b7 escalates back to you after 3 days.'],
+      'Complete missing assessments': ['The assessment set is not finished, so no pathway can be recommended.', 'Rule: assessments incomplete \u00b7 due in 2 days.'],
+      'Schedule assessment visit': ['No assessments were started, so a visit has to be booked first.', 'Rule: no assessments on record \u00b7 due in 2 days.'],
+      'Peer outreach to re-engage': ['Planned visits were missed and there has been no contact.', 'Rule: missing planned visits \u00b7 due in 3 days.']
+    };
+    const SFLOW = ['Assigned', 'Accepted', 'Delivered', 'Confirmed in PCE'];
+    const OPEN_S = ['Not assigned', 'Assigned', 'Accepted', 'Overdue', 'Rejected'];
+    const DUEOPT = [['keep', 'Keep current date'], ['today', 'Today'], ['tom', 'Tomorrow'], ['d3', 'In 3 days'], ['d7', 'In 7 days'], ['d14', 'In 14 days']];
+    const CANCELOPT = [['moved', 'Member moved to another site'], ['dup', 'Already covered by another intervention'], ['declined', 'Member declined the service'], ['noneed', 'No longer clinically needed'], ['err', 'Assigned by mistake']];
+    const setAct = (a) => () => this.setState({ ivact: a, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '' });
+    const ACTS = [
+      { label: 'Change owner or due date', bd: '#DCE1E7', fg: '#14181E', pick: setAct('move') },
+      { label: 'Cancel with reason', bd: '#F5C2BD', fg: '#B42318', pick: setAct('cancel') }
+    ];
+    const ddOf = (id, value, options, onPick) => {
+      const cur = options.find((o) => o.v === value) || options[0];
+      const dopen = st.ivDD === id;
+      return { open: dopen, label: cur ? cur.label : '', bd: dopen ? '#0E4569' : '#808A97',
+        toggle: () => this.setState({ ivDD: dopen ? null : id }),
+        items: options.map((o) => ({ label: o.label, sel: o.v === value, tick: o.v === value ? 'visible' : 'hidden', bg: o.v === value ? '#E8F0F7' : '#FFFFFF', fw: o.v === value ? 600 : 400, pick: () => { this.setState({ ivDD: null }); onPick(o.v); } })) };
+    };
+    const mkForm = (x) => {
+      const a = st.ivact;
+      const blank = { open: false, label: '', bd: '#808A97', items: [], toggle: () => {} };
+      if (!a) return { title: '', hint: '', note: '', cta: '', cBg: '#0E4569', isMove: false, isCancel: false, ownLabel: '', own: blank, due: blank, reason: blank, back: () => {}, confirm: () => {}, setNote: () => {} };
+      const isCancel = a === 'cancel', roleK = x.s === 'Rejected' || x.s === 'Not assigned' ? 'Clinician' : x.role;
+      const list = (STAFF[roleK] || STAFF.Clinician).map((p) => ({ v: p[0], label: p[0] + (p[0] === x.o ? '  \u00b7  current' : '  \u00b7  ' + p[1]) }));
+      const own = ddOf('ivOwn', st.ivOwn || list[0].v, list, (v) => this.setState({ ivOwn: v }));
+      const due = ddOf('ivDue', st.ivDue || 'keep', DUEOPT.map((d) => ({ v: d[0], label: d[0] === 'keep' ? 'Keep ' + x.dDate : d[1] })), (v) => this.setState({ ivDue: v }));
+      const reason = ddOf('ivRsn', st.ivRsn || '', [{ v: '', label: 'Choose a reason' }].concat(CANCELOPT.map((d) => ({ v: d[0], label: d[1] }))), (v) => this.setState({ ivRsn: v }));
+      const ownNow = st.ivOwn || list[0].v, dueNow = st.ivDue || 'keep';
+      const dueTxt = dueNow === 'keep' ? x.dDate : (DUEOPT.find((d) => d[0] === dueNow) || [, ''])[1].toLowerCase();
+      const msg = isCancel ? x.t + ' cancelled.'
+        : ownNow !== x.o && dueNow !== 'keep' ? x.t + ' moved to ' + ownNow + ', due ' + dueTxt + '.'
+        : ownNow !== x.o ? x.t + ' moved to ' + ownNow + '.'
+        : dueNow !== 'keep' ? x.t + ' is now due ' + dueTxt + '.' : 'Nothing changed.';
+      return {
+        title: isCancel ? 'Cancel \u201c' + x.t + '\u201d' : 'Update \u201c' + x.t + '\u201d',
+        isMove: !isCancel, isCancel, ownLabel: 'Assign to \u00b7 ' + (ROLEL[roleK] || 'licensed clinician'),
+        own, due, reason,
+        hint: isCancel ? 'Anything the record should show' : 'Why it is moving, what they should know',
+        note: st.ivactNote || '', cta: isCancel ? 'Cancel intervention' : 'Save changes', cBg: isCancel ? '#B42318' : '#0E4569',
+        setNote: (e) => this.setState({ ivactNote: e && e.target ? e.target.value : '' }),
+        back: () => this.setState({ ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '' }),
+        confirm: () => { clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 3500); this.setState({ ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '', ivd: null, toast: msg }); } };
+    };
+    const ivdSel = openIdx != null ? ALL.filter((x) => x.i === openIdx)[0] : null;
+    const mkIvd = (x) => {
+      if (!x) return { facts: [], steps: [], hist: [], acts: ACTS, t: '', m: '', s: '', bg: '', fg: '', member: '', why: '', rule: '', showBar: false, showForm: false, form: mkForm({ t: '', o: '', d: '', role: 'Clinician' }), close: () => {} };
+      const isOpen = OPEN_S.indexOf(x.s) >= 0;
+      const w = WHYK[x.t] || ['Assigned from the Interventions list.', 'Rule: assigned by hand.'];
+      const owner = x.s === 'Rejected' ? (x.role.split(' \u00b7 was with ')[1] || 'the care team') : x.o;
+      const assignedOn = x.s === 'Not assigned' ? 'Not assigned yet' : x.a + ', 2026';
+      const si = x.s === 'Not assigned' ? 0 : x.s === 'Assigned' || x.s === 'Overdue' ? 0 : x.s === 'Accepted' ? 1 : x.s === 'Delivered' ? 3 : 1;
+      const stopped = x.s === 'Cancelled' || x.s === 'Rejected' || x.s === 'Not assigned';
+      const steps = SFLOW.map((t, i) => {
+        const done = i <= si && !(stopped && i > 0) && x.s !== 'Not assigned';
+        return { t, d: i === 0 ? assignedOn : i === si && !stopped ? x.dDate : done ? x.dDate : '',
+          bar: stopped && i > 0 ? '#ECEFF3' : done ? (x.s === 'Overdue' && i === si ? '#B42318' : '#18723A') : '#ECEFF3',
+          fg: done ? '#14181E' : '#646D7A', fw: i === si ? 700 : 500 };
+      });
+      const hist = x.s === 'Not assigned'
+        ? [{ dot: '#B42318', t: 'IMPACT recommends this, nobody owns it yet', d: 'Dec 1, 2026' }]
+        : [{ dot: '#0E4569', t: 'Assigned to ' + owner + ' by you', d: assignedOn }];
+      if (si >= 1 && !stopped) hist.push({ dot: '#18723A', t: owner + ' accepted it and started work', d: 'Nov 23, 2026' });
+      if (x.s === 'Rejected') hist.push({ dot: '#B42318', t: owner + ' sent it back: ' + x.role.split(' \u00b7 ')[0].toLowerCase(), d: x.dDate });
+      if (x.s === 'Overdue') hist.push({ dot: '#B42318', t: 'Past due, escalated back to you', d: x.dDate + ' \u00b7 ' + x.d });
+      return { t: x.t, m: 'Clinical Care Management', s: x.s, bg: x.bg, fg: x.fg, member: x.m + ' \u00b7 ' + x.mrn, isOpen,
+        why: w[0], rule: w[1], steps, hist,
+        facts: [
+          { k: x.s === 'Rejected' ? 'Came back from' : 'Assigned to', v: x.s === 'Not assigned' ? 'No one yet' : owner, sub: x.s === 'Not assigned' ? 'Waiting for you' : (ROLEL[x.role] || ''), fg: '#14181E' },
+          { k: 'Assigned', v: assignedOn, sub: x.s === 'Not assigned' ? '' : 'by you', fg: '#14181E' },
+          { k: 'Due', v: x.dDate, sub: x.s === 'Overdue' || x.s === 'Rejected' ? x.d : '', fg: x.s === 'Overdue' || x.s === 'Rejected' ? '#B42318' : '#14181E' }
+        ],
+        showBar: isOpen && !st.ivact, showForm: isOpen && !!st.ivact, acts: ACTS, form: mkForm(x),
+        close: () => this.setState({ ivd: null, ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '', ivDD: null }) };
+    };
+    const ivd = mkIvd(ivdSel);
+
+    const nSoon = ALL.filter((x) => dueBand(x) === 'soon').length;
+    const nLater = ALL.filter((x) => dueBand(x) === 'later').length;
+    const nOpen = nNeeds + nTeam;
+    // four buckets that do not overlap: every open item sits in exactly one
+    const FUN = [
+      ['all', 'All interventions', String(nOpen), '#0E4569', 'Open with the care team', (nOver + nRet) + ' need you now'],
+      ['Overdue', 'Past due', String(nOver), '#B42318', 'The team missed the due date', 'Oldest is 9 days late'],
+      ['Rejected', 'Rejected', String(nRet), '#D9A400', 'Came back from the team', 'Nobody holds them'],
+      ['soon', 'Due in 7 days', String(nSoon), '#18723A', 'With the team, on time', 'No action needed yet']
+    ];
+    const openNote = nOpen + ' interventions are open \u00b7 ' + (nOver + nRet) + ' of them need you now';
+    const pickFun = (k) => () => {
+      if (k === 'all') return this.setState({ fS: 'all', fD: 'all', fT: 'all', fO: 'all', q: '', pg: 1, op: null });
+      const onNow = k === 'soon' || k === 'later' ? fD === k : fS === k;
+      if (onNow) return this.setState({ fS: 'all', fD: 'all', pg: 1, op: null });
+      return this.setState(k === 'soon' || k === 'later' ? { fS: 'all', fD: k, pg: 1, op: null } : { fS: k, fD: 'all', pg: 1, op: null });
+    };
+    const strip = FUN.map((x) => {
+      const on = x[0] === 'all' ? !anyFilter : x[0] === 'soon' || x[0] === 'later' ? fD === x[0] : fS === x[0];
+      return { label: x[1], n: x[2], dot: x[3], sub: x[4], sub2: x[5], on: on ? 'true' : 'false',
+        bl: on ? '4px solid #0E4569' : '1px solid #DCE1E7', pad: on ? '18px 20px 18px 17px' : '18px 20px',
+        aria: x[1] + ', ' + x[2] + ' interventions' + (on ? ', selected' : ''), pick: pickFun(x[0]) };
+    });
+    const listNote = sorted.length + (sorted.length === 1 ? ' open item' : ' open items') + (anyFilter ? ' in this view' : ' \u00b7 ' + nOver + ' past due, ' + nRet + ' returned');
+    const emptyText = 'Nothing in this view.';
+    const closedNote = nDone + ' closed in the last 90 days \u00b7 each one is on that member\u2019s History';
+
+    return { side, mods, strip, openNote, hcols, hcols2, exp, q: st.q || '', onSearch: (e) => this.setState({ q: e && e.target ? e.target.value : '', pg: 1 }), clearAll, pg, pgRange, anyFilter, fchips, rows, ivd, ivdOpen: !!ivdSel, ivdClose: () => this.setState({ ivd: null, ivact: null, ivOwn: null, ivDue: null, ivRsn: null, ivactNote: '', ivDD: null }),
+      none: rows.length === 0, emptyText, closedNote, listNote,
+      hasToast: !!st.toast, toast: st.toast || '',
+      anyOpen: !!op, closeMenu: () => this.setState({ op: null }), ...this.askMe(st) };
+  }
+}
+</script>
+</body>
+</html>

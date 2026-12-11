@@ -1,6 +1,457 @@
 {
+  "v": 3,
   "attachments": {},
   "boards": {
+    "Clin-Asm-1.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Complete missing assessments · what is in PCE and what is missing",
+      "w": 1440,
+      "x": 0,
+      "y": 3600
+    },
+    "Clin-Esc-1.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Escalated · assessments 3 days past due: escalated to Dana Ortiz, still with you until she reassigns",
+      "w": 1440,
+      "x": 6080,
+      "y": 3600
+    },
+    "Clin-Member-Record.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Member record · same record as the supervisor, your intervention on top",
+      "w": 1440,
+      "x": 1520,
+      "y": 5400
+    },
+    "Clin-Members.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "My members · the Members table, your members only",
+      "w": 1440,
+      "x": 0,
+      "y": 5400
+    },
+    "Clin-Path-1.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Pathway decision 1 · review the pathway and care plan from Dana (Cox, S.)",
+      "w": 1440,
+      "x": 0,
+      "y": 1800
+    },
+    "Clin-Path-2-Change.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Pathway decision 2 · change pathway, services or visits: reason needed",
+      "w": 1440,
+      "x": 1520,
+      "y": 1800
+    },
+    "Clin-Path-3-Done.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Pathway decision 3 · approved",
+      "w": 1440,
+      "x": 3040,
+      "y": 1800
+    },
+    "Clin-Path-4-Result.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Pathway decision 4 · day 30 Worsened (Moore, L.): keep current with a reason",
+      "w": 1440,
+      "x": 4560,
+      "y": 1800
+    },
+    "Clin-Rea-1.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Scheduled reassessment · day 60 measures",
+      "w": 1440,
+      "x": 1520,
+      "y": 3600
+    },
+    "Clin-Risk.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Risk management 1 · Hospitalization risk: High 55+, Medium 30 to 54, Low under 30, your members",
+      "w": 1440,
+      "x": 3040,
+      "y": 5400
+    },
+    "Clin-Safety-1.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Safety plan review 1 · C-SSRS Moderate: confirm the level or change it with a rationale",
+      "w": 1440,
+      "x": 3040,
+      "y": 3600
+    },
+    "Clin-Safety-2.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Safety plan review 2 · level confirmed: follow up visit and safety plan in 48 hours",
+      "w": 1440,
+      "x": 4560,
+      "y": 3600
+    },
+    "Clin-Today-2-Accept.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Clinician · Today: intervention accepted, the next step opens the work",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Clin-Today-3-SendBack.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Clinician · send back to Dana with a reason",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Clin-Today-4-Risk.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Clinician · risk task: close with an outcome",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Clin-Today.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Clinician · Today: your work by priority and member, interventions on the right",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Final-Assign-1-Recommended.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Assign intervention 1 · every recommended intervention ticked",
+      "w": 1440,
+      "x": 0,
+      "y": 4550
+    },
+    "Final-Assign-2-AddMore.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Assign intervention 2 · add another and change its owner",
+      "w": 1440,
+      "x": 1520,
+      "y": 4550
+    },
+    "Final-Assign-3-Done.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Assign intervention 3 · assigned",
+      "w": 1440,
+      "x": 3040,
+      "y": 4550
+    },
+    "Final-Assign-4-ChangeOpen.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Assign intervention 4 · member with an open intervention",
+      "w": 1440,
+      "x": 4560,
+      "y": 4550
+    },
+    "Final-Assign-5-MemberTab.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Assign intervention 5 · member record lists every open intervention",
+      "w": 1440,
+      "x": 6080,
+      "y": 4550
+    },
+    "Final-Bulk-1-Selected.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Bulk assign 1 · rows selected, bulk bar on",
+      "w": 1440,
+      "x": 7600,
+      "y": 4550
+    },
+    "Final-Bulk-2-Review.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Bulk assign 2 · review panel",
+      "w": 1440,
+      "x": 9120,
+      "y": 4550
+    },
+    "Final-ColumnMenu.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Members · column filter menu open",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Final-Filter.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Members · KPI card filter: awaiting pathway approval",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Final-Interventions.dc.html": {
+      "expand": "fill",
+      "h": 2050,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Interventions (module) · work first, analytics folded away",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Final-Member-Interventions.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Member record · Interventions",
+      "w": 1440,
+      "x": 6080,
+      "y": 2550
+    },
+    "Final-Member-Overview.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Member record · Overview",
+      "w": 1440,
+      "x": 0,
+      "y": 2550
+    },
+    "Final-Member-Pathway.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Member record · Care pathway",
+      "w": 1440,
+      "x": 3040,
+      "y": 2550
+    },
+    "Final-Member-Timeline.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Member record · Timeline",
+      "w": 1440,
+      "x": 1520,
+      "y": 2550
+    },
+    "Final-Member-Why.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Member record · Why flagged",
+      "w": 1440,
+      "x": 4560,
+      "y": 2550
+    },
+    "Final-Members-Who.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Members · Who is in this list panel open",
+      "w": 1440,
+      "x": 10640,
+      "y": 0
+    },
+    "Final-Members.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Members",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Final-PathwayLibrary.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Pathway library",
+      "w": 1440,
+      "x": 0,
+      "y": 6550
+    },
+    "Final-Risk-2-Plan.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Risk management 2 · Assign intervention: recommended ticked, owner and due",
+      "w": 1440,
+      "x": 1520,
+      "y": 8350
+    },
+    "Final-Risk-3-Assigned.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Risk management 3 · Interventions assigned",
+      "w": 1440,
+      "x": 3040,
+      "y": 8350
+    },
+    "Final-Risk-4-Hospital.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Risk management 4 · Both together: High on both selected, review first",
+      "w": 1440,
+      "x": 4560,
+      "y": 8350
+    },
+    "Final-Risk-5-Discharged.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Risk management 5 · Suicide risk: safety plan missing",
+      "w": 1440,
+      "x": 6080,
+      "y": 8350
+    },
+    "Final-Risk-6-Insights.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Risk management 6 · Intervention insights tab",
+      "w": 1440,
+      "x": 7600,
+      "y": 8350
+    },
+    "Final-Risk-7-Who.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Risk management 7 · Who is in this list panel, fairness note",
+      "w": 1440,
+      "x": 9120,
+      "y": 8350
+    },
+    "Final-Risk-8-IvDetail.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Risk management 8 · Intervention details (click a row in Intervention insights)",
+      "w": 1440,
+      "x": 10640,
+      "y": 8350
+    },
+    "Final-RiskModule.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Risk management 1 · Hospitalization risk: High 55+, Medium 30 to 54, Low under 30 (whole team)",
+      "w": 1440,
+      "x": 0,
+      "y": 8350
+    },
+    "Final-SafetyAssign.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Safety case · assign panel with Safety plan review ticked",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Final-SafetyAssigned.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Safety case · assigned",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "Final-SafetyOverdue.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Safety case · overdue",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
     "Flow-Assign-1-Recommended.dc.html": {
       "expand": "fill",
       "h": 1500,
@@ -63,15 +514,6 @@
       "w": 1440,
       "x": 9120,
       "y": 4872
-    },
-    "Flow-CareMapping.dc.html": {
-      "expand": "fill",
-      "h": 1300,
-      "is_interactive": true,
-      "title": "Ongoing care mapping · map members already in care to a standard pathway",
-      "w": 1440,
-      "x": 3240,
-      "y": -1264
     },
     "Flow-ColumnMenu.dc.html": {
       "expand": "fill",
@@ -180,6 +622,12 @@
       "w": 1440,
       "x": 7600,
       "y": -1264
+    },
+    "Flow-SidebarCollapsed.dc.html": {
+      "h": 1500,
+      "w": 1440,
+      "x": 12120,
+      "y": -6600
     },
     "Group.dc.html": {
       "expand": "fill",
@@ -332,6 +780,57 @@
       "x": -13027,
       "y": 37324
     },
+    "Ideation-B-OneCard.dc.html": {
+      "expand": "fill",
+      "h": 1620,
+      "title": "B · One card — counts are a rail inside the table card, page headline above",
+      "w": 1440,
+      "x": 1520,
+      "y": -6600
+    },
+    "Ideation-C-Hero.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "title": "C · Hero band — display number on a gradient band, one segmented bar, table lifted onto it",
+      "w": 1440,
+      "x": 3040,
+      "y": -6600
+    },
+    "Ideation-F-Aurica-exact.dc.html": {
+      "expand": "fill",
+      "h": 2500,
+      "title": "F · Aurica — dome chart, floating segments, tick gauge, score bands, glowing hex",
+      "w": 1540,
+      "x": -100,
+      "y": -6600
+    },
+    "Ideation-G1-Brand-Navy.dc.html": {
+      "expand": "fill",
+      "h": 1413,
+      "is_interactive": true,
+      "title": "G1 · Brand gradient — Hegira navy #0E4569 fading to tint #E8F0F7",
+      "w": 1400,
+      "x": 7600,
+      "y": -6600
+    },
+    "Ideation-H-Member-Frosted.dc.html": {
+      "expand": "fill",
+      "h": 1340,
+      "is_interactive": true,
+      "title": "H · Member record, frosted (Synthex) — Long, J.: same theme as G, tabs, screener and assessments open, assign from the r",
+      "w": 1400,
+      "x": 6080,
+      "y": -6600
+    },
+    "Ideation-H1-Brand-Navy.dc.html": {
+      "expand": "fill",
+      "h": 1340,
+      "is_interactive": true,
+      "title": "H1 · Member record — brand navy, pairs with G1",
+      "w": 1400,
+      "x": 7600,
+      "y": -4700
+    },
     "Main-Rounded.dc.html": {
       "expand": "fill",
       "h": 1500,
@@ -367,6 +866,26 @@
       "w": 1440,
       "x": 0,
       "y": 3092
+    },
+    "Clin-Risk-Suicide.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Risk management 2 · Suicide risk (C-SSRS): levels, screening status, safety plan missing",
+      "w": 1440,
+      "x": 4560,
+      "y": 5400
+    },
+    "Clin-Risk-Both.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "clin",
+      "title": "Risk management 3 · Both together: hospital group by suicide group",
+      "w": 1440,
+      "x": 6080,
+      "y": 5400
     }
   },
   "createdOnFiles": {
@@ -374,10 +893,9 @@
     "v": 1
   },
   "designSystems": [],
-  "launch": {
-    "view": "canvas"
-  },
+  "launch": {},
   "noteOrder": [
+    "brandgrad",
     "ideation",
     "hostnav",
     "refdash",
@@ -386,16 +904,34 @@
     "flows-list",
     "flows-member",
     "library",
-    "assign"
+    "assign",
+    "final-list",
+    "final-member",
+    "final-assign",
+    "final-library",
+    "final-risk",
+    "note-64gv1m",
+    "clin-today",
+    "clin-path",
+    "clin-asm",
+    "clin-map"
   ],
   "notes": {
     "assign": {
       "kind": "title1",
-      "maxW": 10560,
+      "maxW": 8000,
       "text": "Assign intervention flow",
       "w": 240,
       "x": 0,
       "y": 4632
+    },
+    "brandgrad": {
+      "kind": "title1",
+      "maxW": 4400,
+      "text": "Brand gradient: the same approved page in Hegira navy, gold and tint",
+      "w": 240,
+      "x": 7600,
+      "y": -6840
     },
     "cardopts": {
       "kind": "title1",
@@ -404,6 +940,87 @@
       "w": 240,
       "x": -13027,
       "y": 39084
+    },
+    "clin-asm": {
+      "kind": "title1",
+      "maxW": 9000,
+      "page": "clin",
+      "text": "Assessments, reassessment and safety plan review",
+      "w": 240,
+      "x": 0,
+      "y": 3340
+    },
+    "clin-map": {
+      "kind": "title1",
+      "maxW": 4500,
+      "page": "clin",
+      "text": "My members, member record and Risk management (your members only)",
+      "w": 240,
+      "x": 0,
+      "y": 5140
+    },
+    "clin-path": {
+      "kind": "title1",
+      "maxW": 4500,
+      "page": "clin",
+      "text": "Pathway decision",
+      "w": 240,
+      "x": 0,
+      "y": 1540
+    },
+    "clin-today": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "clin",
+      "text": "Clinician (Marcus Webb): Today. Same app, components and members as the supervisor",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "final-assign": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "final",
+      "text": "Assign intervention flow",
+      "w": 240,
+      "x": 0,
+      "y": 4290
+    },
+    "final-library": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "final",
+      "text": "Pathway library",
+      "w": 240,
+      "x": 0,
+      "y": 6290
+    },
+    "final-list": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "final",
+      "text": "Members page: list flows",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "final-member": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "final",
+      "text": "Member record (Long, J.)",
+      "w": 240,
+      "x": 0,
+      "y": 2290
+    },
+    "final-risk": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "final",
+      "text": "Risk management: keep members out of hospital",
+      "w": 240,
+      "x": 0,
+      "y": 8090
     },
     "flows-list": {
       "kind": "title1",
@@ -453,6 +1070,13 @@
       "x": -13027,
       "y": 37084
     },
+    "note-64gv1m": {
+      "page": "final",
+      "text": "",
+      "w": 240,
+      "x": -262,
+      "y": 8603
+    },
     "refdash": {
       "kind": "title1",
       "maxW": 3200,
@@ -463,6 +1087,12 @@
     }
   },
   "order": [
+    "Ideation-H-Member-Frosted.dc.html",
+    "Ideation-G1-Brand-Navy.dc.html",
+    "Ideation-H1-Brand-Navy.dc.html",
+    "Ideation-F-Aurica-exact.dc.html",
+    "Ideation-B-OneCard.dc.html",
+    "Ideation-C-Hero.dc.html",
     "Main-Rounded.dc.html",
     "Groups.dc.html",
     "Group.dc.html",
@@ -484,7 +1114,6 @@
     "Idea-Cards-D-FolderTabs.dc.html",
     "Main.dc.html",
     "Flow-Interventions.dc.html",
-    "Flow-CareMapping.dc.html",
     "Flow-Filter.dc.html",
     "Flow-ColumnMenu.dc.html",
     "Flow-SafetyAssign.dc.html",
@@ -503,9 +1132,69 @@
     "Flow-Assign-4-ChangeOpen.dc.html",
     "Flow-Assign-5-MemberTab.dc.html",
     "Flow-Bulk-1-Selected.dc.html",
-    "Flow-Bulk-2-Review.dc.html"
+    "Flow-Bulk-2-Review.dc.html",
+    "Flow-SidebarCollapsed.dc.html",
+    "Final-Members.dc.html",
+    "Final-Interventions.dc.html",
+    "Final-Filter.dc.html",
+    "Final-ColumnMenu.dc.html",
+    "Final-SafetyAssign.dc.html",
+    "Final-SafetyAssigned.dc.html",
+    "Final-SafetyOverdue.dc.html",
+    "Final-Member-Overview.dc.html",
+    "Final-Member-Timeline.dc.html",
+    "Final-Member-Pathway.dc.html",
+    "Final-Member-Why.dc.html",
+    "Final-Member-Interventions.dc.html",
+    "Final-Assign-1-Recommended.dc.html",
+    "Final-Assign-2-AddMore.dc.html",
+    "Final-Assign-3-Done.dc.html",
+    "Final-Assign-4-ChangeOpen.dc.html",
+    "Final-Assign-5-MemberTab.dc.html",
+    "Final-Bulk-1-Selected.dc.html",
+    "Final-Bulk-2-Review.dc.html",
+    "Final-PathwayLibrary.dc.html",
+    "Final-RiskModule.dc.html",
+    "Final-Risk-2-Plan.dc.html",
+    "Final-Risk-3-Assigned.dc.html",
+    "Final-Risk-4-Hospital.dc.html",
+    "Final-Risk-5-Discharged.dc.html",
+    "Final-Risk-6-Insights.dc.html",
+    "Final-Risk-7-Who.dc.html",
+    "Final-Risk-8-IvDetail.dc.html",
+    "Final-Members-Who.dc.html",
+    "Clin-Today.dc.html",
+    "Clin-Today-2-Accept.dc.html",
+    "Clin-Today-3-SendBack.dc.html",
+    "Clin-Today-4-Risk.dc.html",
+    "Clin-Path-1.dc.html",
+    "Clin-Path-2-Change.dc.html",
+    "Clin-Path-3-Done.dc.html",
+    "Clin-Path-4-Result.dc.html",
+    "Clin-Asm-1.dc.html",
+    "Clin-Rea-1.dc.html",
+    "Clin-Esc-1.dc.html",
+    "Clin-Members.dc.html",
+    "Clin-Member-Record.dc.html",
+    "Clin-Risk.dc.html",
+    "Clin-Risk-Both.dc.html",
+    "Clin-Risk-Suicide.dc.html",
+    "Clin-Safety-1.dc.html",
+    "Clin-Safety-2.dc.html"
   ],
-  "pages": [],
-  "title": "Members – Hegira IMPACT design system",
-  "v": 3
+  "pages": [
+    {
+      "id": "explore",
+      "name": "Exploration"
+    },
+    {
+      "id": "final",
+      "name": "Final – blue theme"
+    },
+    {
+      "id": "clin",
+      "name": "Clinician – blue theme"
+    }
+  ],
+  "title": "Members – Hegira IMPACT design system"
 }
