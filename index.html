@@ -106,15 +106,15 @@ iframe{width:100%;height:100%;border:0;display:block;background:#fff}
   </div>
   <div class="ch-head">
     <h1>Choose who you are</h1>
-    <p>Two sides of the same app. Pick a role and the prototype opens on its home screen. Click through it the way that person would.</p>
+    <p>Two sides of the same app. Pick a role and the prototype opens on its home screen. Click through it the way that person would. Use the browser Back button to come back here.</p>
   </div>
   <div class="cards">
-    <a class="card" href="#/supervisor">
+    <a class="card" href="Final-Members.dc.html">
       <div class="card-who"><div class="avatar" aria-hidden="true">DO</div><div><h2>Supervisor flow</h2><div class="role">Dana Ortiz · Clinical supervisor</div></div></div>
       <p>See who needs action, assign tasks to the care team, track the member record and manage hospitalization and suicide risk.</p>
       <div class="card-foot"><span class="count">Opens on Members</span><span class="btn">Open supervisor app</span></div>
     </a>
-    <a class="card" href="#/clinician">
+    <a class="card" href="Clin-Today.dc.html">
       <div class="card-who"><div class="avatar" aria-hidden="true">MW</div><div><h2>Clinician flow</h2><div class="role">Marcus Webb · Licensed clinician</div></div></div>
       <p>Work the tasks Dana assigns: accept or send back, make pathway decisions, finish assessments and review safety plans.</p>
       <div class="card-foot"><span class="count">Opens on Today</span><span class="btn">Open clinician app</span></div>
@@ -123,47 +123,5 @@ iframe{width:100%;height:100%;border:0;display:block;background:#fff}
   <div class="ch-note">Prototype screens. Members, names and numbers are sample data.</div>
 </div>
 
-<!-- Viewer -->
-<div id="viewer" class="hidden">
-  <div class="v-top">
-    <a class="btn ghost" href="#/">&larr; Choose role</a>
-    <div class="v-title"><b id="vTitle"></b><span id="vSub"></span></div>
-    <div class="seg" role="group" aria-label="Switch role">
-      <button type="button" data-flow="supervisor">Supervisor</button>
-      <button type="button" data-flow="clinician">Clinician</button>
-    </div>
-  </div>
-  <div class="frame-wrap"><iframe id="frame" title="Prototype"></iframe></div>
-</div>
-
-<script>
-const APPS = {
-  supervisor:{name:'Supervisor', who:'Dana Ortiz · Clinical supervisor', start:'Final-Members.dc.html'},
-  clinician:{name:'Clinician', who:'Marcus Webb · Licensed clinician', start:'Clin-Today.dc.html'}
-};
-const $ = id => document.getElementById(id);
-let cur = null;
-function route(){
-  const m = location.hash.match(/^#\/(supervisor|clinician)/);
-  if (!m){
-    $('chooser').classList.remove('hidden'); $('viewer').classList.add('hidden');
-    $('frame').removeAttribute('src'); cur = null;
-    document.title = 'Lumenore IMPACT for Hegira · Prototype'; return;
-  }
-  const k = m[1], a = APPS[k];
-  $('chooser').classList.add('hidden'); $('viewer').classList.remove('hidden');
-  if (k !== cur){ $('frame').src = a.start; cur = k; }
-  $('vTitle').textContent = a.name;
-  $('vSub').textContent = a.who;
-  $('frame').title = a.name + ' prototype';
-  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.flow === k)));
-  document.title = 'Lumenore IMPACT · ' + a.name;
-}
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
-  if (b.dataset.flow === cur){ $('frame').src = APPS[cur].start; } else location.hash = '#/' + b.dataset.flow;
-});
-window.addEventListener('hashchange', route);
-route();
-</script>
 </body>
 </html>
