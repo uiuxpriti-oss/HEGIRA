@@ -49,7 +49,7 @@ button,a{font:inherit}
 
 /* ---------- Viewer ---------- */
 #viewer{height:100%;display:flex;flex-direction:column}
-.v-top{flex:none;display:flex;align-items:center;gap:16px;padding:10px 20px;background:var(--navy);color:#fff;flex-wrap:wrap}
+.v-top{flex:none;display:flex;align-items:center;gap:16px;padding:8px 16px;background:var(--navy);color:#fff;flex-wrap:wrap}
 .v-top .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:40px;padding:0 16px;font-size:14px}
 .v-top .btn.ghost:hover{border-color:#fff}
 .v-title{display:flex;flex-direction:column;min-width:0;flex:1}
@@ -72,6 +72,7 @@ button,a{font:inherit}
 .step[aria-current="step"] .n{background:var(--navy);border-color:var(--navy);color:#fff}
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
 .frame-wrap{flex:1;min-height:0;background:#fff}
+.v-title b{font-size:15px}
 iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 .v-nav{flex:none;display:flex;align-items:center;gap:16px;padding:10px 20px;background:#fff;border-top:1px solid var(--line)}
 .v-nav .where{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -81,6 +82,10 @@ iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 .kbd{font-size:12px;color:var(--ink-3);white-space:nowrap}
 .side.closed{display:none}
 
+@media (max-width:700px){
+  .v-title{display:none}
+  .v-top{justify-content:space-between}
+}
 @media (max-width:860px){
   .cards{grid-template-columns:minmax(0,1fr)}
   .ch-head h1{font-size:30px}
@@ -100,21 +105,19 @@ iframe{width:100%;height:100%;border:0;display:block;background:#fff}
     <div class="ch-brand"><b>Lumenore IMPACT</b><span>for Hegira Health · Clinical care management</span></div>
   </div>
   <div class="ch-head">
-    <h1>Choose a flow to walk through</h1>
-    <p>Two sides of the same app. Each flow plays its screens in order. Use Next and Previous, the arrow keys, or jump to any step from the list.</p>
+    <h1>Choose who you are</h1>
+    <p>Two sides of the same app. Pick a role and the prototype opens on its home screen. Click through it the way that person would.</p>
   </div>
   <div class="cards">
-    <a class="card" href="#/supervisor/1">
+    <a class="card" href="#/supervisor">
       <div class="card-who"><div class="avatar" aria-hidden="true">DO</div><div><h2>Supervisor flow</h2><div class="role">Dana Ortiz · Clinical supervisor</div></div></div>
       <p>See who needs action, assign tasks to the care team, track the member record and manage hospitalization and suicide risk.</p>
-      <div class="chips" id="chips-supervisor"></div>
-      <div class="card-foot"><span class="count" id="count-supervisor"></span><span class="btn">Start supervisor flow</span></div>
+      <div class="card-foot"><span class="count">Opens on Members</span><span class="btn">Open supervisor app</span></div>
     </a>
-    <a class="card" href="#/clinician/1">
+    <a class="card" href="#/clinician">
       <div class="card-who"><div class="avatar" aria-hidden="true">MW</div><div><h2>Clinician flow</h2><div class="role">Marcus Webb · Licensed clinician</div></div></div>
       <p>Work the tasks Dana assigns: accept or send back, make pathway decisions, finish assessments and review safety plans.</p>
-      <div class="chips" id="chips-clinician"></div>
-      <div class="card-foot"><span class="count" id="count-clinician"></span><span class="btn">Start clinician flow</span></div>
+      <div class="card-foot"><span class="count">Opens on Today</span><span class="btn">Open clinician app</span></div>
     </a>
   </div>
   <div class="ch-note">Prototype screens. Members, names and numbers are sample data.</div>
@@ -123,138 +126,41 @@ iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 <!-- Viewer -->
 <div id="viewer" class="hidden">
   <div class="v-top">
-    <a class="btn ghost" href="#/">&larr; All flows</a>
-    <button class="btn ghost toggle-side" id="toggleSide" aria-expanded="false" aria-controls="side">Hide steps</button>
+    <a class="btn ghost" href="#/">&larr; Choose role</a>
     <div class="v-title"><b id="vTitle"></b><span id="vSub"></span></div>
-    <div class="seg" role="group" aria-label="Switch flow">
+    <div class="seg" role="group" aria-label="Switch role">
       <button type="button" data-flow="supervisor">Supervisor</button>
       <button type="button" data-flow="clinician">Clinician</button>
     </div>
   </div>
-  <div class="v-body">
-    <nav class="side" id="side" aria-label="Steps in this flow"></nav>
-    <div class="main">
-      <div class="frame-wrap"><iframe id="frame" title="Prototype screen"></iframe></div>
-      <div class="v-nav">
-        <button class="btn ghost" id="prev" type="button">&larr; Previous</button>
-        <div class="where" aria-live="polite"><b id="whereTitle"></b><span id="whereSub"></span></div>
-        <span class="kbd">← → keys</span>
-        <a class="newtab" id="newtab" target="_blank" rel="noopener">Open screen alone</a>
-        <button class="btn" id="next" type="button">Next &rarr;</button>
-      </div>
-    </div>
-  </div>
+  <div class="frame-wrap"><iframe id="frame" title="Prototype"></iframe></div>
 </div>
 
 <script>
-const FLOWS = {"supervisor": [{"name": "Members list", "steps": [{"file": "Final-Members.dc.html", "title": "Members"}, {"file": "Final-Interventions.dc.html", "title": "Tasks (module) · work first, analytics folded away"}, {"file": "Final-Filter.dc.html", "title": "Members · KPI card filter: awaiting pathway approval"}, {"file": "Final-ColumnMenu.dc.html", "title": "Members · column filter menu open"}, {"file": "Final-SafetyAssign.dc.html", "title": "Safety case · assign panel with Safety plan review ticked"}, {"file": "Final-SafetyAssigned.dc.html", "title": "Safety case · assigned"}, {"file": "Final-SafetyOverdue.dc.html", "title": "Safety case · overdue"}, {"file": "Final-Members-Who.dc.html", "title": "Members · Who is in this list panel open"}]}, {"name": "Member record (Long, J.)", "steps": [{"file": "Final-Member-Overview.dc.html", "title": "Member record · Overview"}, {"file": "Final-Member-Timeline.dc.html", "title": "Member record · Timeline"}, {"file": "Final-Member-Pathway.dc.html", "title": "Member record · Care pathway"}, {"file": "Final-Member-Why.dc.html", "title": "Member record · Why flagged"}, {"file": "Final-Member-Interventions.dc.html", "title": "Member record · Tasks"}]}, {"name": "Assign tasks", "steps": [{"file": "Final-Assign-1-Recommended.dc.html", "title": "Assign task 1 · every recommended task ticked"}, {"file": "Final-Assign-2-AddMore.dc.html", "title": "Assign task 2 · add another and change its owner"}, {"file": "Final-Assign-3-Done.dc.html", "title": "Assign task 3 · assigned"}, {"file": "Final-Assign-4-ChangeOpen.dc.html", "title": "Assign task 4 · member with an open task"}, {"file": "Final-Assign-5-MemberTab.dc.html", "title": "Assign task 5 · member record lists every open task"}, {"file": "Final-Bulk-1-Selected.dc.html", "title": "Bulk assign 1 · rows selected, bulk bar on"}, {"file": "Final-Bulk-2-Review.dc.html", "title": "Bulk assign 2 · review panel"}]}, {"name": "Pathway library", "steps": [{"file": "Final-PathwayLibrary.dc.html", "title": "Pathway library"}]}, {"name": "Risk management", "steps": [{"file": "Final-RiskModule.dc.html", "title": "Risk management 1 · Hospitalization risk: High 55+, Medium 30 to 54, Low under 30 (whole team)"}, {"file": "Final-Risk-2-Plan.dc.html", "title": "Risk management 2 · Assign task: recommended ticked, owner and due"}, {"file": "Final-Risk-3-Assigned.dc.html", "title": "Risk management 3 · Tasks assigned"}, {"file": "Final-Risk-4-Hospital.dc.html", "title": "Risk management 4 · Both together: High on both selected, review first"}, {"file": "Final-Risk-5-Discharged.dc.html", "title": "Risk management 5 · Suicide risk: safety plan missing"}, {"file": "Final-Risk-6-Insights.dc.html", "title": "Risk management 6 · Task insights tab"}, {"file": "Final-Risk-7-Who.dc.html", "title": "Risk management 7 · Who is in this list panel, fairness note"}, {"file": "Final-Risk-8-IvDetail.dc.html", "title": "Risk management 8 · Task details (click a row in Task insights)"}]}], "clinician": [{"name": "Today", "steps": [{"file": "Clin-Today.dc.html", "title": "Clinician · Today: your work by priority and member, tasks on the right"}, {"file": "Clin-Today-2-Accept.dc.html", "title": "Clinician · Today: task accepted, the next step opens the work"}, {"file": "Clin-Today-3-SendBack.dc.html", "title": "Clinician · send back to Dana with a reason"}, {"file": "Clin-Today-4-Risk.dc.html", "title": "Clinician · risk task: close with an outcome"}]}, {"name": "Pathway decision", "steps": [{"file": "Clin-Path-1.dc.html", "title": "Pathway decision 1 · review the pathway and care plan from Dana (Cox, S.)"}, {"file": "Clin-Path-2-Change.dc.html", "title": "Pathway decision 2 · change pathway, services or visits: reason needed"}, {"file": "Clin-Path-3-Done.dc.html", "title": "Pathway decision 3 · approved"}, {"file": "Clin-Path-4-Result.dc.html", "title": "Pathway decision 4 · day 30 Worsened (Moore, L.): keep current with a reason"}]}, {"name": "Assessments and safety plan", "steps": [{"file": "Clin-Asm-1.dc.html", "title": "Complete missing assessments · what is in PCE and what is missing"}, {"file": "Clin-Rea-1.dc.html", "title": "Scheduled reassessment · day 60 measures"}, {"file": "Clin-Safety-1.dc.html", "title": "Safety plan review 1 · C-SSRS Moderate: confirm the level or change it with a rationale"}, {"file": "Clin-Safety-2.dc.html", "title": "Safety plan review 2 · level confirmed: follow up visit and safety plan in 48 hours"}, {"file": "Clin-Esc-1.dc.html", "title": "Escalated · assessments 3 days past due: escalated to Dana Ortiz, still with you until she reassigns"}]}, {"name": "My members and risk", "steps": [{"file": "Clin-Members.dc.html", "title": "My members · the Members table, your members only"}, {"file": "Clin-Member-Record.dc.html", "title": "Member record · same record as the supervisor, your task on top"}, {"file": "Clin-Risk.dc.html", "title": "Risk management 1 · Hospitalization risk: High 55+, Medium 30 to 54, Low under 30, your members"}, {"file": "Clin-Risk-Suicide.dc.html", "title": "Risk management 2 · Suicide risk (C-SSRS): levels, screening status, safety plan missing"}, {"file": "Clin-Risk-Both.dc.html", "title": "Risk management 3 · Both together: hospital group by suicide group"}]}]};
-const META = {
-  supervisor:{name:'Supervisor flow', who:'Dana Ortiz · Clinical supervisor'},
-  clinician:{name:'Clinician flow', who:'Marcus Webb · Licensed clinician'}
+const APPS = {
+  supervisor:{name:'Supervisor', who:'Dana Ortiz · Clinical supervisor', start:'Final-Members.dc.html'},
+  clinician:{name:'Clinician', who:'Marcus Webb · Licensed clinician', start:'Clin-Today.dc.html'}
 };
-const flat = {};
-for (const k in FLOWS){
-  flat[k] = [];
-  FLOWS[k].forEach(s => s.steps.forEach(st => flat[k].push({...st, section:s.name})));
-  document.getElementById('count-'+k).textContent = flat[k].length + ' screens · ' + FLOWS[k].length + ' parts';
-  document.getElementById('chips-'+k).innerHTML = FLOWS[k].map(s => '<span class="chip">'+esc(s.name)+'</span>').join('');
-}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
-function splitTitle(t){
-  t = t.replace(/^Clinician · /, '');
-  let i = t.indexOf(' · ');
-  if (i > 0) return [t.slice(0,i), t.slice(i+3)];
-  i = t.indexOf(': ');
-  if (i > 0) return [cap(t.slice(0,i)), t.slice(i+2)];
-  return [cap(t), ''];
-}
-
 const $ = id => document.getElementById(id);
-let cur = {flow:null, i:0};
-let lastSrc = '';
-
+let cur = null;
 function route(){
-  const m = location.hash.match(/^#\/(supervisor|clinician)\/(\d+)/);
+  const m = location.hash.match(/^#\/(supervisor|clinician)/);
   if (!m){
     $('chooser').classList.remove('hidden'); $('viewer').classList.add('hidden');
-    document.title = 'Lumenore IMPACT for Hegira · Prototype flows';
-    cur.flow = null; return;
+    $('frame').removeAttribute('src'); cur = null;
+    document.title = 'Lumenore IMPACT for Hegira · Prototype'; return;
   }
-  const flow = m[1], list = flat[flow];
-  const i = Math.min(Math.max(parseInt(m[2],10)-1,0), list.length-1);
-  const flowChanged = flow !== cur.flow;
-  cur = {flow, i};
+  const k = m[1], a = APPS[k];
   $('chooser').classList.add('hidden'); $('viewer').classList.remove('hidden');
-  if (flowChanged) buildSide(flow);
-  render();
+  if (k !== cur){ $('frame').src = a.start; cur = k; }
+  $('vTitle').textContent = a.name;
+  $('vSub').textContent = a.who;
+  $('frame').title = a.name + ' prototype';
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.flow === k)));
+  document.title = 'Lumenore IMPACT · ' + a.name;
 }
-
-function buildSide(flow){
-  $('vTitle').textContent = META[flow].name;
-  $('vSub').textContent = META[flow].who;
-  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.flow === flow)));
-  let n = 0, html = '';
-  FLOWS[flow].forEach(s => {
-    html += '<h3>'+esc(s.name)+'</h3>';
-    s.steps.forEach(st => {
-      n++;
-      const [a,b] = splitTitle(st.title);
-      html += '<button type="button" class="step" data-i="'+(n-1)+'"><span class="n">'+n+'</span><span class="t"><b>'+esc(a)+'</b>'+(b?'<span>'+esc(b)+'</span>':'')+'</span></button>';
-    });
-  });
-  $('side').innerHTML = html;
-}
-
-function render(){
-  const list = flat[cur.flow], st = list[cur.i];
-  const src = 'screens/' + st.file;
-  if (src !== lastSrc){ $('frame').src = src; lastSrc = src; }
-  $('frame').title = st.title;
-  $('newtab').href = src;
-  const [a,b] = splitTitle(st.title);
-  $('whereTitle').textContent = a + (b ? ' · ' + b : '');
-  $('whereSub').textContent = 'Step ' + (cur.i+1) + ' of ' + list.length + ' · ' + st.section;
-  $('prev').disabled = cur.i === 0;
-  const last = cur.i === list.length-1;
-  $('next').textContent = last ? 'Finish' : 'Next →';
-  document.querySelectorAll('.step').forEach(el => {
-    if (+el.dataset.i === cur.i){ el.setAttribute('aria-current','step'); el.scrollIntoView({block:'nearest'}); }
-    else el.removeAttribute('aria-current');
-  });
-  document.title = META[cur.flow].name + ' · ' + a;
-}
-
-function go(i){ location.hash = '#/' + cur.flow + '/' + (i+1); }
-$('prev').onclick = () => cur.i > 0 && go(cur.i-1);
-$('next').onclick = () => cur.i < flat[cur.flow].length-1 ? go(cur.i+1) : (location.hash = '#/');
-$('side').addEventListener('click', e => {
-  const b = e.target.closest('.step'); if (!b) return;
-  go(+b.dataset.i); $('side').classList.remove('open'); syncToggle();
-});
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { location.hash = '#/' + b.dataset.flow + '/1'; });
-const narrow = matchMedia('(max-width:860px)');
-function syncToggle(){
-  const open = narrow.matches ? $('side').classList.contains('open') : !$('side').classList.contains('closed');
-  $('toggleSide').textContent = open ? 'Hide steps' : 'Show steps';
-  $('toggleSide').setAttribute('aria-expanded', String(open));
-}
-$('toggleSide').onclick = () => { $('side').classList.toggle(narrow.matches ? 'open' : 'closed'); syncToggle(); };
-narrow.addEventListener('change', syncToggle); syncToggle();
-document.addEventListener('keydown', e => {
-  if (!cur.flow || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))) return;
-  if (e.key === 'ArrowRight' && cur.i < flat[cur.flow].length-1){ go(cur.i+1); e.preventDefault(); }
-  if (e.key === 'ArrowLeft' && cur.i > 0){ go(cur.i-1); e.preventDefault(); }
-});
-// When a link inside a screen opens another screen, keep the step list in step (works when served over http).
-$('frame').addEventListener('load', () => {
-  try {
-    const file = decodeURIComponent($('frame').contentWindow.location.pathname.split('/').pop());
-    const j = flat[cur.flow].findIndex(s => s.file === file);
-    lastSrc = 'screens/' + file;
-    if (j >= 0 && j !== cur.i) go(j);
-  } catch(_) {}
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  if (b.dataset.flow === cur){ $('frame').src = APPS[cur].start; } else location.hash = '#/' + b.dataset.flow;
 });
 window.addEventListener('hashchange', route);
 route();
