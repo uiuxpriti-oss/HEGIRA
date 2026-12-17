@@ -2,26 +2,262 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hegira IMPACT prototype</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumenore IMPACT for Hegira · Prototype flows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-html,body{height:100%;margin:0}
-body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:linear-gradient(180deg,#0A3653 0%,#0E4569 30%,#1B588A 65%,#2F6AA3 100%);display:flex;align-items:center;justify-content:center}
-main{padding:40px 48px;max-width:920px}
-h1{margin:0 0 10px;font-size:32px;font-weight:700;letter-spacing:-.01em}
-p{margin:0;font-size:16px;line-height:1.5;opacity:.92}
-.start{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
-.start a{background:#fff;color:#0E4569;text-decoration:none;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;transition:filter .12s ease}
-.start a:hover{filter:brightness(.92)}
-.start a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+:root{
+  --navy:#0E4569;--navy-hover:#0A3653;--navy-50:#E8F0F7;--navy-100:#D3E1EE;--sky:#2F6AA3;
+  --ink:#14181E;--ink-2:#4F5865;--ink-3:#646D7A;--line:#DCE1E7;--line-2:#ECEFF3;--bg:#F4F7FA;--white:#fff;
+  --focus:#2F6AA3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--navy-50);-webkit-font-smoothing:antialiased}
+button,a{font:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hidden{display:none!important}
+
+/* ---------- Chooser ---------- */
+#chooser{min-height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--navy) 0,var(--navy) 260px,var(--navy-50) 520px)}
+.ch-top{max-width:1120px;width:100%;margin:0 auto;padding:40px 32px 0;color:#fff;display:flex;align-items:center;gap:14px}
+.logo{width:40px;height:40px;border-radius:10px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.ch-brand b{display:block;font-size:16px;font-weight:700}
+.ch-brand span{font-size:13px;opacity:.85}
+.ch-head{max-width:1120px;width:100%;margin:0 auto;padding:56px 32px 40px;color:#fff}
+.ch-head h1{margin:0 0 10px;font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.ch-head p{margin:0;font-size:17px;line-height:1.55;max-width:640px;opacity:.92}
+.cards{max-width:1120px;width:100%;margin:0 auto;padding:0 32px 56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:20px;text-decoration:none;color:inherit;cursor:pointer;text-align:left;transition:border-color .15s}
+.card:hover{border-color:var(--navy)}
+.card-who{display:flex;align-items:center;gap:14px}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--navy-50);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none;border:1px solid var(--navy-100)}
+.card h2{margin:0;font-size:24px;font-weight:800}
+.card .role{font-size:14px;color:var(--ink-2);margin-top:2px}
+.card p{margin:0;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px}
+.count{font-size:14px;color:var(--ink-3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--navy-hover)}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--navy);background:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.ch-note{max-width:1120px;width:100%;margin:0 auto;padding:0 32px 40px;font-size:13px;color:var(--ink-3)}
+
+/* ---------- Viewer ---------- */
+#viewer{height:100%;display:flex;flex-direction:column}
+.v-top{flex:none;display:flex;align-items:center;gap:16px;padding:10px 20px;background:var(--navy);color:#fff;flex-wrap:wrap}
+.v-top .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);min-height:40px;padding:0 16px;font-size:14px}
+.v-top .btn.ghost:hover{border-color:#fff}
+.v-title{display:flex;flex-direction:column;min-width:0;flex:1}
+.v-title b{font-size:16px;font-weight:700}
+.v-title span{font-size:13px;opacity:.85}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;color:#fff;min-height:36px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.v-body{flex:1;display:flex;min-height:0}
+.side{flex:none;width:300px;background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:16px 12px 24px}
+.side h3{margin:18px 10px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.side h3:first-child{margin-top:4px}
+.step{display:flex;gap:10px;align-items:flex-start;width:100%;border:0;background:transparent;text-align:left;padding:10px;border-radius:12px;cursor:pointer;color:var(--ink);min-height:44px}
+.step:hover{background:var(--bg)}
+.step .n{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-2);background:#fff}
+.step .t{font-size:13.5px;line-height:1.4}
+.step .t b{display:block;font-weight:600}
+.step .t span{color:var(--ink-3)}
+.step[aria-current="step"]{background:var(--navy-50)}
+.step[aria-current="step"] .n{background:var(--navy);border-color:var(--navy);color:#fff}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.frame-wrap{flex:1;min-height:0;background:#fff}
+iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.v-nav{flex:none;display:flex;align-items:center;gap:16px;padding:10px 20px;background:#fff;border-top:1px solid var(--line)}
+.v-nav .where{flex:1;min-width:0;display:flex;flex-direction:column}
+.v-nav .where b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-nav .where span{font-size:13px;color:var(--ink-3)}
+.v-nav a.newtab{font-size:13px;color:var(--navy);font-weight:600;white-space:nowrap}
+.kbd{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.side.closed{display:none}
+
+@media (max-width:860px){
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .ch-head h1{font-size:30px}
+  .side{position:fixed;inset:0 auto 0 0;z-index:5;transform:translateX(-105%);transition:transform .2s}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(20,24,30,.35)}
+  .side.closed{display:block}
+  .kbd,.v-nav a.newtab{display:none}
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Hegira IMPACT prototype</h1>
-<p>Clinical care management and Risk management · supervisor and clinician flows · updated Dec 11, 2026</p>
-<div class="start"><a href="Final-Members.dc.html">Open as supervisor</a><a href="Clin-Today.dc.html">Open as clinician</a></div>
-</main>
+
+<!-- Chooser -->
+<div id="chooser">
+  <div class="ch-top">
+    <div class="logo" aria-hidden="true">L</div>
+    <div class="ch-brand"><b>Lumenore IMPACT</b><span>for Hegira Health · Clinical care management</span></div>
+  </div>
+  <div class="ch-head">
+    <h1>Choose a flow to walk through</h1>
+    <p>Two sides of the same app. Each flow plays its screens in order. Use Next and Previous, the arrow keys, or jump to any step from the list.</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="#/supervisor/1">
+      <div class="card-who"><div class="avatar" aria-hidden="true">DO</div><div><h2>Supervisor flow</h2><div class="role">Dana Ortiz · Clinical supervisor</div></div></div>
+      <p>See who needs action, assign tasks to the care team, track the member record and manage hospitalization and suicide risk.</p>
+      <div class="chips" id="chips-supervisor"></div>
+      <div class="card-foot"><span class="count" id="count-supervisor"></span><span class="btn">Start supervisor flow</span></div>
+    </a>
+    <a class="card" href="#/clinician/1">
+      <div class="card-who"><div class="avatar" aria-hidden="true">MW</div><div><h2>Clinician flow</h2><div class="role">Marcus Webb · Licensed clinician</div></div></div>
+      <p>Work the tasks Dana assigns: accept or send back, make pathway decisions, finish assessments and review safety plans.</p>
+      <div class="chips" id="chips-clinician"></div>
+      <div class="card-foot"><span class="count" id="count-clinician"></span><span class="btn">Start clinician flow</span></div>
+    </a>
+  </div>
+  <div class="ch-note">Prototype screens. Members, names and numbers are sample data.</div>
+</div>
+
+<!-- Viewer -->
+<div id="viewer" class="hidden">
+  <div class="v-top">
+    <a class="btn ghost" href="#/">&larr; All flows</a>
+    <button class="btn ghost toggle-side" id="toggleSide" aria-expanded="false" aria-controls="side">Hide steps</button>
+    <div class="v-title"><b id="vTitle"></b><span id="vSub"></span></div>
+    <div class="seg" role="group" aria-label="Switch flow">
+      <button type="button" data-flow="supervisor">Supervisor</button>
+      <button type="button" data-flow="clinician">Clinician</button>
+    </div>
+  </div>
+  <div class="v-body">
+    <nav class="side" id="side" aria-label="Steps in this flow"></nav>
+    <div class="main">
+      <div class="frame-wrap"><iframe id="frame" title="Prototype screen"></iframe></div>
+      <div class="v-nav">
+        <button class="btn ghost" id="prev" type="button">&larr; Previous</button>
+        <div class="where" aria-live="polite"><b id="whereTitle"></b><span id="whereSub"></span></div>
+        <span class="kbd">← → keys</span>
+        <a class="newtab" id="newtab" target="_blank" rel="noopener">Open screen alone</a>
+        <button class="btn" id="next" type="button">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const FLOWS = {"supervisor": [{"name": "Members list", "steps": [{"file": "Final-Members.dc.html", "title": "Members"}, {"file": "Final-Interventions.dc.html", "title": "Tasks (module) · work first, analytics folded away"}, {"file": "Final-Filter.dc.html", "title": "Members · KPI card filter: awaiting pathway approval"}, {"file": "Final-ColumnMenu.dc.html", "title": "Members · column filter menu open"}, {"file": "Final-SafetyAssign.dc.html", "title": "Safety case · assign panel with Safety plan review ticked"}, {"file": "Final-SafetyAssigned.dc.html", "title": "Safety case · assigned"}, {"file": "Final-SafetyOverdue.dc.html", "title": "Safety case · overdue"}, {"file": "Final-Members-Who.dc.html", "title": "Members · Who is in this list panel open"}]}, {"name": "Member record (Long, J.)", "steps": [{"file": "Final-Member-Overview.dc.html", "title": "Member record · Overview"}, {"file": "Final-Member-Timeline.dc.html", "title": "Member record · Timeline"}, {"file": "Final-Member-Pathway.dc.html", "title": "Member record · Care pathway"}, {"file": "Final-Member-Why.dc.html", "title": "Member record · Why flagged"}, {"file": "Final-Member-Interventions.dc.html", "title": "Member record · Tasks"}]}, {"name": "Assign tasks", "steps": [{"file": "Final-Assign-1-Recommended.dc.html", "title": "Assign task 1 · every recommended task ticked"}, {"file": "Final-Assign-2-AddMore.dc.html", "title": "Assign task 2 · add another and change its owner"}, {"file": "Final-Assign-3-Done.dc.html", "title": "Assign task 3 · assigned"}, {"file": "Final-Assign-4-ChangeOpen.dc.html", "title": "Assign task 4 · member with an open task"}, {"file": "Final-Assign-5-MemberTab.dc.html", "title": "Assign task 5 · member record lists every open task"}, {"file": "Final-Bulk-1-Selected.dc.html", "title": "Bulk assign 1 · rows selected, bulk bar on"}, {"file": "Final-Bulk-2-Review.dc.html", "title": "Bulk assign 2 · review panel"}]}, {"name": "Pathway library", "steps": [{"file": "Final-PathwayLibrary.dc.html", "title": "Pathway library"}]}, {"name": "Risk management", "steps": [{"file": "Final-RiskModule.dc.html", "title": "Risk management 1 · Hospitalization risk: High 55+, Medium 30 to 54, Low under 30 (whole team)"}, {"file": "Final-Risk-2-Plan.dc.html", "title": "Risk management 2 · Assign task: recommended ticked, owner and due"}, {"file": "Final-Risk-3-Assigned.dc.html", "title": "Risk management 3 · Tasks assigned"}, {"file": "Final-Risk-4-Hospital.dc.html", "title": "Risk management 4 · Both together: High on both selected, review first"}, {"file": "Final-Risk-5-Discharged.dc.html", "title": "Risk management 5 · Suicide risk: safety plan missing"}, {"file": "Final-Risk-6-Insights.dc.html", "title": "Risk management 6 · Task insights tab"}, {"file": "Final-Risk-7-Who.dc.html", "title": "Risk management 7 · Who is in this list panel, fairness note"}, {"file": "Final-Risk-8-IvDetail.dc.html", "title": "Risk management 8 · Task details (click a row in Task insights)"}]}], "clinician": [{"name": "Today", "steps": [{"file": "Clin-Today.dc.html", "title": "Clinician · Today: your work by priority and member, tasks on the right"}, {"file": "Clin-Today-2-Accept.dc.html", "title": "Clinician · Today: task accepted, the next step opens the work"}, {"file": "Clin-Today-3-SendBack.dc.html", "title": "Clinician · send back to Dana with a reason"}, {"file": "Clin-Today-4-Risk.dc.html", "title": "Clinician · risk task: close with an outcome"}]}, {"name": "Pathway decision", "steps": [{"file": "Clin-Path-1.dc.html", "title": "Pathway decision 1 · review the pathway and care plan from Dana (Cox, S.)"}, {"file": "Clin-Path-2-Change.dc.html", "title": "Pathway decision 2 · change pathway, services or visits: reason needed"}, {"file": "Clin-Path-3-Done.dc.html", "title": "Pathway decision 3 · approved"}, {"file": "Clin-Path-4-Result.dc.html", "title": "Pathway decision 4 · day 30 Worsened (Moore, L.): keep current with a reason"}]}, {"name": "Assessments and safety plan", "steps": [{"file": "Clin-Asm-1.dc.html", "title": "Complete missing assessments · what is in PCE and what is missing"}, {"file": "Clin-Rea-1.dc.html", "title": "Scheduled reassessment · day 60 measures"}, {"file": "Clin-Safety-1.dc.html", "title": "Safety plan review 1 · C-SSRS Moderate: confirm the level or change it with a rationale"}, {"file": "Clin-Safety-2.dc.html", "title": "Safety plan review 2 · level confirmed: follow up visit and safety plan in 48 hours"}, {"file": "Clin-Esc-1.dc.html", "title": "Escalated · assessments 3 days past due: escalated to Dana Ortiz, still with you until she reassigns"}]}, {"name": "My members and risk", "steps": [{"file": "Clin-Members.dc.html", "title": "My members · the Members table, your members only"}, {"file": "Clin-Member-Record.dc.html", "title": "Member record · same record as the supervisor, your task on top"}, {"file": "Clin-Risk.dc.html", "title": "Risk management 1 · Hospitalization risk: High 55+, Medium 30 to 54, Low under 30, your members"}, {"file": "Clin-Risk-Suicide.dc.html", "title": "Risk management 2 · Suicide risk (C-SSRS): levels, screening status, safety plan missing"}, {"file": "Clin-Risk-Both.dc.html", "title": "Risk management 3 · Both together: hospital group by suicide group"}]}]};
+const META = {
+  supervisor:{name:'Supervisor flow', who:'Dana Ortiz · Clinical supervisor'},
+  clinician:{name:'Clinician flow', who:'Marcus Webb · Licensed clinician'}
+};
+const flat = {};
+for (const k in FLOWS){
+  flat[k] = [];
+  FLOWS[k].forEach(s => s.steps.forEach(st => flat[k].push({...st, section:s.name})));
+  document.getElementById('count-'+k).textContent = flat[k].length + ' screens · ' + FLOWS[k].length + ' parts';
+  document.getElementById('chips-'+k).innerHTML = FLOWS[k].map(s => '<span class="chip">'+esc(s.name)+'</span>').join('');
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function splitTitle(t){
+  t = t.replace(/^Clinician · /, '');
+  let i = t.indexOf(' · ');
+  if (i > 0) return [t.slice(0,i), t.slice(i+3)];
+  i = t.indexOf(': ');
+  if (i > 0) return [cap(t.slice(0,i)), t.slice(i+2)];
+  return [cap(t), ''];
+}
+
+const $ = id => document.getElementById(id);
+let cur = {flow:null, i:0};
+let lastSrc = '';
+
+function route(){
+  const m = location.hash.match(/^#\/(supervisor|clinician)\/(\d+)/);
+  if (!m){
+    $('chooser').classList.remove('hidden'); $('viewer').classList.add('hidden');
+    document.title = 'Lumenore IMPACT for Hegira · Prototype flows';
+    cur.flow = null; return;
+  }
+  const flow = m[1], list = flat[flow];
+  const i = Math.min(Math.max(parseInt(m[2],10)-1,0), list.length-1);
+  const flowChanged = flow !== cur.flow;
+  cur = {flow, i};
+  $('chooser').classList.add('hidden'); $('viewer').classList.remove('hidden');
+  if (flowChanged) buildSide(flow);
+  render();
+}
+
+function buildSide(flow){
+  $('vTitle').textContent = META[flow].name;
+  $('vSub').textContent = META[flow].who;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.flow === flow)));
+  let n = 0, html = '';
+  FLOWS[flow].forEach(s => {
+    html += '<h3>'+esc(s.name)+'</h3>';
+    s.steps.forEach(st => {
+      n++;
+      const [a,b] = splitTitle(st.title);
+      html += '<button type="button" class="step" data-i="'+(n-1)+'"><span class="n">'+n+'</span><span class="t"><b>'+esc(a)+'</b>'+(b?'<span>'+esc(b)+'</span>':'')+'</span></button>';
+    });
+  });
+  $('side').innerHTML = html;
+}
+
+function render(){
+  const list = flat[cur.flow], st = list[cur.i];
+  const src = 'screens/' + st.file;
+  if (src !== lastSrc){ $('frame').src = src; lastSrc = src; }
+  $('frame').title = st.title;
+  $('newtab').href = src;
+  const [a,b] = splitTitle(st.title);
+  $('whereTitle').textContent = a + (b ? ' · ' + b : '');
+  $('whereSub').textContent = 'Step ' + (cur.i+1) + ' of ' + list.length + ' · ' + st.section;
+  $('prev').disabled = cur.i === 0;
+  const last = cur.i === list.length-1;
+  $('next').textContent = last ? 'Finish' : 'Next →';
+  document.querySelectorAll('.step').forEach(el => {
+    if (+el.dataset.i === cur.i){ el.setAttribute('aria-current','step'); el.scrollIntoView({block:'nearest'}); }
+    else el.removeAttribute('aria-current');
+  });
+  document.title = META[cur.flow].name + ' · ' + a;
+}
+
+function go(i){ location.hash = '#/' + cur.flow + '/' + (i+1); }
+$('prev').onclick = () => cur.i > 0 && go(cur.i-1);
+$('next').onclick = () => cur.i < flat[cur.flow].length-1 ? go(cur.i+1) : (location.hash = '#/');
+$('side').addEventListener('click', e => {
+  const b = e.target.closest('.step'); if (!b) return;
+  go(+b.dataset.i); $('side').classList.remove('open'); syncToggle();
+});
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { location.hash = '#/' + b.dataset.flow + '/1'; });
+const narrow = matchMedia('(max-width:860px)');
+function syncToggle(){
+  const open = narrow.matches ? $('side').classList.contains('open') : !$('side').classList.contains('closed');
+  $('toggleSide').textContent = open ? 'Hide steps' : 'Show steps';
+  $('toggleSide').setAttribute('aria-expanded', String(open));
+}
+$('toggleSide').onclick = () => { $('side').classList.toggle(narrow.matches ? 'open' : 'closed'); syncToggle(); };
+narrow.addEventListener('change', syncToggle); syncToggle();
+document.addEventListener('keydown', e => {
+  if (!cur.flow || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))) return;
+  if (e.key === 'ArrowRight' && cur.i < flat[cur.flow].length-1){ go(cur.i+1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft' && cur.i > 0){ go(cur.i-1); e.preventDefault(); }
+});
+// When a link inside a screen opens another screen, keep the step list in step (works when served over http).
+$('frame').addEventListener('load', () => {
+  try {
+    const file = decodeURIComponent($('frame').contentWindow.location.pathname.split('/').pop());
+    const j = flat[cur.flow].findIndex(s => s.file === file);
+    lastSrc = 'screens/' + file;
+    if (j >= 0 && j !== cur.i) go(j);
+  } catch(_) {}
+});
+window.addEventListener('hashchange', route);
+route();
+</script>
 </body>
 </html>
